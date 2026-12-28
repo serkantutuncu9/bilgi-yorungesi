@@ -32,6 +32,8 @@ window.BY = window.BY || {};
     teknoloji: '<path d="M24 6c8 5 10 13 8 22H16C14 19 16 11 24 6zM16 21l-7 8v7l7-5M32 21l7 8v7l-7-5M21 34l3 8 3-8"/><circle cx="24" cy="18" r="3.500"/>',
     yasam: '<path d="M10 20h24v10a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10zM34 23h3a5 5 0 0 1 0 10h-3M17 14c-3-3 3-4 0-8M26 14c-3-3 3-4 0-8"/>',
     tumu: '<circle cx="24" cy="24" r="7"/><ellipse cx="24" cy="24" rx="20" ry="9"/><ellipse cx="24" cy="24" rx="20" ry="9" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="9" transform="rotate(120 24 24)"/>',
+    tek: '<circle cx="24" cy="15" r="8"/><path d="M9 41c0-9 6-14 15-14s15 5 15 14"/>',
+    cok: '<circle cx="17" cy="17" r="7"/><circle cx="34" cy="18" r="5.500"/><path d="M4 40c0-8 5-12 13-12s13 4 13 12M34 29c6 0 10 3 10 10"/>',
     ozel: '<path d="M8 14h18M36 14h4M8 24h4M22 24h18M8 34h14M32 34h8"/><circle cx="31" cy="14" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="27" cy="34" r="5"/>',
   };
   const simge = (k) => `<svg viewBox="0 0 48 48" aria-hidden="true">${SIMGE[k]}</svg>`;
@@ -107,7 +109,7 @@ window.BY = window.BY || {};
 
   // ---------------------------------------------------------------- giriş
   const EN_IYI = `by_en_iyi_${SURE}`; // süre değişirse eski puanlarla karşılaştırılmaz
-  const enIyi = () => al(EN_IYI, {}), anahtar = () => `${ayar.kat}|${ayar.seviye}`;
+  const enIyi = () => al(EN_IYI, {});
   const katlar = () => (ayar.kat === 'tumu' ? KATEGORI.map((x) => x[0]) : ayar.kat === 'ozel' ? ayar.ozel : [ayar.kat]);
   const anaEkranda = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   let kur = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); kur = e; if (govde.dataset.ekran === 'giris') ekleYaz(); });
@@ -134,7 +136,7 @@ window.BY = window.BY || {};
     const renk = { 0: 'dogru', 1: 'dogru', 2: 'pas', 3: 'dogru', 4: 'dogru', 5: 'yanlis', 6: 'dogru', 7: 'simdi' };
     sahne.innerHTML = `<div class="giris"><div class="halka" aria-hidden="true">${halka(renk)}</div><h1>Bilgi<br>Yörüngesi</h1>
       <div class="giris-alt"><p>A’dan Z’ye 28 harf, 28 soru, ${SURE} saniye. Çemberi yeşile boya!</p><button class="buyuk" type="button" id="basla">Başla</button><p class="coin"><i></i>${sayi(coin)} coin</p>${sesTuslari()}<p class="ekle" id="ekle"></p></div></div>`;
-    $('basla').onclick = kategori; sesBagla(sahne); ekleYaz(); sahne.scrollTop = 0;
+    $('basla').onclick = () => (BY.odaAyar ? mod() : kategori()); sesBagla(sahne); ekleYaz(); sahne.scrollTop = 0;
   }
 
   // 2. Kategori: dokunmak yalnızca seçer, İlerle ile geçilir. Özel'de birkaç kategori işaretlenir.
@@ -159,34 +161,156 @@ window.BY = window.BY || {};
   function zorluk() {
     ekranAc('zorluk'); const en = enIyi();
     sahne.innerHTML = `<div class="secim"><header>${geriTusu()}<div><h1>Zorluk seç</h1><p>${ayar.kat === 'ozel' ? ayar.ozel.map((k) => AD[k]).join(', ') : ayar.kat === 'tumu' ? 'Tüm kategoriler' : AD[ayar.kat]}</p></div></header>
-      <div class="kartlar seviyeler" role="radiogroup">${SEVIYE.map((s, i) => { const p = en[`${ayar.kat}|${i}`]; return `<button type="button" class="kart" data-s="${i}" role="radio" aria-checked="${ayar.seviye === i}"><u aria-hidden="true">${'<s></s>'.repeat(i + 1)}</u><b>${s}</b><i>${p ? `En iyi puanın ${sayi(p)}` : `Doğru cevap ${sayi(DOGRU * CARPAN[i])} puan`}</i></button>`; }).join('')}</div>${secimAlt('Oyna')}</div>`;
-    sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri; $('ilerle').onclick = basla;
+      <div class="kartlar seviyeler" role="radiogroup">${SEVIYE.map((s, i) => { const p = en[`${ayar.kat}|${i}`]; return `<button type="button" class="kart" data-s="${i}" role="radio" aria-checked="${ayar.seviye === i}"><u aria-hidden="true">${'<s></s>'.repeat(i + 1)}</u><b>${s}</b><i>${p ? `En iyi puanın ${sayi(p)}` : `Doğru cevap ${sayi(DOGRU * CARPAN[i])} puan`}</i></button>`; }).join('')}</div>${secimAlt(!odada ? 'Oyna' : BY.Oda.acik ? 'Tamam' : 'Odayı kur')}</div>`;
+    sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri; $('ilerle').onclick = () => (!odada ? basla() : odaKur());
     sahne.querySelectorAll('.kart').forEach((b) => { b.onclick = () => { ayar.seviye = +b.dataset.s; koy('by_ayar', ayar); kartSec(b); }; });
   }
   function geri() {
     const e = govde.dataset.ekran;
-    if (O) durakla(); else if (e === 'zorluk') kategori(null, ayar.kat === 'ozel'); else if (e === 'kategori' && sahne.querySelector('.coklu')) kategori(); else if (e === 'sonuc') kategori(); else giris();
+    if (O) durakla();
+    else if (e === 'lobi' || e === 'sonuc' && BY.Oda.acik) odadanCik();
+    else if (e === 'zorluk') kategori(null, ayar.kat === 'ozel');
+    else if (e === 'kategori' && sahne.querySelector('.coklu')) kategori();
+    else if (e === 'kategori' && odada) { if (BY.Oda.acik) lobi(); else arkadas(); }
+    else if (e === 'kategori' && BY.odaAyar) mod();
+    else if (e === 'sonuc') kategori();
+    else if (e === 'arkadas') mod();
+    else giris();
+  }
+
+  // ---------------------------------------------------------------- arkadaşlarla oyun
+  // odada: seçim ekranları oda için açıldı. V: odanın son hali. benimTur: bu telefonda oynanan son tur.
+  let odada = false, V = null, benimTur = 0;
+  const katYazi = () => (ayar.kat === 'ozel' ? katlar().join(',') : ayar.kat);
+  const katAdi = (k) => k.split(',').map((x) => AD[x]).filter(Boolean).join(', ') || AD.tumu;
+  function mod() {
+    odada = false; ekranAc('mod');
+    sahne.innerHTML = `<div class="secim"><header>${geriTusu()}<h1>Nasıl oynayacaksın?</h1></header><div class="kartlar modlar">
+      <button type="button" class="kart" id="tek">${simge('tek')}<span><b>Tek oyna</b><i>Kendi rekorunu kır</i></span></button><button type="button" class="kart" id="cok">${simge('cok')}<span><b>Arkadaşlarınla oyna</b><i>Aynı sorular, aynı anda</i></span></button></div></div>`;
+    sahne.querySelector('.geri').onclick = geri; $('tek').onclick = () => kategori(); $('cok').onclick = () => arkadas();
+  }
+  const HATA = { yok: 'Bu kodla açık bir oda bulamadım. Kodu kontrol et.', dolu: 'Bu oda dolu, en çok 10 kişi oynayabilir.' };
+  const hataYaz = (m) => { const e = $('oda-not'); if (e) e.textContent = m; };
+  const odaHatasi = (e) => hataYaz(HATA[e.message] || 'Odaya bağlanamadım. İnternetini kontrol edip tekrar dene.');
+  const adim = () => al('by_ad', '');
+  function arkadas(not = '', kod = '') {
+    odada = false; ekranAc('arkadas');
+    sahne.innerHTML = `<div class="secim arkadas"><header>${geriTusu()}<h1>Arkadaşlarınla oyna</h1></header>
+      <label class="alan"><span>Adın</span><input id="ad" type="text" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false" value="${kacis(adim())}"></label>
+      <div class="oda-kutu"><label class="alan"><span>Oda kodu</span><input id="kod" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="5 rakam" value="${kacis(kod)}"></label><button type="button" class="buyuk" id="katil">Odaya katıl</button></div>
+      <p class="ya-da">ya da</p><button type="button" class="ikinci" id="kur">Yeni oda kur</button><p class="oda-not" id="oda-not" role="status">${kacis(not)}</p></div>`;
+    sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;
+    const adAl = () => { const a = $('ad').value.replace(/\s+/g, ' ').trim(); if (!a) { hataYaz('Önce adını yaz, arkadaşların seni böyle görecek.'); $('ad').focus(); return ''; } koy('by_ad', a); return a; };
+    const katil = async () => {
+      const a = adAl(), k = $('kod').value.replace(/\D/g, ''), b = $('katil'); if (!a || b.disabled) return;
+      if (k.length !== 5) { hataYaz('Oda kodu 5 rakamdan oluşur.'); $('kod').focus(); return; }
+      Ses.baslat(); Ses.uyandir(); b.disabled = $('kur').disabled = true; hataYaz('Odaya bağlanıyorum.');
+      V = null; benimTur = 0; let ilk = null; const bekleyen = [];
+      try { benimTur = await BY.Oda.katil(k, a, (v) => (ilk === null ? bekleyen.push(v) : odaGeldi(v))); ilk = true; if (bekleyen.length) odaGeldi(bekleyen.pop()); } catch (e) { odaHatasi(e); if ($('katil')) $('katil').disabled = $('kur').disabled = false; }
+    };
+    $('katil').onclick = katil; $('kur').onclick = () => { if (adAl()) { odada = true; kategori(); } };
+    $('kod').oninput = () => { $('kod').value = $('kod').value.replace(/\D/g, ''); }; $('kod').onkeydown = $('ad').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (e.target.id === 'kod') katil(); else $('kod').focus(); } };
+  }
+  async function odaKur() {
+    const b = $('ilerle'), oyun = { kat: katYazi(), sv: ayar.seviye }; if (b.disabled) return;
+    Ses.baslat(); Ses.uyandir();
+    if (BY.Oda.acik) { BY.Oda.ayarla(oyun); return lobi(); }
+    b.disabled = true; b.textContent = 'Oda kuruluyor'; V = null; benimTur = 0;
+    try { await BY.Oda.kur(adim(), oyun, odaGeldi); } catch (e) { arkadas(); odaHatasi(e); }
+  }
+  // Odadaki her değişiklikte çağrılır; null, odanın kapandığını bildirir
+  function odaGeldi(v) {
+    if (!v) { V = null; odada = false; return arkadas('Oda kapandı.'); }
+    const ilk = !V; V = v; odada = v.kurucuyum; const e = govde.dataset.ekran;
+    if (v.oyun.durum === 'oyun' && v.oyun.tur > benimTur) return odaTuru();
+    // Bağlı herkes bitirince kurucunun telefonu turu kapatır
+    if (v.kurucuyum && v.oyun.durum === 'oyun' && v.oyuncular.every((p) => !p.bagli || p.tur === v.oyun.tur && p.bitti)) BY.Oda.ayarla({ durum: 'bekliyor' });
+    if (ilk || e === 'lobi') return lobi();
+    if (e === 'sonuc') odaKarne(); else if (O) rakipler();
+  }
+  const siraliPuan = () => (V ? V.oyuncular.filter((p) => p.tur === V.oyun.tur) : []).sort((a, b) => b.puan - a.puan || a.zaman - b.zaman);
+  const oyuncuSatir = (p, sag) => `<li class="${p.ben ? 'ben' : ''} ${p.bagli ? '' : 'kopuk'}"><b>${kacis(p.ad)}${p.ben ? ' (sen)' : ''}</b><span>${sag}</span></li>`;
+  function lobi() {
+    const yeni = govde.dataset.ekran !== 'lobi'; if (yeni) ekranAc('lobi');
+    const v = V, suruyor = v.oyun.durum === 'oyun', link = /^http/.test(location.protocol) ? `${location.origin}${location.pathname}?oda=${v.kod}` : '';
+    if (yeni) {
+      sahne.innerHTML = `<div class="secim lobi"><header>${geriTusu()}<div><h1>Oda</h1><p id="oda-ayar"></p></div></header><div class="halka">${halka({})}<div class="orta"><span>oda kodu</span><strong>${v.kod}</strong></div></div>
+        ${link ? '<button type="button" class="ikinci" id="davet">Arkadaşlarını davet et</button>' : ''}<ul class="oyuncular" id="oyuncular"></ul><p class="oda-not" id="oda-not" role="status"></p>${v.kurucuyum ? secimAlt('Oyunu başlat') : ''}</div>`;
+      sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;
+      if (v.kurucuyum) $('ilerle').onclick = odaBasla;
+      if ($('davet')) $('davet').onclick = async () => {
+        const url = $('davet').dataset.link, metin = `Bilgi Yörüngesi oynayalım! Oda kodu: ${V.kod}`;
+        try { if (navigator.share) await navigator.share({ text: metin, url }); else { await navigator.clipboard.writeText(`${metin}\n${url}`); hataYaz('Davet kopyalandı, istediğin yere yapıştır.'); } } catch (e) { if (e.name !== 'AbortError') hataYaz(`Bağlantı: ${url}`); }
+      };
+    }
+    if ($('davet')) $('davet').dataset.link = link;
+    $('oda-ayar').textContent = `${katAdi(v.oyun.kat)}, ${(SEVIYE[v.oyun.sv] || '').toLocaleLowerCase('tr')}`;
+    sahne.querySelectorAll('.lobi .harf').forEach((b, i) => { b.className = `harf ${i < v.oyuncular.length ? 'dogru' : ''}`; });
+    $('oyuncular').innerHTML = v.oyuncular.map((p) => oyuncuSatir(p, !p.bagli ? 'bağlantısı koptu' : p.kurucu ? 'kurucu' : 'hazır')).join('');
+    if (!v.kurucuyum) hataYaz(suruyor ? 'Tur sürüyor, bitince yenisine katılırsın.' : 'Kurucu başlatınca oyun açılır.'); else hataYaz(v.oyuncular.length < 2 ? 'Kodu arkadaşlarına gönder, katılanlar burada görünür.' : '');
+  }
+  function odaBasla() {
+    if (!V || !V.kurucuyum || V.oyun.durum === 'oyun') return;
+    Ses.baslat(); Ses.uyandir();
+    yukle.then(() => { const l = sec(V.oyun.kat === 'tumu' ? KATEGORI.map((x) => x[0]) : V.oyun.kat.split(',').filter((k) => banka[k]), V.oyun.sv); BY.Oda.ayarla({ durum: 'oyun', tur: V.oyun.tur + 1, sorular: JSON.stringify(l.map((q) => q && [q.soru, q.cevap, q.kat, q.sv])) }); }, () => hataYaz('Sorular yüklenemedi. Sayfayı yenileyip tekrar dene.'));
+  }
+  // Sorular odadan gelir, böylece herkes aynı soruları görür
+  function odaSorulari() {
+    let l = []; try { l = JSON.parse(V.oyun.sorular); } catch (_) { /* boş tur */ }
+    return HARF.map((harf, i) => { const q = Array.isArray(l) && l[i]; return q && typeof q[0] === 'string' && Array.isArray(q[1]) && q[1].length && q[1].every((c) => typeof c === 'string' && c) && banka[q[2]] ? { soru: q[0], cevap: q[1], kat: q[2], sv: +q[3] || 0, harf } : null; });
+  }
+  function odaTuru() {
+    benimTur = V.oyun.tur; const oyun = V.oyun;
+    BY.Oda.bildir({ tur: benimTur, puan: 0, dogru: 0, harf: 0, bitti: false });
+    tur(oyun.sv, oyun.kat.includes(',') ? 'ozel' : oyun.kat, () => odaSorulari(), true);
+  }
+  // Geri sayım: iPhone klavyeyi yalnızca dokunuşla açtığı için o sırada ekrana dokunmak yazı kutusunu açar
+  function geriSay(o, bitti) {
+    const p = document.createElement('div'); let n = 3; p.className = 'geri-say'; p.innerHTML = `<div><strong>3</strong>${dokunmatik ? '<p>Klavyeyi açmak için ekrana dokun</p>' : ''}</div>`; sahne.appendChild(p);
+    p.onmousedown = (e) => e.preventDefault(); p.onclick = () => { Ses.baslat(); Ses.uyandir(); odak(); p.classList.add('dokundu'); };
+    Ses.az(); o.sayac = setInterval(() => { if (O !== o) return clearInterval(o.sayac); if (--n) { p.querySelector('strong').textContent = n; Ses.az(); return; } clearInterval(o.sayac); p.remove(); bitti(); }, 1000);
+  }
+  function rakipler() {
+    if (!V || !O || !O.oda) return; const l = siraliPuan(), b = l.findIndex((p) => p.ben) + 1;
+    if ($('sira')) $('sira').textContent = b && l.length > 1 ? `${b}. sıra` : '';
+    if ($('rakipler')) $('rakipler').innerHTML = l.map((p) => oyuncuSatir(p, p.bitti ? `${sayi(p.puan)} bitti` : sayi(p.puan))).join('');
+  }
+  const odaBildir = (o, ek = {}) => { if (o.oda) BY.Oda.bildir({ puan: Math.max(0, Math.round(o.puan)), dogru: o.durum.filter((x) => x === 'dogru').length, harf: o.durum.filter((x) => x === 'dogru' || x === 'yanlis').length, ...ek }); };
+  function odaKarne() {
+    const e = $('oda-karne'); if (!e || !V) return; const l = siraliPuan(), oynayan = l.filter((p) => p.bagli && !p.bitti).length, ben = l.findIndex((p) => p.ben);
+    e.innerHTML = `<h3>${oynayan ? `${oynayan} kişi hâlâ oynuyor` : l.length > 1 && ben === 0 ? 'Odanın birincisi sensin!' : l.length > 1 ? `Birinci ${kacis(l[0].ad)}` : 'Oda sıralaması'}</h3><ol class="oyuncular">${l.map((p) => oyuncuSatir(p, `${sayi(p.puan)}${p.bitti ? '' : p.bagli ? ' oynuyor' : ' koptu'}`)).join('')}</ol>`;
+    const y = $('yine'); if (V.kurucuyum) { y.disabled = V.oyun.durum === 'oyun'; y.textContent = y.disabled ? 'Bekleniyor' : 'Yeni tur'; }
+  }
+  function odadanCik() {
+    const cik = () => { const k = V && V.kurucuyum; V = null; odada = false; BY.Oda.cik(k); arkadas(); };
+    if (!V || !V.kurucuyum || V.oyuncular.length < 2 || sahne.querySelector('.perde')) { if (!sahne.querySelector('.perde')) cik(); return; }
+    const p = document.createElement('div'); p.className = 'perde'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true');
+    p.innerHTML = '<div><h2>Oda kapansın mı?</h2><p>Odayı sen kurdun. Çıkarsan herkes için kapanır.</p><button type="button" class="buyuk">Odada kal</button><button type="button" class="ikinci">Odayı kapat</button></div>';
+    sahne.appendChild(p); p.querySelector('.buyuk').onclick = () => p.remove(); p.querySelector('.ikinci').onclick = cik; p.querySelector('.buyuk').focus();
   }
 
   // ---------------------------------------------------------------- oyun
   function basla() {
     if (ayar.kat === 'ozel' && !ayar.ozel.length) return kategori();
-    Ses.baslat(); dur();
-    const o = O = { sorular: HARF.map(() => null), durum: HARF.map(() => ''), i: -1, tur: 1, pas: PAS, kalan: SURE * 1000, puan: 0, seri: 0, seriP: 0, arti: 0, yanlis: 0, bilmem: 0, seviye: ayar.seviye, akiyor: false, son: 0, no: 0, alinan: {}, ipuclu: {}, coin: 0, on: '', kuyruk: '', yut: '', once: '' };
-    govde.dataset.ekran = 'oyun'; ciz();
-    gecmis();
-    const git = () => { if (O !== o) return; o.sorular = sec(katlar(), o.seviye); o.durum = o.sorular.map((q) => (q ? '' : 'yok')); siradaki(); o.kare = requestAnimationFrame(akis); };
-    if (BY.hazir) git(); else yukle.then(git, () => { $('soru').querySelector('h2').textContent = 'Sorular yüklenemedi. Sayfayı yenileyip tekrar dene.'; });
+    Ses.baslat(); tur(ayar.seviye, ayar.kat, () => sec(katlar(), ayar.seviye), false);
+  }
+  function tur(seviye, kat, sorulari, oda) {
+    dur();
+    const o = O = { sorular: HARF.map(() => null), durum: HARF.map(() => ''), i: -1, tur: 1, pas: PAS, kalan: SURE * 1000, puan: 0, seri: 0, seriP: 0, arti: 0, yanlis: 0, bilmem: 0, seviye, kat, oda, akiyor: false, son: 0, no: 0, alinan: {}, ipuclu: {}, coin: 0, on: '', kuyruk: '', yut: '', once: '' };
+    govde.dataset.ekran = 'oyun'; ciz(); gecmis(); rakipler();
+    const git = () => { if (O !== o) return; o.sorular = sorulari(); o.durum = o.sorular.map((q) => (q ? '' : 'yok')); siradaki(); o.kare = requestAnimationFrame(akis); };
+    const hazir = () => yukle.then(git, () => { if (O === o) $('soru').querySelector('h2').textContent = 'Sorular yüklenemedi. Sayfayı yenileyip tekrar dene.'; });
+    if (oda) geriSay(o, hazir); else if (BY.hazir) git(); else hazir();
   }
   // Telefon, klavyeyi ancak dokunuşla aynı anda odak verilirse açar; bu yüzden yazı kutusu sorulardan önce çizilir.
   function ciz() {
     sahne.innerHTML = `<div class="oyun">
-      <div class="ust"><button type="button" class="by-dugme" id="durak" aria-label="Duraklat">${IKON.dur}</button><span class="puan"><b id="puan">0</b> puan<span class="coin"><i></i><span id="coin">${sayi(coin)}</span></span></span></div>
+      <div class="ust"><button type="button" class="by-dugme" id="durak" aria-label="Duraklat">${IKON.dur}</button><span class="puan"><b id="puan">0</b> puan<span class="coin"><i></i><span id="coin">${sayi(coin)}</span></span><span class="sira" id="sira"></span></span></div>
       <div class="halka">${halka(O.durum)}<div class="orta"><strong class="sn" role="timer">${SURE}</strong><span>saniye</span></div></div>
       <section class="soru" id="soru"><div class="ic"><b class="bas-harf"></b><span class="sn kucuk" aria-hidden="true">${SURE}</span><p class="kat"></p><p class="not"></p><h2></h2></div>
         <form class="yaz" autocomplete="off"><div class="bekle"><i></i><i></i><i></i><span></span></div><span class="on" id="on" aria-hidden="true"></span><input id="cevap" type="text" aria-label="Cevabını yaz" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="40"><button type="button" class="gonder" aria-label="Cevabı gönder">${IKON.gonder}</button></form>
         <div class="gucler"><button type="button" class="guc" id="ipucu"><span class="guc-ad">${IKON.ipucu}<em>İpucu</em></span><small></small></button><button type="button" class="guc" id="eksure"><span class="guc-ad">+${EK_SURE}<em>sn</em></span><small></small></button></div></section>
-      <div class="tuslar"><div class="tus"><span class="hak" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" id="pas">Pas</button></div><div class="tus"><button type="button" id="bilmem" aria-label="Bilmiyorum" title="Bilmiyorum">${IKON.carpi}</button></div></div></div>`;
+      <div class="tuslar"><div class="tus"><span class="hak" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" id="pas">Pas</button></div><div class="tus"><button type="button" id="bilmem" aria-label="Bilmiyorum" title="Bilmiyorum">${IKON.carpi}</button></div></div>${O.oda ? '<ul class="rakipler oyuncular" id="rakipler" aria-label="Oda sıralaması"></ul>' : ''}</div>`;
     sahne.querySelectorAll('.tuslar, .gonder, .gucler').forEach((e) => { e.onpointerdown = e.onmousedown = (x) => x.preventDefault(); }); // odak kutuda kalsın
     $('durak').onclick = durakla; $('ipucu').onclick = ipucuAl; $('eksure').onclick = sureAl;
     boyut(); odak();
@@ -248,7 +372,7 @@ window.BY = window.BY || {};
     yaz('#puan', sayi(Math.max(0, o.puan)));
     $('bilmem').disabled = false; g.value = ''; o.alinan.ipucu = !!o.ipuclu[i]; onYaz(hazirHarf(q, o.ipuclu[i] ? 2 : 1)); haklar();
     g.setAttribute('aria-label', `Cevabını yaz, ilk harfi ${h}`);
-    const ac = () => { if (O !== o || o.no !== no || o.akiyor || o.kilit || o.durdu) return; Ses.sus(); clearTimeout(o.bekle); o.is = null; s.classList.remove('okunuyor'); o.akiyor = true; o.son = performance.now(); };
+    const ac = () => { if (O !== o || o.no !== no || o.akiyor || o.kilit || o.durdu && !o.oda) return; Ses.sus(); clearTimeout(o.bekle); o.is = null; s.classList.remove('okunuyor'); o.akiyor = true; o.son = performance.now(); };
     o.ac = ac;
     g.oninput = () => { if (o.kilit) { g.value = q.cevap[0]; return; } if (o.durdu) return; if (!o.akiyor && g.value) ac(); hazirYut(o, g); if (tamam(q, o, g.value)) sonuc(true); };
     // Gönderme form olayına bağlı değil: çerçeve içinde form gönderimi kapalı olabilir
@@ -278,12 +402,12 @@ window.BY = window.BY || {};
     s.querySelector('.not').innerHTML = dogru ? `<b>+${sayi(kazanc)}</b> Doğru!` : `<b class="eksi">${eksi(kazanc)}</b> Doğru cevap bu.`;
     if (ek) seriGoster(o.seri, ek);
     duyur(dogru ? `Doğru${ek ? `. ${o.seri} doğru üst üste, ${ek} ek puan` : ''}` : `Doğru cevap: ${q.cevap[0]}`);
-    Ses[ek ? 'seri' : dogru ? 'dogru' : 'yanlis']();
+    odaBildir(o); Ses[ek ? 'seri' : dogru ? 'dogru' : 'yanlis']();
     sonra(o, () => { if (O !== o) return; o.kilit = false; siradaki(); }, ek ? 1600 : dogru ? 900 : 2200);
   }
   function akis(t) {
     const o = O; if (!o) return;
-    if (o.akiyor) { const s = Math.min(250, t - o.son); if (s > 0) o.kalan -= s; o.son = t; }
+    if (o.akiyor) { const s = o.oda ? t - o.son : Math.min(250, t - o.son); if (s > 0) o.kalan -= s; o.son = t; }
     const sn = Math.max(0, Math.ceil(o.kalan / 1000));
     if (o.yazilan !== sn) { o.yazilan = sn; yaz('.sn', sn); govde.classList.toggle('az-sure', sn <= 20); if (sn <= 10 && sn > 0) Ses.az(); }
     const y = sahne.querySelector('.kalan'); if (y) y.style.strokeDashoffset = Math.max(0, 100 - o.kalan / SURE / 10);
@@ -291,22 +415,23 @@ window.BY = window.BY || {};
     if (o.kalan <= 0) return bitir();
     o.kare = requestAnimationFrame(akis);
   }
-  function dur() { govde.classList.remove('az-sure', 'bekliyor'); if (O) { cancelAnimationFrame(O.kare); clearTimeout(O.bekle); O = null; } Ses.sus(); }
+  function dur() { govde.classList.remove('az-sure', 'bekliyor'); if (O) { cancelAnimationFrame(O.kare); clearTimeout(O.bekle); clearInterval(O.sayac); O = null; } Ses.sus(); }
 
   // Duraklat: soru örtülür, süre durur
   function durakla() {
     const o = O; if (!o || o.durdu || o.i < 0) return;
-    o.durdu = true; o.akti = o.akiyor; o.akiyor = false; clearTimeout(o.bekle); Ses.sus(); if (document.activeElement) document.activeElement.blur();
+    if (o.oda) o.ac(); // odada süre durmaz, yoksa duraklatan fazladan düşünürdü
+    o.durdu = true; if (!o.oda) { o.akti = o.akiyor; o.akiyor = false; clearTimeout(o.bekle); } Ses.sus(); if (document.activeElement) document.activeElement.blur();
     const p = document.createElement('div'); p.className = 'perde'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-label', 'Duraklatıldı');
-    p.innerHTML = `<div><h2>Duraklatıldı</h2><p>${Math.ceil(o.kalan / 1000)} saniyen kaldı.</p>${sesTuslari()}<button type="button" class="buyuk">Devam et</button><button type="button" class="ikinci">Turu bitir</button><button type="button" class="metin">Ana sayfaya dön</button></div>`;
+    p.innerHTML = `<div>${o.oda ? '<h2>Oyun sürüyor</h2><p>Odada süre durmaz, arkadaşların oynamaya devam ediyor.</p>' : `<h2>Duraklatıldı</h2><p>${Math.ceil(o.kalan / 1000)} saniyen kaldı.</p>`}${sesTuslari()}<button type="button" class="buyuk">Devam et</button><button type="button" class="ikinci">Turu bitir</button><button type="button" class="metin">${o.oda ? 'Odadan çık' : 'Ana sayfaya dön'}</button></div>`;
     sahne.firstChild.inert = true; sahne.appendChild(p); sesBagla(p);
     const kapat = () => { p.remove(); sahne.firstChild.inert = false; o.durdu = false; };
     p.querySelector('.buyuk').onclick = () => {
-      kapat(); Ses.baslat(); odak();
+      kapat(); Ses.baslat(); odak(); if (o.oda) return;
       if (o.kilit) { const f = o.is; if (f) sonra(o, f, 300); } else if (o.akti) { o.akiyor = true; o.son = performance.now(); } else o.ac();
     };
     p.querySelector('.ikinci').onclick = () => { kapat(); o.kilit = false; bitir(); };
-    p.querySelector('.metin').onclick = giris;
+    p.querySelector('.metin').onclick = () => { if (!o.oda) return giris(); kapat(); if (V && V.kurucuyum && V.oyuncular.length > 1) { o.durdu = true; odadanCik(); const k = sahne.querySelector('.perde .buyuk'); k.onclick = () => { sahne.querySelector('.perde').remove(); o.durdu = false; odak(); }; } else odadanCik(); };
     p.querySelector('.buyuk').focus();
   }
 
@@ -316,21 +441,23 @@ window.BY = window.BY || {};
     const say = (d) => o.durum.filter((x) => x === d).length, d = say('dogru'), kalan = Math.max(0, Math.ceil(o.kalan / 1000) - (o.ekSure || 0)), n = o.sorular.filter(Boolean).length;
     const bitti = !o.durum.includes('') && !o.durum.includes('pas'), sure = Math.round(kalan * SANIYE * (n ? d / n : 0)), tam = n > 0 && d === n ? TAM : 0, toplam = Math.max(0, Math.round(o.puan + sure + tam));
     o.coin = Math.round(toplam * COIN.oran); coinEkle(o.coin);
-    const en = enIyi(), a = anahtar(), eskiEn = en[a] || 0, rekor = toplam > eskiEn; if (rekor) { en[a] = toplam; koy(EN_IYI, en); }
+    const en = enIyi(), a = `${o.kat}|${o.seviye}`, eskiEn = en[a] || 0, rekor = toplam > eskiEn; if (rekor) { en[a] = toplam; koy(EN_IYI, en); }
     const kacan = HARF.map((h, i) => [h, i]).filter(([, i]) => o.sorular[i] && o.durum[i] !== 'dogru');
-    govde.dataset.ekran = 'sonuc'; Ses.final();
+    const misafir = o.oda && !(V && V.kurucuyum); govde.dataset.ekran = 'sonuc'; Ses.final();
     const satir = (ad, v) => `<div><dt>${ad}</dt><dd>${v}</dd></div>`;
     sahne.innerHTML = `<div class="oyun sonuc"><div class="halka">${halka(O.durum)}<div class="orta"><strong>${sayi(toplam)}</strong><span>puan</span></div></div>
       <section class="karne"><h2>${d === n ? 'Bütün çember yeşil!' : `28 sorudan ${d} doğru`}</h2>
-        <p class="alt-baslik">${AD[ayar.kat]}, ${SEVIYE[o.seviye].toLocaleLowerCase('tr')}. ${rekor && eskiEn ? `Yeni en iyi puanın, öncekinden ${sayi(toplam - eskiEn)} fazla.` : eskiEn && !rekor ? `En iyi puanın ${sayi(eskiEn)}.` : !bitti && o.kalan <= 0 ? 'Süre doldu.' : ''}</p>
-        <p class="sayi"><span class="dogru">${d} doğru</span><span class="yanlis">${o.yanlis} yanlış</span><span class="yanlis">${o.bilmem} bilmiyorum</span><span class="pas">${say('pas')} pas</span></p>
+        <p class="alt-baslik">${AD[o.kat]}, ${SEVIYE[o.seviye].toLocaleLowerCase('tr')}. ${rekor && eskiEn ? `Yeni en iyi puanın, öncekinden ${sayi(toplam - eskiEn)} fazla.` : eskiEn && !rekor ? `En iyi puanın ${sayi(eskiEn)}.` : !bitti && o.kalan <= 0 ? 'Süre doldu.' : ''}</p>
+        ${o.oda ? '<div id="oda-karne"></div>' : ''}<p class="sayi"><span class="dogru">${d} doğru</span><span class="yanlis">${o.yanlis} yanlış</span><span class="yanlis">${o.bilmem} bilmiyorum</span><span class="pas">${say('pas')} pas</span></p>
         <dl>${satir('Doğrular', `+${sayi(o.arti)}`)}${satir('Üst üste', `+${sayi(o.seriP)}`)}${satir('Eksiler', eksi(o.yanlis * YANLIS + o.bilmem * GEC))}${satir(`${kalan} saniye`, `+${sayi(sure)}`)}${tam ? satir('Hepsi doğru', `+${TAM}`) : ''}</dl>
         <p class="coin kazanc"><i></i>${o.coin ? `${sayi(o.coin)} coin kazandın, ` : ''}${sayi(coin)} coinin var.</p>
         ${kacan.length ? `<h3>Bir dahaki sefere bilirsin</h3><ul>${kacan.map(([h, i]) => `<li><b class="harf ${o.durum[i]}">${h}</b><p>${kacis(o.sorular[i].soru)}<strong>${kacis(o.sorular[i].cevap[0])}</strong></p></li>`).join('')}</ul>` : ''}
-        <div class="son-alt"><button type="button" class="buyuk" id="yine">Yeni tur</button><button type="button" class="ikinci" id="degis">Kategoriyi değiştir</button></div>
+        <div class="son-alt"><button type="button" class="buyuk" id="yine">Yeni tur</button><button type="button" class="ikinci" id="degis">${misafir ? 'Odadan çık' : 'Kategoriyi değiştir'}</button></div>${o.oda && !misafir ? '<button type="button" class="metin" id="cik">Odayı kapat</button>' : ''}
       </section></div>`;
+    if (o.oda) odaBildir(o, { puan: toplam, bitti: true });
     O = null; sahne.scrollTop = 0; const y = sahne.querySelector('.kalan'); y.style.strokeDashoffset = 100 - kalan / SURE * 100;
-    $('yine').onclick = basla; $('degis').onclick = () => kategori();
+    if (!o.oda) { $('yine').onclick = basla; $('degis').onclick = () => kategori(); return; }
+    odaKarne(); if (misafir) { $('yine').remove(); $('degis').onclick = odadanCik; } else { $('yine').onclick = odaBasla; $('degis').onclick = () => kategori(); $('cik').onclick = odadanCik; }
   }
 
   // ---------------------------------------------------------------- pencere olayları
@@ -338,7 +465,7 @@ window.BY = window.BY || {};
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && O) { if (O.durdu) sahne.querySelector('.perde .buyuk').click(); else durakla(); } });
   for (const x of ['focusin', 'focusout']) addEventListener(x, () => { if (cerceve && dokunmatik || iphone) requestAnimationFrame(boyut); });
   addEventListener('popstate', () => { geri(); if (govde.dataset.ekran !== 'giris') gecmis(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) durakla(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !(O && O.oda)) durakla(); });
   addEventListener('pagehide', () => Ses.sus());
   // Yeni sürüm inince sayfa kendini yeniler; oyun sürüyorsa giriş ekranına dönülmesi beklenir
   if (!cerceve && 'serviceWorker' in navigator && /^http/.test(location.protocol)) {
@@ -347,6 +474,8 @@ window.BY = window.BY || {};
     sw.addEventListener('controllerchange', () => { if (!eskiVar) return; yeniSurum = true; if (govde.dataset.ekran === 'giris') location.reload(); });
   }
   if (document.fonts) document.fonts.ready.then(onOlc);
-  boyut(); giris();
+  boyut();
+  const davet = (new URLSearchParams(location.search).get('oda') || '').replace(/\D/g, '').slice(0, 5);
+  if (davet && BY.odaAyar) { if (!cerceve) history.replaceState(null, '', location.pathname); arkadas('', davet); } else giris();
   BY.deneme = { durum: () => O, banka, sec, dogruMu, HARF, sira: siradaki, coin: (n) => { if (n !== undefined) coinEkle(n - coin); return coin; } };
 })();
