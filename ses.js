@@ -1,4 +1,4 @@
-// ses.js — oyunun efektleri ve soruların sesli okunması. Efektler anlık üretilir, ses dosyası yüklenmez.
+// ses.js — oyunun efektleri ve soruların sesli okunması. Efektler anlık üretilir, sorular kayıttan okunur.
 window.BY = window.BY || {};
 BY.Ses = (function () {
   const oku = (k) => { try { return localStorage.getItem(k) === '1'; } catch (_) { return false; } };
@@ -33,7 +33,46 @@ BY.Ses = (function () {
     return [[`${HARF_ADI[harf] || harf} harfi.`, 600], ...m.split('\n').filter(Boolean).map((p) => [p, BOSLUK[p.slice(-1)] || 0])];
   }
   let okumaNo = 0, bekle = 0;
+  // Sorular önceden kaydedilmiş sesle okunur (sesler/ klasörü, ses-kayit/ hazırlar). Kayıt yoksa ya da
+  // internet yetişmezse cihazın kendi sesi devreye girer.
+  const calar = new Audio(), SESSIZ = `data:audio/wav;base64,${btoa('RIFF\x44\x03\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x20\x03\0\0' + '\x80'.repeat(800))}`;
+  const inen = new Map(); let kayitVar = !!window.fetch, acildi = false;
+  calar.preload = 'auto'; calar.setAttribute('playsinline', '');
+  function ozet(s) { // ses-kayit/kaydet.py içindeki ozet() ile aynı olmalı
+    return [0x811c9dc5, 0x9747b28c].map((h) => { for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); }).join('').slice(0, 12);
+  }
+  const harfYolu = (h) => `./sesler/harf-${h.charCodeAt(0).toString(16)}.mp3`, soruYolu = (s) => { const o = ozet(s); return `./sesler/${o.slice(0, 2)}/${o}.mp3`; };
+  function indir(yol) {
+    if (!inen.has(yol)) {
+      const is = fetch(yol).then((r) => { if (r.status === 404 && yol.includes('harf-')) kayitVar = false; if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => URL.createObjectURL(b));
+      is.catch(() => { if (inen.get(yol) === is) inen.delete(yol); }); inen.set(yol, is);
+      if (inen.size > 16) { const eski = inen.keys().next().value; inen.get(eski).then((u) => URL.revokeObjectURL(u), () => {}); inen.delete(eski); }
+    }
+    return inen.get(yol);
+  }
+  const zamanli = (is, ms) => Promise.race([is, new Promise((_, red) => setTimeout(() => red(new Error('gecikti')), ms))]);
   if (K) K.getVoices();
+  // Cihazın sesiyle okur. Türkçe ses yoksa soruyu gözle okuyacak kadar bekler.
+  function cihazla(no, harf, soru, bitti) {
+    const s = ses(); if (!s) { bekle = setTimeout(() => { if (no === okumaNo) bitti(); }, 1100 + soru.length * 55); return; }
+    const l = parcala(harf, soru), git = (i) => {
+      if (no !== okumaNo) return; if (i >= l.length) return bitti();
+      const u = new SpeechSynthesisUtterance(l[i][0]); u.voice = s; u.lang = 'tr-TR'; u.rate = i ? .92 : .8; u.pitch = 1;
+      let gecti = false; u.onend = u.onerror = () => { if (gecti || no !== okumaNo) return; gecti = true; bekle = setTimeout(() => git(i + 1), i + 1 < l.length ? l[i][1] : 0); };
+      BY._okunan = u; K.speak(u);
+    };
+    git(0);
+  }
+  const cal = (u) => new Promise((ok, red) => { calar.onended = ok; calar.onerror = () => red(new Error('çalınamadı')); calar.src = u; calar.play().catch(red); });
+  async function kayitla(no, harf, soru, bitti) {
+    let basladi = false;
+    try {
+      const [h, s] = await zamanli(Promise.all([indir(harfYolu(harf)), indir(soruYolu(soru))]), 2500);
+      if (no !== okumaNo) return; await cal(h); basladi = true;
+      await new Promise((ok) => { bekle = setTimeout(ok, 480); }); // kaydın kendi başı ve sonuyla birlikte 0,6 saniye
+      if (no !== okumaNo) return; await cal(s); if (no === okumaNo) bitti();
+    } catch (_) { if (no !== okumaNo) return; if (basladi) bitti(); else cihazla(no, harf, soru, bitti); }
+  }
   return {
     baslat,
     dogru: () => { cam(587.3, 0); cam(880, .09); },
@@ -41,25 +80,25 @@ BY.Ses = (function () {
     yanlis: () => { ton(196, .32, 0, .2, 'triangle', 130); },
     pas: () => ton(440, .14, 0, .1, 'sine', 330),
     // iPhone sesli okumaya ancak bir dokunuş sırasında bir kez konuşulduysa sonradan da izin verir
-    uyandir() { if (K && !okumaKapali && !K.speaking) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; K.speak(u); } },
+    uyandir() {
+      if (okumaKapali) return;
+      if (K && !K.speaking) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; K.speak(u); }
+      if (!acildi) { calar.src = SESSIZ; calar.play().then(() => { acildi = true; }, () => {}); }
+    },
     coin: () => { ton(988, .1, 0, .12); ton(1318.5, .35, .08, .14); },
     sec: () => { baslat(); ton(660, .07, 0, .07); },
     az: () => ton(988, .09, 0, .07),
     final: () => [293.7, 440, 587.3, 740, 880].forEach((f, i) => cam(f, i * .13, .14)),
     parcala,
-    // Türkçe ses yoksa 0 döner, oyun okuma süresi kadar bekler. Varsa okumanın en uzun süresini (ms) döner.
+    // Sıradaki sorunun sesini önceden indirir, böylece soru gelince beklenmez
+    hazirla(harf, soru) { if (!okumaKapali && kayitVar) { indir(harfYolu(harf)).catch(() => {}); indir(soruYolu(soru)).catch(() => {}); } },
+    // Okuma kapalıysa ya da okuyacak ses yoksa 0 döner, oyun okuma süresi kadar bekler. Yoksa okumanın en uzun süresini (ms) döner.
     oku(harf, soru, bitti) {
-      const s = okumaKapali ? null : ses(); if (!s) return 0;
-      this.sus(); const no = okumaNo, l = parcala(harf, soru);
-      const git = (i) => {
-        if (no !== okumaNo) return; if (i >= l.length) return bitti();
-        const u = new SpeechSynthesisUtterance(l[i][0]); u.voice = s; u.lang = 'tr-TR'; u.rate = i ? .92 : .8; u.pitch = 1;
-        let gecti = false; u.onend = u.onerror = () => { if (gecti || no !== okumaNo) return; gecti = true; bekle = setTimeout(() => git(i + 1), i + 1 < l.length ? l[i][1] : 0); };
-        BY._okunan = u; K.speak(u);
-      };
-      git(0); return 5000 + soru.length * 140 + l.reduce((t, p) => t + p[1] + 400, 0);
+      const kayit = kayitVar && navigator.onLine !== false; if (okumaKapali || (!kayit && !ses())) return 0;
+      this.sus(); const no = okumaNo; if (kayit) kayitla(no, harf, soru, bitti); else cihazla(no, harf, soru, bitti);
+      return 7600 + soru.length * 140 + parcala(harf, soru).reduce((t, p) => t + p[1] + 400, 0);
     },
-    sus() { okumaNo++; clearTimeout(bekle); if (K && (K.speaking || K.pending)) K.cancel(); },
+    sus() { okumaNo++; clearTimeout(bekle); if (!calar.paused) calar.pause(); if (K && (K.speaking || K.pending)) K.cancel(); },
     get efektKapali() { return efektKapali; }, set efektKapali(v) { efektKapali = v; yaz('by_efekt_kapali', v); },
     get okumaKapali() { return okumaKapali; }, set okumaKapali(v) { okumaKapali = v; yaz('by_okuma_kapali', v); if (v) this.sus(); },
   };

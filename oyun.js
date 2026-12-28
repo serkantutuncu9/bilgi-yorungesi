@@ -148,7 +148,7 @@ window.BY = window.BY || {};
     if (kur) { e.innerHTML = '<button type="button" class="metin">Ana ekrana ekle</button>'; e.firstChild.onclick = () => { kur.prompt(); kur = null; e.textContent = ''; }; }
     else if (/iphone|ipad/i.test(navigator.userAgent)) e.textContent = 'Ana ekrana eklemek için Paylaş menüsünde “Ana Ekrana Ekle”ye dokun.';
   }
-  const sesTuslari = () => `<div class="sesler"><label><input type="checkbox" data-s="okuma" ${Ses.okumaKapali ? '' : 'checked'}><span>Soruları sesli oku</span></label><label><input type="checkbox" data-s="efekt" ${Ses.efektKapali ? '' : 'checked'}><span>Ses efektleri</span></label></div>`;
+  const sesTuslari = () => `<div class="sesler"><label><input type="checkbox" data-s="okuma" ${Ses.okumaKapali ? '' : 'checked'}><span>Soruları sesli oku</span></label><label><input type="checkbox" data-s="efekt" ${Ses.efektKapali ? '' : 'checked'}><span>Ses efektleri</span></label><p class="ses-not">Seslendirme yapay zekâ ile üretildi.</p></div>`;
   const sesBagla = (kok) => kok.querySelectorAll('[data-s]').forEach((i) => { i.onchange = (e) => { e.stopPropagation(); Ses[i.dataset.s + 'Kapali'] = !i.checked; }; });
   // Çember: oyunda soruların durumunu, başlangıç sayfasında birkaç renkli harfi gösterir
   const aci = (i) => (i / HARF.length) * Math.PI * 2 - Math.PI / 2;
@@ -380,7 +380,7 @@ window.BY = window.BY || {};
   // ---------------------------------------------------------------- oyun
   function basla() {
     if (ayar.kat === 'ozel' && !ayar.ozel.length) return kategori();
-    Ses.baslat(); tur(ayar.seviye, ayar.kat, () => sec(katlar(), ayar.seviye), false);
+    Ses.baslat(); Ses.uyandir(); tur(ayar.seviye, ayar.kat, () => sec(katlar(), ayar.seviye), false);
   }
   function tur(seviye, kat, sorulari, oda) {
     dur();
@@ -474,6 +474,7 @@ window.BY = window.BY || {};
     // Türkçe ses varsa okuma bitince, yoksa sorunun uzunluğu kadar bekleyip süre başlar
     const okundu = Ses.oku(h, q.soru, ac), ms = okundu || 1100 + q.soru.length * 55;
     s.querySelector('.bekle span').textContent = okundu ? 'Soruyu dinle' : 'Soruyu oku'; sonra(o, ac, ms);
+    let y = i + 1; while (y < HARF.length && !uygun(y)) y++; if (y < HARF.length) Ses.hazirla(HARF[y], o.sorular[y].soru);
   }
   function seriGoster(n, puan) {
     const e = document.createElement('div'); e.className = 'seri'; e.setAttribute('aria-hidden', 'true');
