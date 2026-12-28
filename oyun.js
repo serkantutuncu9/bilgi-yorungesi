@@ -249,7 +249,7 @@ window.BY = window.BY || {};
     if (!not && !navigator.onLine) not = CEVRIMDISI;
     odada = false; ekranAc('arkadas');
     sahne.innerHTML = `<div class="secim arkadas"><header>${geriTusu()}<h1>Arkadaşlarınla oyna</h1></header>
-      <div class="kimlik">${avatarDugme()}<label class="alan"><span>Adın</span><input id="ad" type="text" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" value="${kacis(adim())}"></label></div>
+      <div class="kimlik">${avatarDugme()}<label class="alan"><span>Adın</span><input id="ad" type="text" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" value="${kacis(adim())}"></label></div>
       <div class="oda-kutu"><label class="alan"><span>Oda kodu</span><input id="kod" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="5 rakam" value="${kacis(kod)}"></label><button type="button" class="buyuk" id="katil">Odaya katıl</button></div>
       <p class="ya-da">ya da</p><button type="button" class="ikinci" id="kur">Yeni oda kur</button><p class="oda-not" id="oda-not" role="status">${kacis(not)}</p></div>`;
     sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;

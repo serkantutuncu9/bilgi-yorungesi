@@ -11,8 +11,9 @@ BY.Hesap = (function () {
   const zamanli = (soz, ms = 12000) => Promise.race([soz, new Promise((_, hata) => setTimeout(() => hata(new Error('zaman')), ms))]);
   const rastgele = () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
   const temiz = (m) => String(m).replace(/\s+/g, ' ').trim().slice(0, 40);
-  // Odada görünen ad en çok 16 harf: sığmazsa ortadaki adlar, yine sığmazsa soyadının gerisi kısalır
-  const kisa = (m) => { const s = temiz(m).split(' '), a = s[0], z = s[s.length - 1]; return m.length <= 16 || s.length < 2 ? m.slice(0, 16) : `${a} ${z}`.length <= 16 ? `${a} ${z}` : `${a.slice(0, 13)} ${z[0]}.`; };
+  // Odada ad soyadın tamamı görünür (en çok 40 harf). 19. sürüme dek 16 harfe kısalıyordu; öyle kaydedilmiş ad ilk eşitlemede bir kez tamamlanır
+  const kisa = (m) => temiz(m).slice(0, 40);
+  const eskiKisa = (m) => { const s = temiz(m).split(' '), a = s[0], z = s[s.length - 1]; return m.length <= 16 || s.length < 2 ? m.slice(0, 16) : `${a} ${z}`.length <= 16 ? `${a} ${z}` : `${a.slice(0, 13)} ${z[0]}.`; };
   const $ = (id) => document.getElementById(id);
   let F = null, auth, db, suren = null, durum = '', tazelendi = false;
 
@@ -72,7 +73,8 @@ BY.Hesap = (function () {
     await zamanli(baglan(), 20000);
     const k = al(KAYIT); if (!auth.currentUser || auth.currentUser.uid !== k.uid) { if (k.taban !== undefined) koy(ESKI, { uid: k.uid, taban: k.taban, adTaban: k.adTaban, avTaban: k.avTaban }); ayir(); throw new Error('silinmis'); }
     if (!tazelendi) { await zamanli(F.reload(auth.currentUser)).catch(() => {}); tazelendi = true; } // ad başka cihazda değişmiş olabilir
-    const ilk = k.taban === undefined, ben = BY.ilerleme.oku(); let avatar = '';
+    const ilk = k.taban === undefined; let ben = BY.ilerleme.oku(), avatar = '';
+    if (!ilk && !k.tamAd && k.adSoyad && ben.ad !== kisa(k.adSoyad) && ben.ad === eskiKisa(k.adSoyad)) { BY.ilerleme.yaz({ ...ben, ad: kisa(k.adSoyad) }); ben = BY.ilerleme.oku(); }
     if (!k.op) { k.op = rastgele(); k.fark = ilk ? 0 : ben.coin - k.taban; k.coinAn = ben.coin; koy(KAYIT, k); }
     const yeni = await zamanli(baglantiyla(async () => {
       const var_ = (await F.get(yer(k.uid))).val();
@@ -91,7 +93,7 @@ BY.Hesap = (function () {
     }), 20000);
     const simdi = BY.ilerleme.oku();
     BY.ilerleme.yaz({ coin: Math.max(0, yeni.coin + simdi.coin - k.coinAn), enIyi: yeni.enIyi || {}, ad: simdi.ad !== ben.ad ? simdi.ad : yeni.ad || simdi.ad, avatar: simdi.avatar !== ben.avatar ? simdi.avatar : avatar || simdi.avatar });
-    koy(KAYIT, { uid: k.uid, ePosta: k.ePosta, adSoyad: temiz(auth.currentUser.displayName || ''), taban: yeni.coin, adTaban: yeni.ad || '', avTaban: avatar });
+    koy(KAYIT, { uid: k.uid, ePosta: k.ePosta, adSoyad: temiz(auth.currentUser.displayName || ''), taban: yeni.coin, adTaban: yeni.ad || '', avTaban: avatar, tamAd: true });
     if (BY.ilerleme.oku().coin !== yeni.coin) return esit(); // yazma beklerken kazanılanlar da gitsin
   }
   async function adYaz(ad) {

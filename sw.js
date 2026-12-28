@@ -1,6 +1,6 @@
 // sw.js — ilk açılışta her şeyi cihaza indirir, sonra oyun internetsiz açılır.
 // Dosyalardan biri değişince SURUM da değişmeli, yoksa telefonlar eski sürümü göstermeye devam eder.
-const SURUM = '19';
+const SURUM = '20';
 const DOSYALAR = ['./', './index.html', './stil.css', './ses.js', './oyun.js', './resim.js', './avatar.js', './oda.js', './oda-ayar.js', './firebase.js', './hesap-ayar.js', './hesap.js', './gizlilik.html', './manifest.webmanifest',
   ...['cografya', 'tarih', 'bilim', 'dil', 'sanat', 'spor', 'teknoloji', 'yasam'].map((k) => `./sorular/${k}.js`),
   ...['latin-600', 'latin-ext-600', 'latin-800', 'latin-ext-800'].map((y) => `./yazi/baloo-2-${y}-normal.woff2`),
