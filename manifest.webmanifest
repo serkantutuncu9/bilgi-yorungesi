@@ -1,0 +1,17 @@
+{
+  "name": "Bilgi Yörüngesi",
+  "short_name": "Yörünge",
+  "description": "A'dan Z'ye 28 harf, 28 soru. Her yaşa bilgi yarışması.",
+  "lang": "tr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#13264d",
+  "theme_color": "#13264d",
+  "icons": [
+    { "src": "./simge/simge-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./simge/simge-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./simge/simge-maske-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
