@@ -7,7 +7,7 @@ BY.Oda = (function () {
   const zamanli = (soz, ms = 12000) => Promise.race([soz, new Promise((_, hata) => setTimeout(() => hata(new Error('zaman')), ms))]);
   const yer = (yol) => F.ref(db, yol);
   const betik = () => (window.FB ? Promise.resolve() : new Promise((tamam, hata) => {
-    const s = document.createElement('script'); s.src = './firebase.js'; s.onload = tamam; s.onerror = () => { s.remove(); hata(new Error('betik')); }; document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = `${(BY.yer && BY.yer.kok) || './'}firebase.js`; s.onload = tamam; s.onerror = () => { s.remove(); hata(new Error('betik')); }; document.head.appendChild(s);
   }));
   async function baglan() {
     await cikis; // önceki odadan çıkış bitmeden bağlanılırsa silinen kimlik yeni odayı koparır

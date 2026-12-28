@@ -2,6 +2,9 @@
 // Soru okunurken süre durur; okuma bitince ya da oyuncu yazmaya başlayınca süre akar.
 window.BY = window.BY || {};
 (function () {
+  // Oyun başka bir sitenin içine konursa sayfası BY.yer'i tanımlar:
+  // kok: dosyaların klasörü, donus ve donusAd: başlangıç ekranındaki geri bağlantısı, davet: oda davetinin açacağı adres
+  const YER = Object.assign({ kok: './', donus: '', donusAd: '', davet: '' }, BY.yer);
   const Ses = BY.Ses, $ = (id) => document.getElementById(id), sahne = $('sahne'), govde = document.body;
   const HARF = [...'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'], SURE = 180, PAS = 3;
   const KATEGORI = [['cografya', 'Coğrafya'], ['tarih', 'Tarih'], ['bilim', 'Bilim ve Doğa'], ['dil', 'Dil ve Edebiyat'], ['sanat', 'Sanat, Müzik ve Sinema'], ['spor', 'Spor ve Oyunlar'], ['teknoloji', 'Teknoloji ve İcatlar'], ['yasam', 'Yaşam ve Kültür']];
@@ -82,7 +85,7 @@ window.BY = window.BY || {};
     });
   };
   const yukle = Promise.all(KATEGORI.map(([k]) => new Promise((tamam, hata) => {
-    const s = document.createElement('script'); s.src = `./sorular/${k}.js`; s.onload = tamam; s.onerror = hata; document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = `${YER.kok}sorular/${k}.js`; s.onload = tamam; s.onerror = hata; document.head.appendChild(s);
   }))).then(() => { BY.hazir = true; });
   yukle.catch(() => {});
   const karistir = (l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -136,7 +139,7 @@ window.BY = window.BY || {};
   const anaEkranda = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   let kur = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); kur = e; if (govde.dataset.ekran === 'giris') ekleYaz(); });
   function ekleYaz() {
-    const e = $('ekle'); if (!e || cerceve || anaEkranda() || !/^http/.test(location.protocol)) return;
+    const e = $('ekle'); if (!e || BY.yer || cerceve || anaEkranda() || !/^http/.test(location.protocol)) return;
     if (kur) { e.innerHTML = '<button type="button" class="metin">Ana ekrana ekle</button>'; e.firstChild.onclick = () => { kur.prompt(); kur = null; e.textContent = ''; }; }
     else if (/iphone|ipad/i.test(navigator.userAgent)) e.textContent = 'Ana ekrana eklemek için Paylaş menüsünde “Ana Ekrana Ekle”ye dokun.';
   }
@@ -156,7 +159,7 @@ window.BY = window.BY || {};
     if (yeniSurum) return location.reload();
     ekranAc('giris');
     const renk = { 0: 'dogru', 1: 'dogru', 2: 'pas', 3: 'dogru', 4: 'dogru', 5: 'yanlis', 6: 'dogru', 7: 'simdi' };
-    sahne.innerHTML = `<div class="giris"><div class="halka acilis" aria-hidden="true"><i class="gezen"></i>${halka(renk)}</div><h1>Bilgi<br>Yörüngesi</h1>
+    sahne.innerHTML = `<div class="giris"><div class="halka acilis" aria-hidden="true"><i class="gezen"></i>${halka(renk)}</div><h1>Bilgi<br>Yörüngesi</h1>${YER.donus ? `<a class="donus" href="${YER.donus}">${IKON.geri}<span>${YER.donusAd}</span></a>` : ''}
       <div class="giris-alt"><p>A’dan Z’ye 28 harf, 28 soru, ${SURE} saniye. Çemberi yeşile boya!</p><button class="buyuk" type="button" id="basla">Başla</button><p class="coin"><i></i>${sayi(coin)} coin</p>${sesTuslari()}<p class="ekle" id="ekle"></p></div></div>`;
     $('basla').onclick = () => (BY.odaAyar ? mod() : kategori()); sesBagla(sahne); ekleYaz(); sahne.scrollTop = 0;
   }
@@ -213,9 +216,11 @@ window.BY = window.BY || {};
   }
   const HATA = { yok: 'Bu kodla açık bir oda bulamadım. Kodu kontrol et.', dolu: 'Bu oda dolu, en çok 10 kişi oynayabilir.' };
   const hataYaz = (m) => { const e = $('oda-not'); if (e) e.textContent = m; };
-  const odaHatasi = (e) => hataYaz(HATA[e.message] || 'Odaya bağlanamadım. İnternetini kontrol edip tekrar dene.');
+  const CEVRIMDISI = 'İnternet bağlantın yok. Arkadaşlarınla oynamak için internet gerekir, Tek oyna internetsiz de çalışır.';
+  const odaHatasi = (e) => hataYaz(HATA[e.message] || !navigator.onLine && CEVRIMDISI || 'Odaya bağlanamadım. İnternetini kontrol edip tekrar dene.');
   const adim = () => al('by_ad', '');
   function arkadas(not = '', kod = '') {
+    if (!not && !navigator.onLine) not = CEVRIMDISI;
     odada = false; ekranAc('arkadas');
     sahne.innerHTML = `<div class="secim arkadas"><header>${geriTusu()}<h1>Arkadaşlarınla oyna</h1></header>${simge('cok').replace('resim', 'resim kapak')}
       <label class="alan"><span>Adın</span><input id="ad" type="text" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false" value="${kacis(adim())}"></label>
@@ -224,13 +229,13 @@ window.BY = window.BY || {};
     sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;
     const adAl = () => { const a = $('ad').value.replace(/\s+/g, ' ').trim(); if (!a) { hataYaz('Önce adını yaz, arkadaşların seni böyle görecek.'); $('ad').focus(); return ''; } koy('by_ad', a); return a; };
     const katil = async () => {
-      const a = adAl(), k = $('kod').value.replace(/\D/g, ''), b = $('katil'); if (!a || b.disabled) return;
+      const a = adAl(), k = $('kod').value.replace(/\D/g, ''), b = $('katil'); if (!a || b.disabled) return; if (!navigator.onLine) return hataYaz(CEVRIMDISI);
       if (k.length !== 5) { hataYaz('Oda kodu 5 rakamdan oluşur.'); $('kod').focus(); return; }
       Ses.baslat(); Ses.uyandir(); b.disabled = $('kur').disabled = true; hataYaz('Odaya bağlanıyorum.');
       V = null; benimTur = 0; let ilk = null; const bekleyen = [];
       try { benimTur = await BY.Oda.katil(k, a, (v) => (ilk === null ? bekleyen.push(v) : odaGeldi(v))); ilk = true; if (bekleyen.length) odaGeldi(bekleyen.pop()); } catch (e) { odaHatasi(e); if ($('katil')) $('katil').disabled = $('kur').disabled = false; }
     };
-    $('katil').onclick = katil; $('kur').onclick = () => { if (adAl()) { odada = true; kategori(); } };
+    $('katil').onclick = katil; $('kur').onclick = () => { if (!navigator.onLine) return hataYaz(CEVRIMDISI); if (adAl()) { odada = true; kategori(); } };
     $('kod').oninput = () => { $('kod').value = $('kod').value.replace(/\D/g, ''); }; $('kod').onkeydown = $('ad').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (e.target.id === 'kod') katil(); else $('kod').focus(); } };
   }
   async function odaKur() {
@@ -255,7 +260,7 @@ window.BY = window.BY || {};
   const oyuncuSatir = (p, sag) => `<li class="${p.ben ? 'ben' : ''} ${p.bagli ? '' : 'kopuk'}"><i class="pul" style="--r:${pulRengi(p)}" aria-hidden="true">${kacis(buyut([...p.ad.trim()][0] || '?'))}</i><b>${kacis(p.ad)}${p.ben ? ' (sen)' : ''}</b><span>${sag}</span></li>`;
   function lobi() {
     const yeni = govde.dataset.ekran !== 'lobi'; if (yeni) ekranAc('lobi');
-    const v = V, suruyor = v.oyun.durum === 'oyun', link = /^http/.test(location.protocol) ? `${location.origin}${location.pathname}?oda=${v.kod}` : '';
+    const v = V, suruyor = v.oyun.durum === 'oyun', adres = YER.davet || (/^http/.test(location.protocol) ? location.origin + location.pathname : ''), link = adres && `${adres}?oda=${v.kod}`;
     if (yeni) {
       sahne.innerHTML = `<div class="secim lobi"><header>${geriTusu()}<div><h1>Oda</h1><p id="oda-ayar"></p></div></header><div class="halka acilis"><i class="gezen"></i>${halka({})}<div class="orta"><span>oda kodu</span><strong>${v.kod}</strong></div></div>
         ${link ? '<button type="button" class="ikinci" id="davet">Arkadaşlarını davet et</button>' : ''}<ul class="oyuncular" id="oyuncular"></ul><p class="oda-not" id="oda-not" role="status"></p>${v.kurucuyum ? secimAlt('Oyunu başlat') : ''}</div>`;
@@ -492,8 +497,9 @@ window.BY = window.BY || {};
   addEventListener('popstate', () => { geri(); if (govde.dataset.ekran !== 'giris') gecmis(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && !(O && O.oda)) durakla(); });
   addEventListener('pagehide', () => Ses.sus());
+  for (const x of ['online', 'offline']) addEventListener(x, () => { const e = $('oda-not'); if (govde.dataset.ekran === 'arkadas' && (x === 'offline' || e.textContent === CEVRIMDISI)) e.textContent = x === 'offline' ? CEVRIMDISI : ''; });
   // Yeni sürüm inince sayfa kendini yeniler; oyun sürüyorsa giriş ekranına dönülmesi beklenir
-  if (!cerceve && 'serviceWorker' in navigator && /^http/.test(location.protocol)) {
+  if (!BY.yer && !cerceve && 'serviceWorker' in navigator && /^http/.test(location.protocol)) {
     const sw = navigator.serviceWorker, eskiVar = !!sw.controller;
     sw.register('./sw.js').then((r) => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
     sw.addEventListener('controllerchange', () => { if (!eskiVar) return; yeniSurum = true; if (govde.dataset.ekran === 'giris') location.reload(); });
