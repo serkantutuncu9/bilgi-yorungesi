@@ -152,21 +152,54 @@ window.BY = window.BY || {};
   const sesBagla = (kok) => kok.querySelectorAll('[data-s]').forEach((i) => { i.onchange = (e) => { e.stopPropagation(); Ses[i.dataset.s + 'Kapali'] = !i.checked; }; });
   // Çember: oyunda soruların durumunu, başlangıç sayfasında birkaç renkli harfi gösterir
   const aci = (i) => (i / HARF.length) * Math.PI * 2 - Math.PI / 2;
-  const halka = (durum) => `<svg class="yol" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cam" cx=".5" cy=".18" r=".8"><stop offset="0"/><stop offset="1"/></radialGradient><linearGradient id="madalya" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".45" stop-color="#eeb54a"/><stop offset="1" stop-color="#b87a1e"/></linearGradient></defs><circle class="iz" cx="50" cy="50" r="42"/><circle class="s0" cx="50" cy="50" r="28.500"/><circle class="s1 kalan" cx="50" cy="50" r="28.500" pathLength="100"/><circle class="s2" cx="50" cy="50" r="26.2"/></svg>${HARF.map((h, i) => `<b class="harf ${durum[i] || ''}" data-i="${i}" style="--n:${i};left:${(50 + 42 * Math.cos(aci(i))).toFixed(2)}%;top:${(50 + 42 * Math.sin(aci(i))).toFixed(2)}%">${h}</b>`).join('')}`;
+  const halka = (durum, ic = (h) => h) => `<svg class="yol" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cam" cx=".5" cy=".18" r=".8"><stop offset="0"/><stop offset="1"/></radialGradient><linearGradient id="madalya" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".45" stop-color="#eeb54a"/><stop offset="1" stop-color="#b87a1e"/></linearGradient></defs><circle class="iz" cx="50" cy="50" r="42"/><circle class="s0" cx="50" cy="50" r="28.500"/><circle class="s1 kalan" cx="50" cy="50" r="28.500" pathLength="100"/><circle class="s2" cx="50" cy="50" r="26.2"/></svg>${HARF.map((h, i) => `<b class="harf ${durum[i] || ''}" data-i="${i}" style="--n:${i};left:${(50 + 42 * Math.cos(aci(i))).toFixed(2)}%;top:${(50 + 42 * Math.sin(aci(i))).toFixed(2)}%">${ic(h)}</b>`).join('')}`;
   let yeniSurum = false;
   const ekranAc = (ad) => { dur(); govde.dataset.ekran = ad; tema(ad === 'kategori' || ad === 'zorluk' ? ayar.kat : ''); if (ad !== 'giris') gecmis(); };
   // Telefonun geri hareketi bir önceki ekrana döndürür: başlangıç dışındaki her ekranda geçmişte bir adım tutulur
   const gecmis = () => { if (!cerceve && !(history.state && history.state.ic)) history.pushState({ ic: 1 }, ''); };
   const geriTusu = () => `<button type="button" class="by-dugme geri" aria-label="Geri">${IKON.geri}</button>`;
 
+  // Açılış efekti: harfler A'dan Z'ye sırayla altın olur, hepsi birden parlar, madalya gibi bir tur dönerken zeminleri saydamlaşır,
+  // altın çerçeve çizilir ve halkanın üstünden cam yansıması geçer. Süreler ms. Sayfa açılınca bir kez oynar, sonra hep bitmiş hali görünür
+  let acildi = false;
+  function acilisEfekti(h) {
+    if (acildi || sakin || !h.animate) return h.classList.add('bitti');
+    acildi = true;
+    const BASLA = 750, ARA = 136, SURE = 368, PARLA = 672, DONUS = [688, 1024], KOYU = '#0e1c3a', ACIK = '#fff8ea', MAVI = '#eaf0fc';
+    const tur = DONUS[0] + DONUS[1], yan = DONUS[0] + DONUS[1] / 2, hepsi = BASLA + (HARF.length - 1) * ARA + SURE, donus = hepsi + PARLA, son = donus + tur;
+    const oynat = (e, kareler, delay, duration, ayar) => e.animate(kareler, { delay, duration, fill: 'both', ...ayar }), bul = (s) => h.querySelector(s);
+    // Enine daralıp açılan daire kendi ekseninde dönüyor gibi görünür, harf hiç ters dönmez
+    const madalya = [{ scale: '1 1', offset: 0, easing: 'ease-in' }, { scale: '.03 1', offset: DONUS[0] / 2 / tur, easing: 'ease-out' }, { scale: '1 1', offset: DONUS[0] / tur, easing: 'ease-in' }, { scale: '.03 1', offset: yan / tur, easing: 'ease-out' }, { scale: '1 1', offset: 1 }];
+    h.querySelectorAll('.harf').forEach((b, i) => {
+      const [taban, altin, yazi] = b.children, t = BASLA + i * ARA, tek = { fill: 'none' }, kalir = { fill: 'forwards' }, offset = [0, .2, .55, 1];
+      oynat(b, [{ scale: 1, zIndex: 3, easing: 'cubic-bezier(.2, .9, .3, 1)' }, { scale: 1.5, zIndex: 3, offset: .25 }, { scale: 1.5, zIndex: 3, offset: .5, easing: 'ease-in-out' }, { scale: 1, zIndex: 3 }], t, SURE, tek);
+      oynat(altin, { opacity: [0, 1, 1, 0], offset }, t, SURE, tek); oynat(yazi, { color: [MAVI, KOYU, KOYU, MAVI], offset }, t, SURE, tek);
+      oynat(b, { scale: [1, 1.2, 1] }, hepsi, PARLA * .7, { fill: 'none', easing: 'ease-out' });
+      oynat(altin, { opacity: [0, 1] }, hepsi, 90, kalir); oynat(yazi, { color: [MAVI, KOYU] }, hepsi, 90, kalir); oynat(taban, { opacity: [1, 0] }, hepsi + 100, 60, kalir);
+      oynat(b, madalya, donus, tur, tek); oynat(altin, { opacity: [1, 0] }, donus + tur * .38, tur * .5, kalir);
+      oynat(yazi, { color: [KOYU, ACIK], textShadow: ['0 0 0 transparent', '0 .05em .14em #0c1832'] }, donus + yan - 20, 40, kalir); // madalya tam yandan görünürken
+      oynat(yazi, { scale: [1, 1.18] }, donus + yan, tur - yan, { fill: 'forwards', easing: 'ease-out' });
+    });
+    const cerceve = bul('.s1'), parilti = bul('.parilti'), dolas = son + 1500;
+    oynat(cerceve, { strokeDasharray: ['0 100', '100 100'] }, donus + tur * .4, tur * .6, { easing: 'cubic-bezier(.5, 0, .3, 1)' }); oynat(cerceve, { opacity: [0, 1] }, donus + tur * .4, 60);
+    oynat(bul('.cam-isik b'), { transform: ['translateX(-190%)', 'translateX(190%)'] }, son + 80, 1900, { easing: 'cubic-bezier(.3, .25, .6, .9)' });
+    // Parıltı ilk turu hızlı atar, sonra sakin dönüşüne yavaşlar
+    oynat(parilti, { opacity: [0, 1] }, dolas, 350); const d = oynat(parilti, { transform: ['rotate(0)', 'rotate(1turn)'] }, dolas, 7000, { iterations: Infinity });
+    (function yavasla() {
+      if (!h.isConnected) return;
+      const t = d.currentTime - dolas, hiz = t < 0 ? 1 : 1 + 2.5 * Math.max(0, 1 - t / 7700) ** 2; if (t >= 0) d.playbackRate = hiz;
+      if (t < 0 || hiz > 1) requestAnimationFrame(yavasla);
+    })();
+  }
+
   // 1. Başlangıç
   function giris() {
     if (yeniSurum) return location.reload();
     ekranAc('giris');
-    const renk = { 0: 'dogru', 1: 'dogru', 2: 'pas', 3: 'dogru', 4: 'dogru', 5: 'yanlis', 6: 'dogru', 7: 'simdi' };
-    sahne.innerHTML = `<div class="giris"><div class="halka acilis" aria-hidden="true"><i class="gezen"></i>${halka(renk)}</div><h1>Bilgi<br>Yörüngesi</h1>${YER.donus ? `<a class="donus" href="${YER.donus}">${IKON.geri}<span>${YER.donusAd}</span></a>` : ''}
+    sahne.innerHTML = `<div class="giris"><div class="halka acilis" aria-hidden="true">${halka({}, (h) => `<i class="taban"></i><i class="altin"></i><span>${h}</span>`)}<i class="parilti"></i><i class="cam-isik"><b></b></i></div><h1>Bilgi<br>Yörüngesi</h1>${YER.donus ? `<a class="donus" href="${YER.donus}">${IKON.geri}<span>${YER.donusAd}</span></a>` : ''}
       <div class="kose"><p class="coin" aria-label="Toplam coin"><i></i><span id="coin-yaz">${sayi(coin)}</span></p><span id="hesap"></span></div>
       <div class="giris-alt"><p>A’dan Z’ye 28 harf, 28 soru, ${SURE} saniye. Çemberi yeşile boya!</p><button class="buyuk" type="button" id="basla">Başla</button>${sesTuslari()}<p class="ekle" id="ekle"></p></div></div>`;
+    acilisEfekti(sahne.querySelector('.halka'));
     $('basla').onclick = () => (BY.odaAyar ? mod() : kategori()); sesBagla(sahne); ekleYaz(); if (BY.Hesap && BY.Hesap.acik) BY.Hesap.dugme($('hesap')); sahne.scrollTop = 0;
   }
 
