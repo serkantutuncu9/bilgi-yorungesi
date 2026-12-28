@@ -648,7 +648,7 @@ BY.bilgi('sanat', `0|Hababam Sınıfı'nın zil çalan Hafize Ana'sı?|Adile Na�
 1|Dansın adımlarını tasarlayan kişi?|Koreograf
 1|Tiyatroda sahnenin arkası?|Kulis
 1|Hangi kahraman: Dövüş öğrenen Po?|Kung Fu Panda
-1|Çaykovski'nin Odette'li balesi?|Kuğu Gölü/Kuğu
+1|Çaykovski'nin Odette'li balesi?|Kuğu Gölü
 1|"Gelevera Deresi"ni söyleyen Karadenizli rockçı?|Kâzım Koyuncu
 1|Kumaş parçalarını birleştirerek yapılan örtü?|Kırkyama
 2|Duman'ın solisti?|Kaan Tangöze
@@ -1221,7 +1221,7 @@ BY.bilgi('sanat', `0|Hababam Sınıfı'nın zil çalan Hafize Ana'sı?|Adile Na�
 1|"Komedi Dükkânı"nın doğaçlama ustası?|Tolga Çevik
 1|"Görevimiz Tehlike"nin Ethan'ı?|Tom Cruise
 1|"Forrest Gump"ın oyuncusu?|Tom Hanks
-1|Kaşıkçı Elması'nın sergilendiği müze?|Topkapı Sarayı/Topkapı
+1|Kaşıkçı Elması'nın sergilendiği müze?|Topkapı Sarayı
 1|Bandoda iki çubukla çalınan küçük davul?|Trampet
 1|Sürgüsü ileri geri çekilen üflemeli çalgı?|Trombon
 1|Trompet çalan sanatçıya verilen ad?|Trompetçi
@@ -1377,7 +1377,7 @@ BY.bilgi('sanat', `0|Hababam Sınıfı'nın zil çalan Hafize Ana'sı?|Adile Na�
 0|Türk sinemasının adını aldığı sokak?|Yeşilçam
 0|Filmi çeken, oyuncuları yönlendiren kişi?|Yönetmen
 0|Çocuk şenliklerinde yanağa kelebek çizme?|Yüz boyama
-0|Darth Vader'ın filmi?|Yıldız Savaşları/Yıldız
+0|Darth Vader'ın filmi?|Yıldız Savaşları
 1|Hangi kahraman: Hayvanlarla konuşan küçük Kızılderili?|Yakari
 1|Gölde görünen manzara?|Yansıma
 1|Filmin parasını bulan kişi?|Yapımcı

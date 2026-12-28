@@ -27,7 +27,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 0|Sidney hangi ülkededir?|Avustralya
 0|Geceleri Dünya'nın çevresinde dönen gök cismi?|Ay
 0|Ormanı oluşturan gövdeli bitki?|Ağaç
-0|Türkiye'nin en yüksek dağı?|Ağrı Dağı/Ağrı
+0|Türkiye'nin en yüksek dağı?|Ağrı Dağı
 1|Ceyhan ilçesinin bağlı olduğu il?|Adana
 1|Plaka kodu 01 olan ilimiz?|Adana
 1|Taşköprü: Akdeniz bölgesindeki hangi ilimiz?|Adana
@@ -42,7 +42,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Ihlara Vadisi: İç Anadolu bölgesindeki hangi ilimiz?|Aksaray
 1|Münih hangi ülkededir?|Almanya
 1|Hamburg hangi ülkededir?|Almanya
-1|İsviçre'de kayak yapılan karlı sıradağlar?|Alp Dağları/Alp
+1|İsviçre'de kayak yapılan karlı sıradağlar?|Alp Dağları/Alpler
 1|Mont Blanc'ın bulunduğu sıradağ?|Alpler
 1|Misket elması: Karadeniz bölgesindeki hangi ilimiz?|Amasya
 1|Debisi en yüksek nehir?|Amazon
@@ -50,7 +50,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Başkenti Washington olan ülke?|Amerika Birleşik Devletleri/ABD
 1|Kanalları ve bisikletleriyle ünlü başkent?|Amsterdam
 1|Hollanda ülkesinin başkenti?|Amsterdam
-1|Güney Amerika'nın batısında uzanan sıradağ?|And Dağları/And
+1|Güney Amerika'nın batısında uzanan sıradağ?|And Dağları/Andlar
 1|Beypazarı ilçesinin bağlı olduğu il?|Ankara
 1|Polatlı ilçesinin bağlı olduğu il?|Ankara
 1|Plaka kodu 06 olan ilimiz?|Ankara
@@ -64,10 +64,10 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Başkenti Buenos Aires olan ülke?|Arjantin
 1|Borçka Karagöl: Karadeniz bölgesindeki hangi ilimiz?|Artvin
 1|Gobi Çölü hangi kıtadadır?|Asya
-1|Fırat üzerindeki en büyük barajımız?|Atatürk Barajı/Atatürk
+1|Fırat üzerindeki en büyük barajımız?|Atatürk Barajı
 1|Akropolis'in bulunduğu başkent?|Atina
 1|Yunanistan ülkesinin başkenti?|Atina
-1|Avrupa ile Amerika arasındaki okyanus?|Atlas Okyanusu/Atlas
+1|Avrupa ile Amerika arasındaki okyanus?|Atlas Okyanusu/Atlantik Okyanusu/Atlantik
 1|Alp Dağları'nın bulunduğu kıta?|Avrupa
 1|Ren Nehri hangi kıtadadır?|Avrupa
 1|Hem kıta hem ülke olan yer?|Avustralya
@@ -80,7 +80,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Manat hangi ülkenin para birimidir?|Azerbaycan
 1|Başkenti Bakü olan ülke?|Azerbaycan
 1|Doğubayazıt ilçesinin bağlı olduğu il?|Ağrı
-1|5.137 metre yüksekliğindeki dağımız?|Ağrı Dağı/Ağrı
+1|5.137 metre yüksekliğindeki dağımız?|Ağrı Dağı
 2|Birleşik Arap Emirlikleri ülkesinin başkenti?|Abu Dabi
 2|Nijerya ülkesinin başkenti?|Abuja
 2|Kozan ilçesinin bağlı olduğu il?|Adana
@@ -115,8 +115,8 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Manaus şehrinin yanından geçen dev nehir?|Amazon
 2|Yellowstone Millî Parkı hangi ülkededir?|Amerika Birleşik Devletleri/ABD
 2|Ürdün ülkesinin başkenti?|Amman
-2|Dünyanın karadaki en uzun sıradağı?|And Dağları/And
-2|Aconcagua hangi sıradağdadır?|And Dağları/And
+2|Dünyanın karadaki en uzun sıradağı?|And Dağları/Andlar
+2|Aconcagua hangi sıradağdadır?|And Dağları/Andlar
 2|Haymana ilçesinin bağlı olduğu il?|Ankara
 2|Kızılcahamam ilçesinin bağlı olduğu il?|Ankara
 2|Uzun tüylü beyaz kedi: İç Anadolu bölgesindeki hangi ilimiz?|Ankara
@@ -140,7 +140,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Kazakistan ülkesinin başkenti?|Astana
 2|Mekong Nehri hangi kıtadadır?|Asya
 2|Borneo Adası hangi kıtadadır?|Asya
-2|Titanik'in battığı okyanus?|Atlas Okyanusu/Atlas
+2|Titanik'in battığı okyanus?|Atlas Okyanusu/Atlantik Okyanusu/Atlantik
 2|Pireneler hangi kıtadadır?|Avrupa
 2|Karpat Dağları hangi kıtadadır?|Avrupa
 2|İber Yarımadası hangi kıtadadır?|Avrupa
@@ -257,7 +257,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Sagrada Familia'nın bulunduğu şehir?|Barselona
 2|Plaka kodu 74 olan ilimiz?|Bartın
 2|Güzelcehisar lav sütunları: Karadeniz bölgesindeki hangi ilimiz?|Bartın
-2|Kuveyt, Katar ve Bahreyn'in kıyısı olduğu körfez?|Basra Körfezi/Basra
+2|Kuveyt, Katar ve Bahreyn'in kıyısı olduğu körfez?|Basra Körfezi
 2|Plaka kodu 72 olan ilimiz?|Batman
 2|Malabadi Köprüsü: Güneydoğu Anadolu bölgesindeki hangi ilimiz?|Batman
 2|Plaka kodu 69 olan ilimiz?|Bayburt
@@ -269,7 +269,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Başkenti Brüksel olan ülke?|Belçika
 2|İsviçre ülkesinin başkenti?|Bern
 2|Lübnan ülkesinin başkenti?|Beyrut
-2|Türkiye'nin en büyük tatlı su gölü?|Beyşehir Gölü/Beyşehir
+2|Türkiye'nin en büyük tatlı su gölü?|Beyşehir Gölü
 2|Bozüyük ilçesinin bağlı olduğu il?|Bilecik
 2|Plaka kodu 11 olan ilimiz?|Bilecik
 2|Ertuğrul Gazi Türbesi: Marmara bölgesindeki hangi ilimiz?|Bilecik
@@ -327,7 +327,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 3|Başkenti Belmopan olan ülke?|Belize
 3|Belize ülkesinin başkenti?|Belmopan
 3|Başkenti Porto-Novo olan ülke?|Benin
-3|Asya ile Kuzey Amerika'yı ayıran boğaz?|Bering Boğazı/Bering
+3|Asya ile Kuzey Amerika'yı ayıran boğaz?|Bering Boğazı
 3|Şerbetçi otu: Marmara bölgesindeki hangi ilimiz?|Bilecik
 3|Seramik: Marmara bölgesindeki hangi ilimiz?|Bilecik
 3|Solhan ilçesinin bağlı olduğu il?|Bingöl
@@ -358,7 +358,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Endonezya ülkesinin başkenti?|Cakarta
 2|Fransa'nın film festivali yapılan kıyı şehri?|Cannes
 2|Fas'ın en büyük şehri?|Casablanca
-2|Avrupa ile Afrika'yı ayıran boğaz?|Cebelitarık
+2|Avrupa ile Afrika'yı ayıran boğaz?|Cebelitarık Boğazı
 2|Kızılhaç'ın merkezinin bulunduğu İsviçre şehri?|Cenevre
 2|Bakü petrolünün ulaştığı Adana ilçesi?|Ceyhan
 2|Yüzölçümü en büyük Afrika ülkesi?|Cezayir
@@ -389,7 +389,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Gelibolu ilçesinin bağlı olduğu il?|Çanakkale
 1|Plaka kodu 17 olan ilimiz?|Çanakkale
 1|Şehitler Abidesi: Marmara bölgesindeki hangi ilimiz?|Çanakkale
-1|Ege ile Marmara'yı bağlayan boğaz?|Çanakkale Boğazı/Çanakkale
+1|Ege ile Marmara'yı bağlayan boğaz?|Çanakkale Boğazı
 1|Nükleer kazanın olduğu Ukrayna'daki yer?|Çernobil
 1|Alaçatı'nın bağlı olduğu İzmir ilçesi?|Çeşme
 1|Yangtze Nehri'nin bulunduğu ülke?|Çin
@@ -405,7 +405,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Bayrağı Romanya'nınkine çok benzeyen Afrika ülkesi?|Çad
 2|Eceabat ilçesinin bağlı olduğu il?|Çanakkale
 2|Biga ilçesinin bağlı olduğu il?|Çanakkale
-2|1915 Köprüsü hangi boğazdadır?|Çanakkale Boğazı/Çanakkale
+2|1915 Köprüsü hangi boğazdadır?|Çanakkale Boğazı
 2|Ilgaz ilçesinin bağlı olduğu il?|Çankırı
 2|Plaka kodu 18 olan ilimiz?|Çankırı
 2|Yer altındaki tuz mağarası: İç Anadolu bölgesindeki hangi ilimiz?|Çankırı
@@ -418,9 +418,9 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Plaka kodu 19 olan ilimiz?|Çorum
 2|Hattuşa Aslanlı Kapı: Karadeniz bölgesindeki hangi ilimiz?|Çorum
 2|Seyhan ve Ceyhan'ın oluşturduğu delta ovası?|Çukurova
-2|Kışın üstünde atlı kızakla gezilen gölümüz?|Çıldır Gölü/Çıldır
+2|Kışın üstünde atlı kızakla gezilen gölümüz?|Çıldır Gölü
 3|Başkenti Encemine olan ülke?|Çad
-3|Nijer, Nijerya ve Kamerun'un da kıyısı olan, küçülen Afrika gölü?|Çad Gölü/Çad
+3|Nijer, Nijerya ve Kamerun'un da kıyısı olan, küçülen Afrika gölü?|Çad Gölü
 3|Çerkeş ilçesinin bağlı olduğu il?|Çankırı
 3|Ilgaz Dağları: İç Anadolu bölgesindeki hangi ilimiz?|Çankırı
 3|Kaya tuzu: İç Anadolu bölgesindeki hangi ilimiz?|Çankırı
@@ -497,9 +497,9 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 3|Efteni Gölü: Karadeniz bölgesindeki hangi ilimiz?|Düzce
 0|Yunanistan ve Bulgaristan'a komşu ilimiz?|Edirne
 0|Selimiye Camii: Marmara bölgesindeki hangi ilimiz?|Edirne
-0|İzmir'in kıyısında olduğu deniz?|Ege
+0|İzmir'in kıyısında olduğu deniz?|Ege Denizi
 0|İzmir hangi bölgemizdedir?|Ege
-0|Yunanistan'la aramızdaki deniz?|Ege
+0|Yunanistan'la aramızdaki deniz?|Ege Denizi
 0|Dünya'yı iki eşit yarım küreye bölen çizgi?|Ekvator
 0|Dünya'nın tam ortasından geçtiği düşünülen çizgi?|Ekvator
 0|Amasya'nın ünlü meyvesi?|Elma
@@ -531,7 +531,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Keşan ilçesinin bağlı olduğu il?|Edirne
 2|Uzunköprü ilçesinin bağlı olduğu il?|Edirne
 2|Kırkpınar yağlı güreşi: Marmara bölgesindeki hangi ilimiz?|Edirne
-2|Kaz Dağları'nın güneyindeki körfez?|Edremit Körfezi/Edremit
+2|Kaz Dağları'nın güneyindeki körfez?|Edremit Körfezi
 2|Afyonkarahisar hangi bölgemizdedir?|Ege
 2|Kütahya hangi bölgemizdedir?|Ege
 2|Galápagos Adaları hangi ülkededir?|Ekvador
@@ -720,7 +720,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Ters lale: Doğu Anadolu bölgesindeki hangi ilimiz?|Hakkâri
 1|Siyah gülü ve batık minaresiyle ünlü ilçe?|Halfeti
 1|İstanbul'un "Altın Boynuz"u?|Haliç
-1|Aksaray'ın sönmüş yanardağı?|Hasan Dağı/Hasan
+1|Aksaray'ın sönmüş yanardağı?|Hasan Dağı
 1|Ilısu Barajı'yla sular altında kalan tarihî ilçe?|Hasankeyf
 1|İskenderun ilçesinin bağlı olduğu il?|Hatay
 1|Plaka kodu 31 olan ilimiz?|Hatay
@@ -733,8 +733,8 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Kalküta hangi ülkededir?|Hindistan
 1|Rupi hangi ülkenin para birimidir?|Hindistan
 1|Başkenti Yeni Delhi olan ülke?|Hindistan
-1|Afrika ile Avustralya arasındaki okyanus?|Hint Okyanusu/Hint
-1|Maldivler'in olduğu okyanus?|Hint Okyanusu/Hint
+1|Afrika ile Avustralya arasındaki okyanus?|Hint Okyanusu
+1|Maldivler'in olduğu okyanus?|Hint Okyanusu
 1|Rotterdam hangi ülkededir?|Hollanda
 1|Başkenti Amsterdam olan ülke?|Hollanda
 1|Dubrovnik hangi ülkededir?|Hırvatistan
@@ -754,7 +754,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Bakü'nün kıyısında olduğu su kütlesi?|Hazar Denizi/Hazar
 2|Finlandiya ülkesinin başkenti?|Helsinki
 2|Jaipur hangi ülkededir?|Hindistan
-2|Madagaskar hangi okyanustadır?|Hint Okyanusu/Hint
+2|Madagaskar hangi okyanustadır?|Hint Okyanusu
 2|Lahey hangi ülkededir?|Hollanda
 2|Keukenhof Lale Bahçesi hangi ülkededir?|Hollanda
 2|Artvin'in Karadeniz kıyısındaki ilçesi?|Hopa
@@ -827,7 +827,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 0|Beşiktaş ilçesinin bağlı olduğu il?|İstanbul
 0|Şile ilçesinin bağlı olduğu il?|İstanbul
 0|Kız Kulesi: Marmara bölgesindeki hangi ilimiz?|İstanbul
-0|Karadeniz ile Marmara'yı bağlayan?|İstanbul Boğazı/İstanbul
+0|Karadeniz ile Marmara'yı bağlayan?|İstanbul Boğazı
 0|Haritada çizmeye benzeyen ülke?|İtalya
 0|Pisa Kulesi hangi ülkededir?|İtalya
 0|Venedik hangi ülkededir?|İtalya
@@ -839,7 +839,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 0|Ankara ve Konya'nın bulunduğu bölge?|İç Anadolu
 1|Tebriz hangi ülkededir?|İran
 1|Başkenti Tahran olan ülke?|İran
-1|Doğubayazıt'taki tarihî saray?|İshak Paşa Sarayı/İshak Paşa
+1|Doğubayazıt'taki tarihî saray?|İshak Paşa Sarayı
 1|Loch Ness Gölü hangi ülkededir?|İskoçya
 1|Sagrada Familia hangi ülkededir?|İspanya
 1|Elhamra Sarayı hangi ülkededir?|İspanya
@@ -891,7 +891,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Karaman hangi bölgemizdedir?|İç Anadolu
 2|Kırklareli'nin longoz ormanlarıyla ünlü kıyısı?|İğneada
 3|Pakistan'dan geçen büyük nehir?|İndus
-3|Manş Denizi'nin öbür adı?|İngiliz Kanalı/İngiliz
+3|Manş Denizi'nin öbür adı?|İngiliz Kanalı
 3|Eyjafjallajökull Yanardağı hangi ülkededir?|İzlanda
 3|Eş yükselti eğrisi?|İzohips
 0|"Güneşin Doğduğu Ülke"?|Japonya
@@ -910,7 +910,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Java Adası'ndaki dev Endonezya şehri?|Jakarta
 2|Başkenti Kingston olan ülke?|Jamaika
 2|Bob Marley Müzesi hangi ülkededir?|Jamaika
-2|Kore ile Japonya arasındaki deniz?|Japon Denizi/Japon
+2|Kore ile Japonya arasındaki deniz?|Japon Denizi
 2|Dünyanın en kalabalık adası?|Java
 2|Cakarta'nın bulunduğu ada?|Java
 2|Denizli Sarayköy'de elektrik üretilen yer altı sıcaklığı?|Jeotermal
@@ -975,7 +975,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Pastırma: İç Anadolu bölgesindeki hangi ilimiz?|Kayseri
 1|Almatı hangi ülkededir?|Kazakistan
 1|Rize'nin karlı dağları?|Kaçkar
-1|Fethiye'de adını kanatlı böcekten alan koy?|Kelebekler Vadisi/Kelebekler
+1|Fethiye'de adını kanatlı böcekten alan koy?|Kelebekler Vadisi
 1|Ukrayna ülkesinin başkenti?|Kiev
 1|Afrika'nın en yüksek dağı?|Kilimanjaro
 1|Gebze ilçesinin bağlı olduğu il?|Kocaeli
@@ -1024,7 +1024,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Develi ilçesinin bağlı olduğu il?|Kayseri
 2|Talas ilçesinin bağlı olduğu il?|Kayseri
 2|Mantı: İç Anadolu bölgesindeki hangi ilimiz?|Kayseri
-2|Mitolojide İda diye geçen dağ?|Kaz Dağları/Kaz
+2|Mitolojide İda diye geçen dağ?|Kaz Dağları
 2|Baykonur Uzay Üssü hangi ülkededir?|Kazakistan
 2|Tenge hangi ülkenin para birimidir?|Kazakistan
 2|Başkenti Astana olan ülke?|Kazakistan
@@ -1050,7 +1050,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Başkenti Lefkoşa olan ülke?|Kuzey Kıbrıs Türk Cumhuriyeti/KKTC
 2|Manastır hangi ülkededir?|Kuzey Makedonya
 2|Başkenti Üsküp olan ülke?|Kuzey Makedonya
-2|Dalyan kanalıyla denize bağlanan göl?|Köyceğiz
+2|Dalyan kanalıyla denize bağlanan göl?|Köyceğiz Gölü
 2|Başkenti Havana olan ülke?|Küba
 2|Simav ilçesinin bağlı olduğu il?|Kütahya
 2|Tavşanlı ilçesinin bağlı olduğu il?|Kütahya
@@ -1129,8 +1129,8 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Güneybatıdan esen ılık rüzgâr?|Lodos
 1|Thames Nehri'nin geçtiği şehir?|Londra
 1|Birleşik Krallık ülkesinin başkenti?|Londra
-1|Dünyanın en alçak kıyısına sahip tuzlu göl?|Lut Gölü/Lut
-1|Suyunda batılmayan en alçak göl?|Lut Gölü/Lut
+1|Dünyanın en alçak kıyısına sahip tuzlu göl?|Lut Gölü
+1|Suyunda batılmayan en alçak göl?|Lut Gölü
 1|Bayrağında sedir ağacı olan ülke?|Lübnan
 2|Kıyı kordonuyla denizden ayrılan göl?|Lagün
 2|Denizle bağlı sığ kıyı gölü?|Lagün
@@ -1147,7 +1147,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Dibi suyla kaplı orman, su basar?|Longoz
 2|İğneada'nın su basan ormanı?|Longoz
 2|Olimpiyat Komitesi'nin merkezinin bulunduğu İsviçre şehri?|Lozan
-2|İsrail ile Ürdün arasındaki, insanın batmadığı göl?|Lut Gölü/Lut
+2|İsrail ile Ürdün arasındaki, insanın batmadığı göl?|Lut Gölü
 2|Biblos hangi ülkededir?|Lübnan
 2|Başkenti Beyrut olan ülke?|Lübnan
 2|Belçika, Almanya ve Fransa arasındaki küçük ülke?|Lüksemburg
@@ -1172,10 +1172,10 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 3|Samsun'un gölüyle bilinen ilçesi?|Lâdik
 3|Baalbek hangi ülkededir?|Lübnan
 0|Kayısı: Doğu Anadolu bölgesindeki hangi ilimiz?|Malatya
-0|Antalya'nın geniş ve alçak şelalesi?|Manavgat
+0|Antalya'nın geniş ve alçak şelalesi?|Manavgat Şelalesi
 0|Taş evleriyle ünlü ilimiz?|Mardin
-0|İstanbul ve Çanakkale boğazlarının arasındaki deniz?|Marmara
-0|İstanbul'un kıyısında olduğu iç denizimiz?|Marmara
+0|İstanbul ve Çanakkale boğazlarının arasındaki deniz?|Marmara Denizi
+0|İstanbul'un kıyısında olduğu iç denizimiz?|Marmara Denizi
 0|İstanbul hangi bölgemizdedir?|Marmara
 0|Muğla'nın çam ormanlı tatil ilçesi?|Marmaris
 0|Kayaların içindeki doğal oyuk?|Mağara
@@ -1288,7 +1288,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 3|Bahreyn ülkesinin başkenti?|Manama
 3|Sultaniye üzümü: Ege bölgesindeki hangi ilimiz?|Manisa
 3|Mozambik ülkesinin başkenti?|Maputo
-3|Başkenti Majuro olan ülke?|Marshall Adaları/Marshall
+3|Başkenti Majuro olan ülke?|Marshall Adaları
 3|Lesotho ülkesinin başkenti?|Maseru
 3|Umman ülkesinin başkenti?|Maskat
 3|Başkenti Port Louis olan ülke?|Mauritius
@@ -1337,7 +1337,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Kenya ülkesinin başkenti?|Nairobi
 2|Vezüv'ün eteğindeki İtalyan şehri?|Napoli
 2|Bitlis'teki krater gölünün adı?|Nemrut
-2|Türkiye'nin en büyük krater gölü?|Nemrut Gölü/Nemrut
+2|Türkiye'nin en büyük krater gölü?|Nemrut Gölü
 2|Hacıbektaş ilçesinin bağlı olduğu il?|Nevşehir
 2|Çömlek: İç Anadolu bölgesindeki hangi ilimiz?|Nevşehir
 2|Batı Afrika'nın en uzun nehri?|Nijer
@@ -1397,7 +1397,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Kadirli ilçesinin bağlı olduğu il?|Osmaniye
 2|Plaka kodu 80 olan ilimiz?|Osmaniye
 3|Sibirya'nın büyük nehri?|Ob
-3|Kuzey Makedonya'nın UNESCO listesindeki gölü?|Ohri
+3|Kuzey Makedonya'nın UNESCO listesindeki gölü?|Ohri Gölü
 3|Botsvana'da denize ulaşmadan biten delta?|Okavango
 3|Kanada'nın en kalabalık eyaleti?|Ontario
 3|Perşembe Yaylası: Karadeniz bölgesindeki hangi ilimiz?|Ordu
@@ -1416,7 +1416,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 0|New York'ta elinde meşale tutan anıt?|Özgürlük Heykeli
 0|New York limanındaki meşaleli dev heykel?|Özgürlük Heykeli
 0|Güneş'in en tepede olduğu vakit?|Öğle
-1|İstanbul'a içme suyu veren Şile yolundaki baraj?|Ömerli Barajı/Ömerli
+1|İstanbul'a içme suyu veren Şile yolundaki baraj?|Ömerli Barajı
 1|Semerkant ve Buhara'nın bulunduğu ülke?|Özbekistan
 1|Semerkant hangi ülkededir?|Özbekistan
 1|Buhara hangi ülkededir?|Özbekistan
@@ -1428,7 +1428,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Başkenti Taşkent olan ülke?|Özbekistan
 2|Fransa'nın ABD'ye armağan ettiği New York anıtı?|Özgürlük Heykeli
 3|Kuşadası'ndaki kervansarayın adı?|Öküz Mehmet Paşa
-3|İstanbul'a su sağlayan Anadolu yakası barajı?|Ömerli
+3|İstanbul'a su sağlayan Anadolu yakası barajı?|Ömerli Barajı
 3|Milas'ın Gökova kıyısındaki tatil yeri?|Ören
 3|Danimarka ile İsveç'i bağlayan köprü?|Öresund
 3|Kazakistan'ın Altaylar yakınındaki şehri?|Öskemen
@@ -1445,7 +1445,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 0|Denize girilen kumsal?|Plaj
 0|Yön bulmaya yarayan araç?|Pusula
 1|Erzurum'un kayak dağı?|Palandöken
-1|Atlas ile Büyük Okyanus'u bağlayan geçit?|Panama Kanalı/Panama
+1|Atlas ile Büyük Okyanus'u bağlayan geçit?|Panama Kanalı
 1|Ekvator'a eşit uzaklıktaki hayalî çember?|Paralel
 1|Seine Nehri'nin geçtiği şehir?|Paris
 1|Fransa ülkesinin başkenti?|Paris
@@ -1575,7 +1575,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Bafra ilçesinin bağlı olduğu il?|Samsun
 1|Plaka kodu 55 olan ilimiz?|Samsun
 1|Onur Anıtı: Karadeniz bölgesindeki hangi ilimiz?|Samsun
-1|Sakarya'nın İstanbul'a yakın gölü?|Sapanca
+1|Sakarya'nın İstanbul'a yakın gölü?|Sapanca Gölü
 1|Mağara tavanından inen taş?|Sarkıt
 1|Kristal karıyla ünlü Kars ilçesi?|Sarıkamış
 1|Zürafa ve zebraların yaşadığı seyrek ağaçlı otlak?|Savan
@@ -1595,7 +1595,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 1|Başkenti Şam olan ülke?|Suriye
 1|Cidde hangi ülkededir?|Suudi Arabistan
 1|Başkenti Riyad olan ülke?|Suudi Arabistan
-1|Akdeniz'i Kızıldeniz'e bağlayan kanal?|Süveyş Kanalı/Süveyş
+1|Akdeniz'i Kızıldeniz'e bağlayan kanal?|Süveyş Kanalı
 2|Türkiye'nin üçüncü en uzun nehri?|Sakarya
 2|Karasu ilçesinin bağlı olduğu il?|Sakarya
 2|Plaka kodu 54 olan ilimiz?|Sakarya
@@ -1653,7 +1653,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 3|Erfelek Şelaleleri: Karadeniz bölgesindeki hangi ilimiz?|Sinop
 3|Suşehri ilçesinin bağlı olduğu il?|Sivas
 3|Tatra Dağları'nın güneyi hangi ülkededir?|Slovakya
-3|Başkenti Honiara olan ülke?|Solomon Adaları/Solomon
+3|Başkenti Honiara olan ülke?|Solomon Adaları
 3|Sigiriya Kayası hangi ülkededir?|Sri Lanka
 3|Başkenti Sri Jayawardenepura Kotte olan ülke?|Sri Lanka
 3|Bolivya ülkesinin başkenti?|Sucre
@@ -1717,8 +1717,8 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 0|Çanakkale'nin tahta atıyla ünlü antik kenti?|Truva
 0|Deniz altı depreminin oluşturduğu dev dalga?|Tsunami
 0|Depremden sonra kıyıya vuran dev dalga?|Tsunami
-0|Tuz çıkarılan sığ gölümüz?|Tuz Gölü/Tuz
-0|Ankara, Konya ve Aksaray arasındaki bembeyaz göl?|Tuz Gölü/Tuz
+0|Tuz çıkarılan sığ gölümüz?|Tuz Gölü
+0|Ankara, Konya ve Aksaray arasındaki bembeyaz göl?|Tuz Gölü
 0|Dağın içinden geçen yol?|Tünel
 0|Ay yıldızlı kırmızı bayraklı ülkemiz?|Türkiye
 0|Göbeklitepe hangi ülkededir?|Türkiye
@@ -1752,7 +1752,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Baht hangi ülkenin para birimidir?|Tayland
 2|Başkenti Bangkok olan ülke?|Tayland
 2|Özbekistan ülkesinin başkenti?|Taşkent
-2|Antalya Körfezi ile Fethiye arasındaki yarımada?|Teke Yarımadası/Teke
+2|Antalya Körfezi ile Fethiye arasındaki yarımada?|Teke Yarımadası
 2|Şarköy ilçesinin bağlı olduğu il?|Tekirdağ
 2|Malkara ilçesinin bağlı olduğu il?|Tekirdağ
 2|Plaka kodu 59 olan ilimiz?|Tekirdağ
@@ -1821,7 +1821,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Grivna hangi ülkenin para birimidir?|Ukrayna
 2|Dünyanın en soğuk başkenti?|Ulan Batur
 2|Moğolistan ülkesinin başkenti?|Ulanbator
-2|Uşak'ta cam terasıyla ünlü kanyon?|Ulubey
+2|Uşak'ta cam terasıyla ünlü kanyon?|Ulubey Kanyonu
 2|Arap Yarımadası'nın güneydoğusundaki ülke?|Umman
 2|Başkenti Montevideo olan ülke?|Uruguay
 2|Dünyanın en uzun taş köprülerinden birinin bulunduğu Edirne ilçesi?|Uzunköprü
@@ -1836,7 +1836,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 3|Avustralya'nın ortasındaki dev kızıl kaya?|Uluru
 3|Maskat Kalesi hangi ülkededir?|Umman
 3|Başkenti Maskat olan ülke?|Umman
-3|İran'ın tuzlu gölü?|Urmiye
+3|İran'ın tuzlu gölü?|Urmiye Gölü
 3|Punta del Este hangi ülkededir?|Uruguay
 3|Fırat kıyısındaki ilk büyük Sümer şehri?|Uruk
 3|Tekirdağ'ın yamaç paraşütü köyü?|Uçmakdere
@@ -1877,7 +1877,7 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 0|İlin en üst yöneticisi?|Vali
 0|Kedisi ve gölüyle ünlü ilimiz?|Van
 0|Gözleri farklı renkte kedi: Doğu Anadolu bölgesindeki hangi ilimiz?|Van
-0|Türkiye'nin en büyük gölü?|Van Gölü/Van
+0|Türkiye'nin en büyük gölü?|Van Gölü
 0|İstanbul Boğazı'nda yolcu taşıyan deniz aracı?|Vapur
 0|Dünyanın en küçük ülkesi?|Vatikan
 0|Gondolları ve kanallarıyla ünlü şehir?|Venedik
@@ -1906,13 +1906,13 @@ BY.bilgi('cografya', `0|Dört yanı suyla çevrili kara parçası?|Ada
 2|Angel Şelalesi hangi ülkededir?|Venezuela
 2|Bolivar hangi ülkenin para birimidir?|Venezuela
 2|Başkenti Karakas olan ülke?|Venezuela
-2|Afrika'nın en büyük gölü?|Victoria/Viktorya
+2|Afrika'nın en büyük gölü?|Victoria Gölü/Viktorya Gölü
 2|Başkenti Hanoi olan ülke?|Vietnam
 2|Avusturya ülkesinin başkenti?|Viyana
 2|Trans-Sibirya demiryolunun doğudaki son durağı?|Vladivostok
 2|Avrupa'nın en uzun nehri?|Volga
 3|Lihtenştayn ülkesinin başkenti?|Vaduz
-3|Kastamonu Pınarbaşı'nın derin kanyonu?|Valla Kanyonu/Valla
+3|Kastamonu Pınarbaşı'nın derin kanyonu?|Valla Kanyonu
 3|Malta ülkesinin başkenti?|Valletta
 3|Başkale ilçesinin bağlı olduğu il?|Van
 3|Başkenti Port Vila olan ülke?|Vanuatu

@@ -5,7 +5,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 0|Devletin temel kanunu?|Anayasa
 0|13 Ekim 1923'te başkent olan şehir?|Ankara
 0|Kurtuluş Savaşı'nın yönetildiği şehir?|Ankara
-0|Başkentimizin tepesindeki eski surlu yapı?|Ankara Kalesi/Ankara
+0|Başkentimizin tepesindeki eski surlu yapı?|Ankara Kalesi
 0|Geçmişteki bir olayı ya da kişiyi yaşatmak için dikilen yapı?|Anıt
 0|Atatürk'ün Ankara'daki mezarı?|Anıtkabir
 0|Toprak altındaki eski eserleri inceleyen bilim?|Arkeoloji
@@ -27,12 +27,12 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Fatih'in hocası, İstanbul kuşatmasının manevi önderi?|Akşemseddin
 1|Alanya'yı alan Selçuklu sultanı?|Alaeddin Keykubad
 1|Anadolu'nun kapısını Türklere açan komutan?|Alparslan
-1|"Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır" ifadesinin yer aldığı belge?|Amasya Genelgesi/Amasya
+1|"Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır" ifadesinin yer aldığı belge?|Amasya Genelgesi/Amasya Tamimi
 1|İznik, sonra Konya hangi uygarlığındır?|Anadolu Selçuklu Devleti
 1|Mustafa Kemal'in Çanakkale'de grup komutanlığı yaptığı cephe?|Anafartalar
 1|Büyük Millet Meclisi'nin açıldığı şehir?|Ankara
-1|Yıldırım Bayezid'in Timur'a yenildiği savaş?|Ankara Savaşı/Ankara
-1|Hangi savaş: 1402'de Timur ile Yıldırım arasında?|Ankara Savaşı/Ankara
+1|Yıldırım Bayezid'in Timur'a yenildiği savaş?|Ankara Savaşı
+1|Hangi savaş: 1402'de Timur ile Yıldırım arasında?|Ankara Savaşı
 1|Saklandığı evde tuttuğu günlükle tanınan Yahudi kız?|Anne Frank
 1|Ay'a ilk insanı götüren uzay görevi?|Apollo
 1|1928'de Harf İnkılabı ile bırakılan yazı?|Arap harfleri
@@ -58,9 +58,9 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 2|Berlin Duvarı ile ikiye bölünen millet?|Alman
 2|Türklerin ilk yurtlarından sayılan Orta Asya dağları?|Altay
 2|Hangi görüşme: 1919'da Salih Paşa ile?|Amasya Görüşmeleri
-2|Hangi antlaşma: 1921'de Fransızlarla?|Ankara Antlaşması/Ankara
-2|1926'da Musul'un kaldığı sınırı belirleyen antlaşma?|Ankara Antlaşması/Ankara
-2|1402'deki büyük savaş?|Ankara Savaşı/Ankara
+2|Hangi antlaşma: 1921'de Fransızlarla?|Ankara Antlaşması
+2|1926'da Musul'un kaldığı sınırı belirleyen antlaşma?|Ankara Antlaşması
+2|1402'deki büyük savaş?|Ankara Savaşı
 2|Mimarları Emin Onat ve Orhan Arda olan anıt?|Anıtkabir
 2|Mardin ve Hasankeyf hangi uygarlığındır?|Artuklular
 2|Ninova'yı başkent yapan uygarlık?|Asurlular
@@ -98,7 +98,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Asma bahçeleriyle anılan şehir?|Babil
 1|Asma Bahçeler hangi uygarlığındır?|Babiller/Babilliler
 1|Hammurabi Kanunları hangi uygarlığındır?|Babiller/Babilliler
-1|1912'de Rumeli'yi kaybettiğimiz savaş?|Balkan Savaşları/Balkan
+1|1912'de Rumeli'yi kaybettiğimiz savaş?|Balkan Savaşları
 1|Kanuni'nin ünlü kaptanıderyası?|Barbaros Hayrettin Paşa/Barbaros
 1|Çinlilerin bulduğu, savaşları değiştiren patlayıcı?|Barut
 1|14 Temmuz 1789'da basılan Paris hapishanesi?|Bastille
@@ -128,7 +128,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 2|Bizans'a karşı savaşan Seyitgazi'deki kahraman?|Battal Gazi
 2|IV. Murad'ın 1638'de geri aldığı şehir?|Bağdat
 2|Kanuni'nin 1521'de aldığı şehir?|Belgrad
-2|1878'de Balkanlar'ı bölen antlaşma?|Berlin Antlaşması/Berlin
+2|1878'de Balkanlar'ı bölen antlaşma?|Berlin Antlaşması
 2|Osmanlı'da eyaletin başındaki yönetici?|Beylerbeyi
 2|Almanya'nın birliğini sağlayan "demir şansölye"?|Bismarck
 2|Theodora ve Justinianus'un imparatorluğu?|Bizans
@@ -139,7 +139,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 3|"Vekayi" adlı anılarını yazan hükümdar?|Babür
 3|1838'de İngiltere ile yapılan ticaret antlaşmasının adı?|Balta Limanı
 3|Emevilerin Anadolu seferlerinde ünlenen destan kahramanı?|Battal Gazi
-3|1739'da Avusturya'dan şehri geri aldığımız antlaşma?|Belgrad Antlaşması/Belgrad
+3|1739'da Avusturya'dan şehri geri aldığımız antlaşma?|Belgrad Antlaşması
 3|Orhun Yazıtları'nın "sonsuz" anlamındaki öbür adı?|Bengü taşlar
 3|Osmanlı'nın kurulduğu bölgenin antik adı?|Bitinya
 3|Hattuşa'nın bugünkü adı?|Boğazköy
@@ -185,7 +185,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 0|"Geçilmez" denen zaferin yaşandığı şehir?|Çanakkale
 0|18 Mart 1915'te deniz zaferi kazanılan yer?|Çanakkale
 0|57. Alay Şehitliği'nin ili?|Çanakkale
-0|Hangi savaş: "Geçilmez" denen boğazın savunması?|Çanakkale Savaşı/Çanakkale
+0|Hangi savaş: "Geçilmez" denen boğazın savunması?|Çanakkale Savaşı
 0|Çömleğe dönerek biçim veren eski buluş?|Çark
 0|Hunlardan korunmak için yapılan uzun duvar?|Çin Seddi/Çin Duvarı
 0|Büyük Duvar hangi uygarlığındır?|Çinliler
@@ -213,12 +213,12 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 2|Alman general Rommel'in lakabı?|Çöl Tilkisi
 3|Morto Koyu'nda yükselen dört ayaklı anıt?|Çanakkale Şehitler Abidesi
 3|1989'da devrilen Rumen liderin soyadı?|Çavuşesku
-3|1770'te Rusların Osmanlı donanmasını yaktığı olay?|Çeşme Baskını/Çeşme
+3|1770'te Rusların Osmanlı donanmasını yaktığı olay?|Çeşme Baskını/Çeşme Olayı/Çeşme Vakası
 3|1371'de Sırplara karşı, Sırpsındığı ile anılan savaş?|Çirmen Savaşı/Çirmen
 3|Kültepe'de bulunan kil belge?|Çiviyazılı tablet
 3|Beyoğlu'nda 1876'da yapılan ünlü geçit?|Çiçek Pasajı
 3|1946 seçimleriyle yerleşen düzen?|Çok partili hayat
-3|V. Murad'ı tahta çıkarmak için Ali Suavi'nin yaptığı girişim?|Çırağan Baskını/Çırağan
+3|V. Murad'ı tahta çıkarmak için Ali Suavi'nin yaptığı girişim?|Çırağan Baskını/Çırağan Olayı/Çırağan Vakası
 3|V. Murad'ın hapis tutulduğu, yanan Boğaz sarayı?|Çırağan Sarayı/Çırağan
 0|Oğuz boylarının bilge ozanı?|Dede Korkut
 0|Atatürk'ün ölüm saatinin yazılışı?|Dokuzu beş geçe
@@ -318,7 +318,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Kral Midas'ın uygarlığı?|Frigler
 2|İzmir'e ilk giren süvari kolordusunun komutanı?|Fahrettin Altay
 2|Medine'yi savunan "Çöl Kaplanı"?|Fahrettin Paşa/Fahreddin Paşa
-2|Hangi savaş: 1982'de İngiltere ile Arjantin arasında?|Falkland Savaşı/Falkland
+2|Hangi savaş: 1982'de İngiltere ile Arjantin arasında?|Falkland Savaşı
 2|50 liranın arkasındaki kadın yazar?|Fatma Aliye
 2|Kahire şehrini kuran hanedan?|Fatımiler
 2|Harf yazısını (alfabeyi) bulan denizci uygarlık?|Fenikeliler
@@ -331,7 +331,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 2|Kanuni döneminde Bağdat'ta yaşamış büyük şair?|Fuzuli
 3|1961'de idam edilen dışişleri bakanı?|Fatin Rüştü Zorlu
 3|Kara Fatma lakaplı kahramanımızın asıl adı?|Fatma Seher
-3|1590'da doğuda en geniş sınıra ulaştığımız antlaşma?|Ferhat Paşa Antlaşması/Ferhat Paşa
+3|1590'da doğuda en geniş sınıra ulaştığımız antlaşma?|Ferhat Paşa Antlaşması
 3|Antik adı Phokaia olan, denizcileri Marsilya'yı kuran İzmir ilçesi?|Foça
 3|Charlemagne'ın halkı olan Germen topluluğunun tekil adı?|Frank
 3|1807'de Napolyon'un Rusları yendiği savaş?|Friedland Savaşı/Friedland
@@ -407,7 +407,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Kudüs için sefere çıkan Hristiyan askeri?|Haçlı
 1|Kudüs'ü almak için Avrupa'dan yapılan savaşlar?|Haçlı Seferleri
 1|Kudüs'ü almak için sefer düzenleyen Avrupa orduları?|Haçlılar
-1|Medine'nin çevresine çukur kazılan savaş?|Hendek Savaşı/Hendek
+1|Medine'nin çevresine çukur kazılan savaş?|Hendek Savaşı
 1|Halikarnaslı "tarihin babası"?|Herodot
 1|622'de Mekke'den Medine'ye göç?|Hicret
 1|3 Mart 1924'te kaldırılan kurum?|Hilafet
@@ -455,7 +455,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|1856'da azınlıklara haklar veren ferman?|Islahat Fermanı/Islahat
 1|Süleyman Demirel'in doğduğu il?|Isparta
 2|İstiklal Yolu'nun geçtiği karlı dağ?|Ilgaz Dağı/Ilgaz
-2|Kutü'l-Amare zaferini kazandığımız cephe?|Irak Cephesi/Irak
+2|Kutü'l-Amare zaferini kazandığımız cephe?|Irak Cephesi
 2|Bursa'daki çarşılı tarihî köprü?|Irgandı
 2|Paris Antlaşması'ndan hemen önce Abdülmecid'in yayımladığı belge?|Islahat Fermanı/Islahat
 2|Göktürkler döneminde de bilinen, Kırgızistan'daki büyük göl?|Issık Göl
@@ -469,7 +469,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 3|Atatürk'ün Selanik'teki okulu Feyziye Mektepleri'nin kurduğu üniversite?|Işık Üniversitesi
 0|Kitabı Avrupa'da yüzyıllarca okutulan hekimimiz?|İbn Sina
 0|Hangi savaş: 1939-1945 arası?|İkinci Dünya Savaşı
-0|Hangi savaş: 1921'de İsmet Paşa'nın iki zaferi?|İnönü Savaşları/İnönü
+0|Hangi savaş: 1921'de İsmet Paşa'nın iki zaferi?|İnönü Savaşları
 0|Çin'den Avrupa'ya uzanan ticaret yolu?|İpek Yolu
 0|Makedonyalı "Büyük" kral?|İskender
 0|İkinci cumhurbaşkanımız?|İsmet İnönü
@@ -505,7 +505,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 3|Osmanlı'da vergi toplama hakkının açık artırmayla satılması?|İltizam
 3|Quipu adlı düğüm yazısı hangi uygarlığındır?|İnkalar
 3|Kurtuba hangi uygarlığındır?|İspanya Emevileri
-3|1700'de Azak'ı Ruslara bırakan antlaşma?|İstanbul Antlaşması/İstanbul
+3|1700'de Azak'ı Ruslara bırakan antlaşma?|İstanbul Antlaşması
 3|II. Abdülhamid'in baskı dönemine verilen ad?|İstibdat
 3|Osmanlı'nın ilk tersanelerinden birinin olduğu körfez şehri?|İzmit
 0|Osmanlı'dan beri köylerde güvenliği sağlayan asker?|Jandarma
@@ -551,7 +551,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Tarihin bilinen ilk yazılı barış antlaşması?|Kadeş
 1|Hangi savaş: Hititler ile Mısırlıların?|Kadeş Savaşı/Kadeş
 1|Osmanlı'da mahkemede karar veren kişi?|Kadı
-1|Sarıkamış'ın olduğu cephe?|Kafkas Cephesi/Kafkas
+1|Sarıkamış'ın olduğu cephe?|Kafkas Cephesi/Kafkasya Cephesi
 1|Kurtuluş Savaşı'nda Atatürk'ün başlığı?|Kalpak
 1|Hangi anayasa: 1876'da ilan edilen ilk anayasamız?|Kanun-ı Esasi
 1|Mohaç Savaşı'nı kazanan padişah?|Kanuni Sultan Süleyman/Kanuni
@@ -559,7 +559,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Yabancılara verilen ticari ayrıcalık?|Kapitülasyon
 1|Osmanlı donanmasının başındaki komutan?|Kaptanıderya
 1|Kurtuluş Savaşı'nın kadın müfreze komutanı?|Kara Fatma
-1|1921'de doğu sınırımızı kesinleştiren antlaşma?|Kars Antlaşması/Kars
+1|1921'de doğu sınırımızı kesinleştiren antlaşma?|Kars Antlaşması
 1|Zenginliği dillere destan Lidya kralı?|Karun
 1|1639'da İran sınırını çizen antlaşma?|Kasr-ı Şirin Antlaşması/Kasr-ı Şirin
 1|375'te Hunların başlattığı büyük göç?|Kavimler Göçü
@@ -570,8 +570,8 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Sümerlerin üzerine yazı yazdığı levha?|Kil tablet
 1|Atatürk'ün Büyük Taarruz'u yönettiği tepe?|Kocatepe
 1|Anadolu Selçuklularının başkenti?|Konya
-1|1950'de Türk askerinin de gittiği savaş?|Kore Savaşı/Kore
-1|1389'da I. Murad'ın şehit düştüğü savaş?|Kosova Savaşı/Kosova
+1|1950'de Türk askerinin de gittiği savaş?|Kore Savaşı
+1|1389'da I. Murad'ın şehit düştüğü savaş?|Kosova Savaşı
 1|1930'da Menemen'de şehit edilen öğretmen asteğmen?|Kubilay
 1|Üç din için kutsal şehir?|Kudüs
 1|Orta Asya Türklerinin mezarı?|Kurgan
@@ -581,10 +581,10 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|1243'te Selçukluların Moğollara yenildiği savaş?|Kösedağ Savaşı/Kösedağ
 1|1940'ta köy öğretmeni yetiştirmek için kurulan okullar?|Köy Enstitüleri
 1|1774'te Kırım'ı kaybettiren antlaşma?|Küçük Kaynarca Antlaşması/Küçük Kaynarca
-1|20 Temmuz 1974'te başlayan askerî olay?|Kıbrıs Barış Harekâtı/Kıbrıs Barış
+1|20 Temmuz 1974'te başlayan askerî olay?|Kıbrıs Barış Harekâtı/Kıbrıs Harekâtı/Kıbrıs Çıkarması
 1|Haçlılarla savaşan ilk Selçuklu sultanlarından kişi?|Kılıç Arslan
 2|Yelkenle giden büyük Osmanlı savaş gemisi?|Kalyon
-2|Süveyş'i almak istediğimiz cephe?|Kanal Cephesi/Kanal
+2|Süveyş'i almak istediğimiz cephe?|Kanal Cephesi
 2|Osmanlı'da doğrudan padişaha bağlı askerler?|Kapıkulu
 2|İkinci Viyana Kuşatması'nın Merzifonlu sadrazamı?|Kara Mustafa Paşa
 2|Balasagun hangi uygarlığındır?|Karahanlılar
@@ -608,11 +608,11 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 2|Çin sarayını 39 arkadaşıyla basan Göktürk?|Kürşad
 2|1921'de Eskişehir'le birlikte adı anılan savaşların ili?|Kütahya
 2|Selçukluların bağlı olduğu Oğuz boyu?|Kınık
-2|1853-1856'da Rusya'ya karşı, Florence Nightingale'in hemşirelik yaptığı savaş?|Kırım Savaşı/Kırım
+2|1853-1856'da Rusya'ya karşı, Florence Nightingale'in hemşirelik yaptığı savaş?|Kırım Savaşı
 3|Muğla'da Evliya Çelebi'nin de anlattığı kahveleriyle ünlü yayla?|Karabağlar
 3|Karaman'ın Larende'si hangi uygarlığındır?|Karamanoğulları
 3|1141'de Sultan Sencer'in yenildiği savaş?|Katvan Savaşı/Katvan
-3|Denizli'de bir masal kahramanının adını taşıyan yer altı oluşumu?|Keloğlan Mağarası/Keloğlan
+3|Denizli'de bir masal kahramanının adını taşıyan yer altı oluşumu?|Keloğlan Mağarası
 3|Eski Türklerde hükümdarlığın Tanrı'dan verildiği inancı?|Kut
 0|III. Ahmed döneminde soğanı altınla satılan çiçek?|Lale
 0|1928'de kabul ettiğimiz harfler?|Latin alfabesi/Latin harfleri
@@ -654,12 +654,12 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 2|Reform hareketini 1517'de başlatan din adamı?|Luther
 2|Protestanlığı başlatan Alman din adamının soyadı?|Luther
 2|1912'de Bulgarlarla savaşılan Trakya ilçesi?|Lüleburgaz
-3|Hangi savaş: 1813'te Napolyon'un yenildiği "Milletler Savaşı"?|Leipzig Savaşı/Leipzig
+3|Hangi savaş: 1813'te Napolyon'un yenildiği "Milletler Savaşı"?|Leipzig Savaşı
 3|Kongo'yu kişisel mülkü gibi yöneten Belçika kralının adı?|Leopold
 3|Hangi savaş: İnebahtı'nın Batı'daki adı?|Lepanto
 3|Ksanthos kenti hangi uygarlığındır?|Likyalılar
 3|Mondros Limanı'nın olduğu ada?|Limni
-3|1913'te Edirne'yi bile kaybettiğimiz antlaşma?|Londra Antlaşması/Londra
+3|1913'te Edirne'yi bile kaybettiğimiz antlaşma?|Londra Antlaşması
 0|1071'deki savaşın adı?|Malazgirt
 0|Hangi savaş: 26 Ağustos 1071'de?|Malazgirt Savaşı/Malazgirt
 0|Kitapların elle yazılmasına son veren buluş?|Matbaa
@@ -684,7 +684,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Kaleye taş fırlatan eski silah?|Mancınık
 1|27 yıl hapisten sonra Güney Afrika başkanı olan önder?|Mandela
 1|1949'da Çin Halk Cumhuriyeti'ni kuran önder?|Mao Zedong
-1|MÖ 490'da Atinalıların Persleri yendiği savaş?|Maraton Savaşı/Maraton
+1|MÖ 490'da Atinalıların Persleri yendiği savaş?|Maraton Savaşı
 1|Çin'e giden Venedikli gezgin?|Marco Polo
 1|Çin'e gidip gördüklerini anlatan Venedikli?|Marco Polo
 1|Giyotinle idam edilen Fransa kraliçesi?|Marie Antoinette
@@ -730,7 +730,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 2|Girit'te Knossos Sarayı'nın efsanevi kralı?|Minos
 2|II. Kılıç Arslan'ın 1176'da Bizans'ı yendiği savaş?|Miryokefalon
 2|İlk anayasayı hazırlayan devlet adamı?|Mithat Paşa
-2|Hangi antlaşma: 16 Mart 1921'de Sovyet Rusya ile?|Moskova Antlaşması/Moskova
+2|Hangi antlaşma: 16 Mart 1921'de Sovyet Rusya ile?|Moskova Antlaşması
 2|Emevi Devleti'nin kurucusu?|Muaviye
 2|Ateşkes sözcüğünün eski karşılığı?|Mütareke
 3|"Prens"in yazarı?|Machiavelli
@@ -772,14 +772,14 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 2|Nazi önderlerinin yargılandığı şehir?|Nürnberg
 3|Sarayda minyatür yapılan atölye?|Nakkaşhane
 3|1612'de İran'la adını taşıyan antlaşmayı yapan sadrazam?|Nasuh Paşa
-3|Hangi antlaşma: 1612'de Safevilerle?|Nasuh Paşa Antlaşması/Nasuh Paşa
+3|Hangi antlaşma: 1612'de Safevilerle?|Nasuh Paşa Antlaşması
 3|Meraga Rasathanesi'ni kuran bilgin?|Nasıreddin Tusi
 3|1827'de Osmanlı donanmasının yakıldığı liman?|Navarin
 3|Trafalgar'da ölen İngiliz amiral?|Nelson
 3|Cilalı Taş Devri'nin öbür adı?|Neolitik
 3|Hangi antlaşma: 1919'da Bulgaristan'la?|Neuilly Antlaşması/Neuilly
 3|Romanya'nın devrilen önderi Çavuşesku'nun ön adı?|Nicolae
-3|1839'da Mısır ordusuna yenildiğimiz savaş?|Nizip Savaşı/Nizip
+3|1839'da Mısır ordusuna yenildiğimiz savaş?|Nizip Savaşı
 3|Haçlılarla savaşan Halep atabeyi?|Nureddin Zengi/Nurettin Zengi
 0|Yaydan fırlatılan eski silah?|Ok
 0|Bizans ve Türk ordusunda yay kullanan asker?|Okçu
@@ -824,7 +824,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 3|Altaylar'da Kazaklar için savaşan kişi?|Osman Batur
 3|Bilecik'in, eski adı Lefke olan ilçesi?|Osmaneli
 3|Fatih'in İtalya'da aldığı şehir?|Otranto
-3|Hangi savaş: 1618-1648'de Avrupa'daki mezhep savaşı?|Otuz Yıl Savaşları/Otuz Yıl
+3|Hangi savaş: 1618-1648'de Avrupa'daki mezhep savaşı?|Otuz Yıl Savaşları
 0|Savaşta başarı gösterene verilen madalya ve nişanın genel adı?|Ödül
 0|Kağnıyı çeken güçlü hayvan?|Öküz
 0|Topluma yol gösteren, "lider"?|Önder
@@ -879,7 +879,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Vasco da Gama'nın ülkesi?|Portekiz
 1|Barbaros'un 1538'de kazandığı deniz savaşı?|Preveze
 2|Yontma Taş Çağı'nın bilimsel adı?|Paleolitik
-2|1856'da Kırım Savaşı'nı bitiren antlaşma?|Paris Antlaşması/Paris
+2|1856'da Kırım Savaşı'nı bitiren antlaşma?|Paris Antlaşması
 2|Lale Devri'ni başlatan antlaşma?|Pasarofça
 2|Kserkses hangi imparatorluğun kralıydı?|Pers
 2|Kral Yolu'nu yapan uygarlık?|Persler
@@ -889,8 +889,8 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 2|"Kitab-ı Bahriye"nin yazarı?|Piri Reis
 2|İnka İmparatorluğu'nu yıkan İspanyol?|Pizarro
 2|Karadeniz kıyısında Mithridates'in krallığı?|Pontus
-2|1711'de Azak'ı geri aldıran antlaşma?|Prut Antlaşması/Prut
-2|Hangi savaş: 1711'de Ruslara karşı?|Prut Savaşı/Prut
+2|1711'de Azak'ı geri aldıran antlaşma?|Prut Antlaşması
+2|Hangi savaş: 1711'de Ruslara karşı?|Prut Savaşı
 3|Hangi savaş: Atina ile Sparta arasında?|Peloponnesos Savaşı/Peloponnesos
 3|Atina'nın Altın Çağı'nın devlet adamı?|Perikles
 3|17. yüzyılda kendi adıyla anılan tarihi yazan Osmanlı?|Peçevi
@@ -933,7 +933,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 3|1908'de İngiliz kralı ile Rus çarının buluştuğu görüşme?|Reval Görüşmeleri
 3|1953'te casusluktan idam edilen Amerikalı çiftin soyadı?|Rosenberg
 0|Dünyanın ilk kadın savaş pilotu?|Sabiha Gökçen
-0|Mustafa Kemal'e "gazi" unvanını kazandıran meydan savaşı?|Sakarya
+0|Mustafa Kemal'e "gazi" unvanını kazandıran meydan savaşı?|Sakarya Meydan Muharebesi
 0|1 Kasım 1922'de kaldırılan padişahlık?|Saltanat
 0|19 Mayıs 1919'da Kurtuluş Savaşı'nın başladığı şehir?|Samsun
 0|Atatürk'ün 19 Mayıs'ta ayak bastığı şehir?|Samsun
@@ -956,7 +956,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|II. Abdülhamid'in tahta çıkışının 25. yılı için İzmir'e yapılan yapı?|Saat Kulesi
 1|Padişahtan sonraki en yetkili kişi?|Sadrazam
 1|Osmanlı evleriyle UNESCO listesindeki ilçemiz?|Safranbolu
-1|22 gün 22 gece süren meydan savaşı?|Sakarya
+1|22 gün 22 gece süren meydan savaşı?|Sakarya Meydan Muharebesi
 1|1187'de Kudüs'ü geri alan komutan?|Salahaddin Eyyubi
 1|Buhar gücüyle İngiltere'de başlayan değişim?|Sanayi Devrimi
 1|1914 kışında askerlerimizin donduğu yer?|Sarıkamış
@@ -978,7 +978,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Almanların doğuda durdurulduğu savaş?|Stalingrad Savaşı/Stalingrad
 1|Gılgamış Destanı hangi uygarlığındır?|Sümerler
 1|Maraş'ta ilk kurşunu atan kahraman?|Sütçü İmam
-1|1869'da açılan su yolu?|Süveyş Kanalı/Süveyş
+1|1869'da açılan su yolu?|Süveyş Kanalı
 2|Hangi belge: 1937'de İran, Irak ve Afganistan'la?|Sadabat Paktı
 2|İlk Türk kadın doktor?|Safiye Ali
 2|Erzurum'da kurulan ilk Türk beyliği?|Saltuklular
@@ -1059,10 +1059,10 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 0|Sümerlerin taşımayı kolaylaştıran buluşu?|Tekerlek
 0|Ankara Savaşı'nı kazanan kişi?|Timur
 0|1912'de buz dağına çarpıp batan gemi?|Titanik
-0|Osmanlı padişahlarının yaklaşık 400 yıl yaşadığı saray?|Topkapı Sarayı/Topkapı
-0|Fatih'in yaptırdığı, padişahların yaşadığı yapı?|Topkapı Sarayı/Topkapı
+0|Osmanlı padişahlarının yaklaşık 400 yıl yaşadığı saray?|Topkapı Sarayı
+0|Fatih'in yaptırdığı, padişahların yaşadığı yapı?|Topkapı Sarayı
 0|Tahta atıyla ünlü antik kent?|Truva
-0|Tahta atla biten savaş?|Truva Savaşı/Truva
+0|Tahta atla biten savaş?|Truva Savaşı
 0|Şehirleri tahta at hilesiyle alınan halk?|Truvalılar/Troyalılar
 1|Sümerlerin üstüne yazdığı kil?|Tablet
 1|Hangi savaş: 751'de Türklerin Araplarla birlikte Çinlilere karşı?|Talas Savaşı/Talas
@@ -1162,7 +1162,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 0|Boynuzlu miğferle çizilen kuzeyli denizci?|Viking
 0|Uzun gemileriyle ünlü kuzeyli denizciler?|Vikingler
 0|Ejder başlı uzun gemiler hangi uygarlığındır?|Vikingler
-0|Hangi kuşatma: 1529'da Kanuni'nin, 1683'te Merzifonlu'nun?|Viyana Kuşatması/Viyana
+0|Hangi kuşatma: 1529'da Kanuni'nin, 1683'te Merzifonlu'nun?|Viyana Kuşatması
 1|Son Osmanlı padişahı?|Vahdettin
 1|17 Kasım 1922'de ülkeyi terk eden kişi?|Vahdettin
 1|Osmanlı'da hayır işleri için kurulan kurum?|Vakıf
@@ -1172,11 +1172,11 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|Osmanlı'yla denizde savaşan tüccar cumhuriyet?|Venedik
 1|Güneş Kral'ın sarayı?|Versay
 1|1919'da Almanya'ya ağır şartlar koyan antlaşma?|Versay Antlaşması/Versay
-1|ABD'nin çekildiği, 1975'te biten savaş?|Vietnam Savaşı/Vietnam
+1|ABD'nin çekildiği, 1975'te biten savaş?|Vietnam Savaşı
 1|Amerika'ya Kolomb'dan 500 yıl önce varan denizci halk?|Vikingler
 1|Osmanlı'nın iki kez kuşattığı şehir?|Viyana
 2|Yeniçeri Ocağı'nın kaldırılmasına verilen ad?|Vaka-i Hayriye
-2|II. Murat'ın 1444'te Haçlıları yendiği savaş?|Varna
+2|II. Murat'ın 1444'te Haçlıları yendiği savaş?|Varna Savaşı
 2|Sovyetler'in NATO'ya karşı kurduğu birlik?|Varşova Paktı
 2|Hindistan'a denizden ulaşan Portekizli?|Vasco da Gama
 2|Kıbrıs'ı 1571'de Osmanlı'ya bırakan devletin halkı?|Venedikliler
@@ -1199,14 +1199,14 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 0|"Yaratılanı severim Yaradan'dan ötürü" diyen kişi?|Yunus Emre
 0|Niğbolu'yu kazanan padişah?|Yıldırım Bayezid/Yıldırım/Yıldırım Beyazıt
 1|Mısır'ı alan padişah?|Yavuz Sultan Selim/Yavuz
-1|Türküsünde "gülü çemendir" denen Osmanlı cephesi?|Yemen
+1|Türküsünde "gülü çemendir" denen Osmanlı cephesi?|Yemen Cephesi
 1|İstanbul'un fethiyle başlayan dönem?|Yeni Çağ
 1|Paris'e giden ilk elçi?|Yirmisekiz Mehmed Çelebi/Yirmisekiz Mehmet Çelebi
 1|İnsanların mağarada yaşayıp avlandığı dönem?|Yontma Taş Devri
 1|Olimpiyat Oyunları hangi uygarlığındır?|Yunanlar
-1|Hangi savaş: 1337-1453 arası İngiltere ile Fransa?|Yüzyıl Savaşları/Yüzyıl
+1|Hangi savaş: 1337-1453 arası İngiltere ile Fransa?|Yüzyıl Savaşları/Yüz Yıl Savaşları
 1|Ankara Savaşı'nda esir düşen padişah?|Yıldırım Bayezid/Yıldırım/Yıldırım Beyazıt
-1|II. Abdülhamid'in oturduğu saray?|Yıldız Sarayı/Yıldız
+1|II. Abdülhamid'in oturduğu saray?|Yıldız Sarayı
 2|1945'te Churchill, Roosevelt ve Stalin'in buluştuğu şehir?|Yalta
 2|Rus limanlarını bombalayan Goeben gemisinin yeni adı?|Yavuz
 2|Mercidabık ve Ridaniye'yi kazanan padişah?|Yavuz Sultan Selim/Yavuz
@@ -1219,7 +1219,7 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 3|Türk ve Moğol hükümdarının buyruğu?|Yarlık
 3|1961'de Menderes'i idama götüren belge?|Yassıada Kararları
 3|Alaeddin Keykubat'ın Harzemşahları yendiği savaş?|Yassıçemen
-3|1792'de Kırım'ın Rus olduğunu kabul ettiren antlaşma?|Yaş Antlaşması/Yaş
+3|1792'de Kırım'ın Rus olduğunu kabul ettiren antlaşma?|Yaş Antlaşması
 3|Son Sasani hükümdarı?|Yezdigirt
 3|Hangi savaş: 1973'te Arap ülkeleri ile İsrail arasında?|Yom Kippur Savaşı/Yom Kippur
 3|"Üç Tarz-ı Siyaset"in yazarı?|Yusuf Akçura

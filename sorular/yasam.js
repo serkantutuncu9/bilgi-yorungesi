@@ -1,7 +1,7 @@
 // Bilgi Yörüngesi soruları: seviye (0 kolay … 3 çok zor)|soru|cevap/başka doğru cevap|harf (yalnız içinde geçen sorularda)
 BY.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 0|Şalgam ve acılı kebap hangi ilimizin ünlü lezzetidir?|Adana
-0|Acılı kıymanın geniş şişe sarıldığı kebap?|Adana kebabı/Adana
+0|Acılı kıymanın geniş şişe sarıldığı kebap?|Adana kebabı
 0|Evimizin sokağını ve kapı numarasını gösteren bilgi?|Adres
 0|Yemek yiyen kişiye söylenen söz?|Afiyet olsun
 0|Anne, baba ve çocuklardan oluşan birlik?|Aile
@@ -136,7 +136,7 @@ BY.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 2|Közlenmiş patlıcanlı Güneydoğu mezesi?|Babagannuş
 2|Hangi özel gün: Nevruz'un öbür adı?|Bahar Bayramı
 2|Yerde bacakları çaprazlayıp oturma biçimi?|Bağdaş
-2|Hangi özel gün: Şaban ayının ortasındaki kutsal gece?|Berat Kandili/Berat
+2|Hangi özel gün: Şaban ayının ortasındaki kutsal gece?|Berat Kandili/Berat Gecesi
 2|Ankara ilçesinin gevrek kurabiyesi?|Beypazarı kurusu
 2|Gaziantep'in sabah içilen acılı kuzu çorbası?|Beyran
 2|Düğünde takılan büyük altın takı?|Beşibiryerde
@@ -426,7 +426,7 @@ BY.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 2|İsviçre'nin eritilmiş peynirli yemeği?|Fondü
 2|Roma'da halkın toplandığı meydan?|Forum
 3|Antalya'da evlerin kurulduğu dik kıyı?|Falez
-3|Adana ve Mersin'in sarımsaklı, bulgurlu minik köftesi?|Fellah köftesi/Fellah
+3|Adana ve Mersin'in sarımsaklı, bulgurlu minik köftesi?|Fellah köftesi
 3|Hangi özel gün: Kasımın üçüncü perşembesi?|Felsefe Günü
 3|Meslek: eskiden sokak lambalarını yakardı?|Fenerci
 3|Osmanlı kadınlarının sokakta giydiği bol üstlük?|Ferace
@@ -815,7 +815,7 @@ BY.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 0|Şerbetli, yuvarlak kızarmış hamur, hayır için dağıtılır?|Lokma
 0|Pudra şekerine bulanan küp tatlı?|Lokum
 1|Meslek: kan tahlili yapar?|Laborant
-1|Tavuğun iki kişiyle çekilen parçası?|Lades kemiği/Lades
+1|Tavuğun iki kişiyle çekilen parçası?|Lades kemiği
 1|Karadeniz'de kışın yapılan etli yapraklı yemek?|Lahana sarması
 1|Hangi özel gün: İstanbul'da nisanda Emirgan'da?|Lale Festivali
 1|Hastayken yenen sulu pirinç?|Lapa
@@ -886,11 +886,11 @@ BY.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 1|Cezerye hangi ilimizin ünlü lezzetidir?|Mersin
 1|Manisa'da cami kubbesinden atılan şeker?|Mesir macunu
 1|Aralıkta Konya'da sema törenleriyle yapılan anma?|Mevlana Haftası
-1|Hangi özel gün: Hz. Muhammed'in doğum gecesi?|Mevlit Kandili/Mevlit
+1|Hangi özel gün: Hz. Muhammed'in doğum gecesi?|Mevlit Kandili/Mevlit Gecesi/Mevlid Kandili
 1|Fındık ve pamuk toplamaya giden kişi?|Mevsimlik işçi
 1|Kabuğunun içine pirinç doldurulan deniz ürünü?|Midye
 1|Ölen kişiden kalan mal?|Miras
-1|Hangi özel gün: Göğe yükselişin anıldığı gece?|Miraç Kandili/Miraç
+1|Hangi özel gün: Göğe yükselişin anıldığı gece?|Miraç Kandili/Miraç Gecesi
 1|Meslek: şirketin hesabını tutar?|Muhasebeci
 1|Kıymalı patlıcan yemeği?|Musakka
 1|Yunanistan'da beşamelli, bizde salçalı yapılan?|Musakka
@@ -1065,7 +1065,7 @@ BY.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 2|Üstünü battaniye ya da giysiyle kapamak?|Örtünmek
 2|Çarşıdan alınan ufak tefek şeyler?|Öteberi
 2|Eğitimcilerin konakladığı devlet tesisi?|Öğretmenevi
-3|İzmir ilçesinin pide üstünde yoğurtsuz köftesi?|Ödemiş kebabı/Ödemiş
+3|İzmir ilçesinin pide üstünde yoğurtsuz köftesi?|Ödemiş kebabı
 3|Elazığ'ın iri taneli siyah üzümü?|Öküzgözü
 3|Elazığ'ın iri, siyah sofralık ve şıralık meyvesi?|Öküzgözü üzümü
 3|Kars ve Balkan mutfağında kümes hayvanıyla yapılan?|Ördek dolması
@@ -1160,7 +1160,7 @@ BY.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 1|Otel kapısına asılan kartın yazısı?|Rahatsız etmeyin
 1|İftar vaktini gümbürtüyle bildiren?|Ramazan topu
 1|Doktorun hastaya verdiği dinlenme kâğıdı?|Rapor
-1|Hangi özel gün: Üç Ayların ilk cuma gecesi?|Regaip Kandili/Regaip
+1|Hangi özel gün: Üç Ayların ilk cuma gecesi?|Regaip Kandili/Regaip Gecesi
 1|Okulda sorunlarımızı dinleyen?|Rehber öğretmen
 1|Yol kenarındaki büyük tanıtım levhası?|Reklam panosu
 1|Meslek: ürünü tanıtır?|Reklamcı
@@ -1387,7 +1387,7 @@ BY.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 2|Buzdolabından önce yiyecek saklanan mutfak eşyası?|Tel dolap
 2|Meslek: haberleri çarşıda bağırarak duyururdu?|Tellal
 2|Kahve fincanının dibinde kalan?|Telve
-2|Nevşehir ve Yozgat'ın kırılarak açılan yemeği?|Testi kebabı/Testi
+2|Nevşehir ve Yozgat'ın kırılarak açılan yemeği?|Testi kebabı
 2|Bayat ekmeğin et suyuyla ıslatıldığı yemek?|Tirit
 2|Soyadan yapılan peynire benzer yiyecek?|Tofu
 2|Yaprak ve üzüm sarması hangi ilimizin ünlü lezzetidir?|Tokat
@@ -1422,7 +1422,7 @@ BY.bilgi('yasam', `0|Büyük kız kardeş?|Abla
 1|Pudra şekerli, ağızda dağılan?|Un kurabiyesi
 1|Ağızda dağılan beyaz bayram tatlısı?|Un kurabiyesi
 1|Tereyağında kavrularak yapılan sade sıcak yemek?|Un çorbası
-1|Adana'nınkinin acısızı?|Urfa kebabı/Urfa
+1|Adana'nınkinin acısızı?|Urfa kebabı
 1|Kalabalıkta konuşmaya çekinen?|Utangaç
 1|Yüzümüzü kızartan duygu?|Utanma
 1|Arkadaşlarıyla iyi geçinen kişi nasıldır?|Uyumlu

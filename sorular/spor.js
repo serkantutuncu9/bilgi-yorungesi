@@ -14,7 +14,7 @@ BY.bilgi('spor', `0|Taraftarın iyi oyuna elleriyle verdiği karşılık?|Alkı�
 0|Topun kale çizgisinden dışarı çıkması?|Aut
 0|Futbolcunun topa en çok vurduğu organ?|Ayak
 0|Voleybolda iki takımın arasına gerilen şey?|Ağ
-0|Türkiye'de dağcıların çıkmak istediği en yüksek zirve?|Ağrı Dağı/Ağrı
+0|Türkiye'de dağcıların çıkmak istediği en yüksek zirve?|Ağrı Dağı
 0|Halterde kaldırılan şey?|Ağırlık
 1|"Mavi Şimşekler" lakaplı kulübümüz?|Adana Demirspor
 1|Takla ve kule gösterileri sporu?|Akrobasi

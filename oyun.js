@@ -114,7 +114,9 @@ window.BY = window.BY || {};
   // Büyük küçük harf, şapka, yabancı aksan ve kesme işareti gözetilmez. Türkçe klavyesi
   // olmayanlar için ş yerine s, ı yerine i gibi yazımlar da doğru sayılır.
   const sade = (m) => buyut(m).replace(/[İı]/g, 'I').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’‘ʻ`.,]/g, '').replace(/[-–]/g, ' ').replace(/\s+/g, ' ').trim();
-  const dogruMu = (q, y) => q.cevap.some((c) => sade(c) === sade(y));
+  // Savaşı ile Muharebesi, Antlaşması ile Anlaşması, Dağı ile Dağları gibi son sözcükler eş sayılır
+  const esSoz = (m) => sade(m).replace(/ (MEYDAN |DENIZ )?(SAVASI|SAVASLARI|MUHAREBESI|MUHAREBELERI)$/, ' SAVASI').replace(/ ANLASMASI$/, ' ANTLASMASI').replace(/ DAGLARI$/, ' DAGI');
+  const dogruMu = (q, y) => q.cevap.some((c) => esSoz(c) === esSoz(y));
   // Kutudaki hazır harfler: başta cevabın ilk harfi, ipucu alınınca ikinci harfi de (E-posta için "E-P").
   const hazirHarf = (q, n) => { const c = q.cevap[0]; let i = 0; while (i < c.length && n) if (/[\p{L}\p{N}]/u.test(c[i++])) n--; return c.slice(0, i); };
   // Oyuncu alışkanlıkla hazır harfleri yeniden yazarsa kutuda ikinci kez görünmezler, ama ne yazdığı o.yut'ta
@@ -130,7 +132,10 @@ window.BY = window.BY || {};
     } else if (!v && o.once) { o.kuyruk = o.on; o.yut = ''; }
     o.once = g.value;
   }
-  const tamam = (q, o, y) => !!(o.yut + y).trim() && [o.on + y, o.on + o.yut + y, hazirHarf(q, 1) + y, y].some((m) => dogruMu(q, m));
+  const okunus = (q, o, y) => [o.on + y, o.on + o.yut + y, hazirHarf(q, 1) + y, y];
+  const tamam = (q, o, y) => !!(o.yut + y).trim() && okunus(q, o, y).some((m) => dogruMu(q, m));
+  // Cevabın baştaki sözcükleri yazılmış, gerisi eksik: "Ankara Kalesi" için "Ankara"
+  const eksik = (q, o, y) => okunus(q, o, y).some((m) => sade(m).length > 2 && q.cevap.some((c) => sade(c).startsWith(sade(m) + ' ')));
 
   // ---------------------------------------------------------------- giriş
   const EN_IYI = `by_en_iyi_${SURE}`; // süre değişirse eski puanlarla karşılaştırılmaz
@@ -405,7 +410,9 @@ window.BY = window.BY || {};
     o.ac = ac;
     g.oninput = () => { if (o.kilit) { g.value = q.cevap[0]; return; } if (o.durdu) return; if (!o.akiyor && g.value) ac(); hazirYut(o, g); if (tamam(q, o, g.value)) sonuc(true); };
     // Gönderme form olayına bağlı değil: çerçeve içinde form gönderimi kapalı olabilir
-    const gonder = () => { if (o.no === no && !o.kilit && !o.durdu && g.value.trim()) sonuc(tamam(q, o, g.value), true); };
+    const gonder = () => { if (o.no !== no || o.kilit || o.durdu || !g.value.trim()) return; const oldu = tamam(q, o, g.value);
+      if (!oldu && eksik(q, o, g.value)) { s.querySelector('.not').textContent = 'Eksik, tam adını yaz'; s.classList.add('eksik'); duyur('Eksik, tam adını yaz'); Ses.pas(); setTimeout(() => { if (o.no === no) s.classList.remove('eksik'); }, 1800); return; }
+      sonuc(oldu, true); };
     s.querySelector('.yaz').onsubmit = (e) => e.preventDefault(); s.querySelector('.gonder').onclick = gonder;
     g.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); gonder(); } };
     $('pas').onclick = () => { if (o.no !== no) return; if (pasAlinir()) { o.pas++; return hakAl('pas'); } if ( o.tur === 2 || !o.pas || o.kilit) return; o.pas--; o.seri = 0; o.durum[i] = 'pas'; Ses.sus(); Ses.pas(); duyur('Pas'); odak(); siradaki(); };
@@ -426,7 +433,7 @@ window.BY = window.BY || {};
     o.seri = dogru ? o.seri + 1 : 0;
     const ek = SERI.includes(o.seri) ? o.seri * 10 : 0; o.puan += ek; o.seriP += ek;
     puanYaz(Math.max(0, o.puan)); o.durum[i] = dogru ? 'dogru' : 'yanlis'; boya(i); cevapEfekti(i, dogru, ek);
-    s.classList.remove('okunuyor'); s.classList.add(dogru ? 'dogru' : 'yanlis'); g.value = q.cevap[0]; // kutu salt okunur yapılmaz, yoksa telefon klavyeyi kapatır
+    s.classList.remove('okunuyor', 'eksik'); s.classList.add(dogru ? 'dogru' : 'yanlis'); g.value = q.cevap[0]; // kutu salt okunur yapılmaz, yoksa telefon klavyeyi kapatır
     $('bilmem').disabled = true; haklar();
     s.querySelector('.not').innerHTML = dogru ? `<b>+${sayi(kazanc)}</b> Doğru!` : `<b class="eksi">${eksi(kazanc)}</b> Doğru cevap bu.`;
     if (ek) seriGoster(o.seri, ek);

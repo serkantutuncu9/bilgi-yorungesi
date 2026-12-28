@@ -1143,7 +1143,7 @@ BY.bilgi('teknoloji', `0|Boncuklarla hesap yapılan eski araç?|Abaküs
 1|Mikrofona konuşarak internette bir şey bulma?|Sesli arama
 1|Bilgisayarları saldırıdan koruma işi?|Siber güvenlik
 1|Fazla akımda elektriği kesen güvenlik parçası?|Sigorta
-1|Google ve Apple'ın olduğu Kaliforniya bölgesi?|Silikon Vadisi/Silikon
+1|Google ve Apple'ın olduğu Kaliforniya bölgesi?|Silikon Vadisi/Silicon Valley
 1|İPhone'un sesli yardımcısı?|Siri
 1|Hangi ölçü aracı: depremi kaydeder?|Sismograf
 1|2003'te çıkan görüntülü görüşme programı?|Skype
