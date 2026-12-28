@@ -1,0 +1,75 @@
+# Yeni ya da metni değişen soruların sesini kendiliğinden kaydeder, denetler ve depoya koyar.
+name: Ses kaydı
+on:
+  push:
+    branches: [main, seslendirme]
+    paths: ['sorular/**', 'ses-kayit/*.py', '.github/workflows/ses-kaydi.yml']
+  workflow_dispatch:
+concurrency: { group: 'ses-kaydi-${{ github.ref }}', cancel-in-progress: false }
+permissions: { contents: read }
+env:
+  SES: sherpa-onnx-supertonic-3-tts-int8-2026-05-11
+  SES_SHA: 82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427
+  DENETIM: sherpa-onnx-whisper-turbo
+  DENETIM_SHA: b11acbbcd660b44a8e0df33724feb5aaa709cf65668f2823d59f656312544f22
+  INDIR: https://github.com/k2-fsa/sherpa-onnx/releases/download
+jobs:
+  say:
+    runs-on: ubuntu-24.04
+    outputs: { parcalar: '${{ steps.s.outputs.parcalar }}', toplam: '${{ steps.s.outputs.toplam }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: |
+          n=$(python3 ses-kayit/kaydet.py bekleyen); echo "Kaydedilecek: $n"
+          t=$(( (n + 699) / 700 )); [ $t -gt 18 ] && t=18
+          echo "toplam=$t" >> "$GITHUB_OUTPUT"
+          echo "parcalar=$(python3 -c "print(list(range($t)))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: model
+        if: steps.s.outputs.toplam != '0'
+        with: { path: model, key: 'ses-${{ env.SES_SHA }}-${{ env.DENETIM_SHA }}' }
+      - if: steps.s.outputs.toplam != '0' && steps.model.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p model/ses model/denetim
+          curl -fsSL -o s.tar.bz2 "$INDIR/tts-models/$SES.tar.bz2"; echo "$SES_SHA  s.tar.bz2" | sha256sum -c; tar xjf s.tar.bz2 -C model/ses --strip-components=1
+          curl -fsSL -o d.tar.bz2 "$INDIR/asr-models/$DENETIM.tar.bz2"; echo "$DENETIM_SHA  d.tar.bz2" | sha256sum -c; tar xjf d.tar.bz2 -C model/denetim --strip-components=1
+  kaydet:
+    needs: say
+    if: needs.say.outputs.toplam != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { parca: '${{ fromJSON(needs.say.outputs.parcalar) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache/restore@v4
+        with: { path: model, key: 'ses-${{ env.SES_SHA }}-${{ env.DENETIM_SHA }}', fail-on-cache-miss: true }
+      - run: pip install -q sherpa-onnx==2.0.4 numpy==2.2.6 && (command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg))
+      - name: Kaydet ve denetle
+        env: { SES_MODEL: model/ses, DENETIM_MODEL: model/denetim }
+        run: |
+          python ses-kayit/kaydet.py uret $(( ${{ matrix.parca }} * 2 )) $(( ${{ needs.say.outputs.toplam }} * 2 )) cikti & a=$!
+          python ses-kayit/kaydet.py uret $(( ${{ matrix.parca }} * 2 + 1 )) $(( ${{ needs.say.outputs.toplam }} * 2 )) cikti & b=$!
+          wait $a && wait $b
+      - uses: actions/upload-artifact@v4
+        with: { name: 'ses-${{ matrix.parca }}', path: cikti, retention-days: 3 }
+  koy:
+    needs: [say, kaydet]
+    if: ${{ !cancelled() && needs.say.outputs.toplam != '0' }}
+    runs-on: ubuntu-24.04
+    permissions: { contents: write, pages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'ses-*', path: cikti, merge-multiple: true }
+      - run: |
+          python3 ses-kayit/kaydet.py birlestir cikti; rm -rf cikti
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sesler ses-kayit; git diff --cached --quiet && exit 0
+          git commit -qm 'Soru sesleri kaydedildi'; git pull -q --rebase; git push -q
+      # Bu işin gönderdiği değişiklik siteyi kendiliğinden yenilemez, yenilenmesi ayrıca istenir
+      - if: github.ref == 'refs/heads/main'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env: { GH_TOKEN: '${{ github.token }}' }
