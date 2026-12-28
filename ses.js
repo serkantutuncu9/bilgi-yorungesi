@@ -43,6 +43,7 @@ BY.Ses = (function () {
     // iPhone sesli okumaya ancak bir dokunuş sırasında bir kez konuşulduysa sonradan da izin verir
     uyandir() { if (K && !okumaKapali && !K.speaking) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; K.speak(u); } },
     coin: () => { ton(988, .1, 0, .12); ton(1318.5, .35, .08, .14); },
+    sec: () => { baslat(); ton(660, .07, 0, .07); },
     az: () => ton(988, .09, 0, .07),
     final: () => [293.7, 440, 587.3, 740, 880].forEach((f, i) => cam(f, i * .13, .14)),
     parcala,
