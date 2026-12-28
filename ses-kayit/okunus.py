@@ -63,7 +63,7 @@ Churchill=Çörçil City=Siti Clair=Kler Claude=Klod Cleveland=Klivlınd Copán=
 Darwin=Darvin Debugging=Dibaging Delft=Delft Diamonds=Daymınds Dick=Dik Djokovic=Cokoviç Dončić=Donçiç Dorothy=Doroti Dortmund=Dortmund Dory=Dori Duchamp=Düşan Džeko=Ceko Edinburgh=Edinburg Edwin=Edvin
 Eintracht=Ayntraht Elizabeth=Elizabet Emmy=Emi Erythrai=Eritrai Eugénie=Öjeni Everest=Everest Everyway=Evriwey Excel=Eksel Eyjafjallajökull=Eyafyatlayökul FarmVille=Farmvil Faust=Faust Felix=Feliks Feyenoord=Feyenort
 Finn=Fin Firewall=Fayrvol Fitz=Fits Fleming=Fleming Florence=Florıns Florida=Florida Ford=Ford Forlán=Forlan Forrest=Forest Gump=Gamp Frankenstein=Frankeştayn Freak=Frik Free=Fri Freetown=Fritaun Frida=Frida Frodo=Frodo
-Galápagos=Galapagos Gangnam=Gangnam Gary=Geri Gatsby=Getsbi Gdansk=Gdansk Georgetown=Corc_Taun Giggs=Gigs Gogh=Gog Goldberg=Goldberg Goodall=Gudol Goodyear=Gudyır Graham=Greyım Grand=Grand Grande=Grande Grandet=Grande
+Galápagos=Galapagos Gangnam=Gangnam Gary=Geri Gatsby=Getsbi Gdansk=Gdansk Georgetown=Corctaun Giggs=Gigs Gogh=Gog Goldberg=Goldberg Goodall=Gudol Goodyear=Gudyır Graham=Greyım Grand=Grand Grande=Grande Grandet=Grande
 Grasshoppers=Grashopırs Gray=Grey Greek=Grik Greenwich=Grinviç Gretel=Gretel Grobbelaar=Grobelar Guayaquil=Guayakil Gyan=Giyan Gymnopédie=Jimnopedi Gynt=Günt Göteborg=Göteborg Haaland=Holand Hamšík=Hamşik Harry=Heri
 Hawaii=Havai Hayy=Hay Hazard=Azar Heathcliff=Hitklif Henry=Henri Herschel=Hörşıl Higgs=Higs Hoffmann=Hofman Hogwarts=Hogvorts Hollywood=Holivud Huawei=Huavey Huckleberry=Hakılberi Humphrey=Hamfri Hyundai=Hyunday
 Ingenuity=İncenyuviti Jack=Cek JavaScript=Cavaskript Jaws=Cavs Jayawardenepura=Cayavardenepura Jerry=Ceri Johannesburg=Yohannesburg John=Con Jokić=Yokiç Joseph=Cozef José=Hose Judy=Cudi Karlovy=Karlovi
@@ -98,7 +98,7 @@ Panathinaikos=Panatinaykos Parthenon=Partenon Peer=Per Peugeot=Pejo Poirot=Puaro
 Shaquille=Şakil Simpson=Simpsın Sistine=Sistin Snapchat=Snepçet Steinbeck=Staynbek Steve=Stiv Jobs=Cobs Swift=Svift Teen=Tin Tesla=Tesla Tetris=Tetris Time=Taym Titanic=Titanik Tottenham=Totınım Toy=Toy Toyota=Toyota Trump=Tramp Tube=Tüp Tulp=Tulp Ushuaia=Uşuaya Valjean=Valjan Vancouver=Venkuvır Verne=Vern Versailles=Versay
 Vermeer=Vermer Voltaire=Volter Wayne=Veyn You=Yu YouTube=Yutup Yale=Yeyl Zeppelin=Zeplin Zidane=Zidan Zuckerberg=Zakırbörg Lakers=Leykırs Mamba=Mamba Google=Gugıl Seinfeld=Saynfeld Paris=Paris Hotel=Hotel Hit=Hit Huston=Hyustın Knights=Nayts Coldplay=Koldpley Rihanna=Rihanna Shakira=Şakira viva=viva vida=vida offline=oflayn online=onlayn
 router=ravtır firewall=fayrvol bug=bag cloud=klaud cookie=kuki hacker=hekır software=softver hardware=hardver download=davnlod upload=aplod laptop=leptop desktop=desktop body=badi head=hed tag=teg triple=tripıl double=dabıl freestyle=fristayl cheesecake=çizkeyk brownie=bravni croissant=kruvasan sandwich=sandviç show=şov jazz=caz
-wok=vok boxing=boksing The=De Adolphe=Adolf Aranjuez=Aranhuez Usain=Yuseyn Ibrahimoviç=İbrahimoviç Otranto=Otranto Universiade=Üniversiyad Shuttlecock=Şatılkok shuttlecock=şatılkok ace=eys deuce=düs chukka=çaka wicket=viket google=gugıl com=kom Roseau=Rozo Vientiane=Viyentiyan Nassau=Nasau Geiranger=Geyranger Joad=Coud Tears=Tirs Off=Of off=of Alexa=Aleksa'''.split())
+wok=vok boxing=boksing The=De Adolphe=Adolf Aranjuez=Aranhuez Usain=Yuseyn Ibrahimoviç=İbrahimoviç Otranto=Otranto Universiade=Üniversiyad Shuttlecock=Şatılkok shuttlecock=şatılkok Itaipu=İtaypu Ikarus=İkarus Ibiza=İbiza Neuer=Noyır Hive=Hîve Bestseller=Bestselır Yesterday=Yestırdey Schönbrunn=Şönbrun Managua=Managua Jagua=Jagua OpenAI=Opın_ey_ay ace=eys deuce=düs chukka=çaka wicket=viket google=gugıl com=kom Roseau=Rozo Vientiane=Viyentiyan Nassau=Nasav Geiranger=Geyranger Joad=Coud Tears=Tirs Off=Of off=of Alexa=Aleksa'''.split())
 YABANCI = {k: v.replace('_', ' ') for k, v in YABANCI.items()}
 for a in 'Amsterdam Hotel Hit Paris'.split(): YABANCI.pop(a, None)
 
@@ -111,6 +111,7 @@ def kelime(m):
 
 
 def okunus(s):
+    s = re.sub(r"([Ss]imgesi) ([A-Z])([a-z]?) (?=olan)", lambda m: f"{m[1]} {', '.join(HARF[h.upper().replace('İ', 'I')] if h not in 'iI' else 'i' for h in m[2] + m[3])} ", s)
     for a, b in OZEL: s = s.replace(a, b)
     s = re.sub(r"\(([^)]*)\)", r', \1,', s)
     s = re.sub(r"\b(I|II|III|IV|V|VI|VII|VIII|IX)\. (?=[A-ZÇĞİÖŞÜ])", lambda m: sirali(ROMA[m.group(1)]) + ' ', s)
@@ -130,4 +131,5 @@ def okunus(s):
     s = re.sub(r'\s*,(\s*,)+', ',', s); s = re.sub(r'\s+([,.?!:])', r'\1', s); s = re.sub(r',\s*([.?!:])', r'\1', s)
     s = re.sub(r'\s+', ' ', s).strip(' ,')
     s = s[:1].replace('i', 'İ').upper() + s[1:]
+    s = re.sub(r'\bI(?=[a-zçğıöşüâ])', 'ı', s)   # ses modeli büyük I'yı i gibi okuyor
     return s if s[-1:] in '.?!' else s + '.'

@@ -31,7 +31,7 @@ def yol(ad): return f'{ad}.mp3' if ad.startswith('harf-') else f'{ad[:2]}/{ad}.m
 
 
 def hepsi():
-    d = {f'harf-{ord(h):x}': (h, f'{a.replace("i", "İ").upper() if a in "ıi" else a.capitalize()} harfi.') for h, a in HARF_ADI.items()}
+    d = {f'harf-{ord(h):x}': (h, f'{"İ" if a == "i" else a if a == "ı" else a.capitalize()} harfi.') for h, a in HARF_ADI.items()}
     d.update({ozet(q): (q, okunus(q)) for q in sorular()}); return d
 
 
