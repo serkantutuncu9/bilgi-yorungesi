@@ -163,7 +163,7 @@ window.BY = window.BY || {};
   // altın çerçeve çizilir ve halkanın üstünden cam yansıması geçer. Süreler ms. Sayfa açılınca bir kez oynar, sonra hep bitmiş hali görünür
   let acildi = false;
   function acilisEfekti(h) {
-    if (acildi || sakin || !h.animate) return h.classList.add('bitti');
+    if (acildi || sakin || !h.animate) { h.classList.add('bitti'); return 0; }
     acildi = true;
     const BASLA = 750, ARA = 136, SURE = 368, PARLA = 672, DONUS = [688, 1024], KOYU = '#0e1c3a', ACIK = '#fff8ea', MAVI = '#eaf0fc';
     const tur = DONUS[0] + DONUS[1], yan = DONUS[0] + DONUS[1] / 2, hepsi = BASLA + (HARF.length - 1) * ARA + SURE, donus = hepsi + PARLA, son = donus + tur;
@@ -190,16 +190,17 @@ window.BY = window.BY || {};
       const t = d.currentTime - dolas, hiz = t < 0 ? 1 : 1 + 2.5 * Math.max(0, 1 - t / 7700) ** 2; if (t >= 0) d.playbackRate = hiz;
       if (t < 0 || hiz > 1) requestAnimationFrame(yavasla);
     })();
+    return donus;
   }
 
   // 1. Başlangıç
   function giris() {
     if (yeniSurum) return location.reload();
     ekranAc('giris');
-    sahne.innerHTML = `<div class="giris"><div class="halka acilis" aria-hidden="true">${halka({}, (h) => `<i class="taban"></i><i class="altin"></i><span>${h}</span>`)}<i class="parilti"></i><i class="cam-isik"><b></b></i></div><h1>Bilgi<br>Yörüngesi</h1>${YER.donus ? `<a class="donus" href="${YER.donus}">${IKON.geri}<span>${YER.donusAd}</span></a>` : ''}
+    sahne.innerHTML = `<div class="giris"><div class="halka acilis" aria-hidden="true">${halka({}, (h) => `<i class="taban"></i><i class="altin"></i><span>${h}</span>`)}<i class="parilti"></i>${BY.logo.madalyon()}<i class="cam-isik"><b></b></i></div><h1 class="marka" aria-label="Bilgi Yörüngesi">${BY.logo.tek()}</h1>${YER.donus ? `<a class="donus" href="${YER.donus}">${IKON.geri}<span>${YER.donusAd}</span></a>` : ''}
       <div class="kose"><p class="coin" aria-label="Toplam coin"><i></i><span id="coin-yaz">${sayi(coin)}</span></p><span id="hesap"></span></div>
       <div class="giris-alt"><p>A’dan Z’ye 28 harf, 28 soru, ${SURE} saniye. Çemberi yeşile boya!</p><button class="buyuk" type="button" id="basla">Başla</button>${sesTuslari()}<p class="ekle" id="ekle"></p></div></div>`;
-    acilisEfekti(sahne.querySelector('.halka'));
+    const ilk = !acildi, donus = acilisEfekti(sahne.querySelector('.halka')); BY.logo.madalyonBaslat(sahne.querySelector('.madalyon'), donus); if (ilk) BY.logo.tekBaslat(sahne.querySelector('.marka'));
     $('basla').onclick = () => (BY.odaAyar ? mod() : kategori()); sesBagla(sahne); ekleYaz(); if (BY.Hesap && BY.Hesap.acik) BY.Hesap.dugme($('hesap')); sahne.scrollTop = 0;
   }
 
