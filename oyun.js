@@ -165,7 +165,8 @@ window.BY = window.BY || {};
     ekranAc('giris');
     const renk = { 0: 'dogru', 1: 'dogru', 2: 'pas', 3: 'dogru', 4: 'dogru', 5: 'yanlis', 6: 'dogru', 7: 'simdi' };
     sahne.innerHTML = `<div class="giris"><div class="halka acilis" aria-hidden="true"><i class="gezen"></i>${halka(renk)}</div><h1>Bilgi<br>Yörüngesi</h1>${YER.donus ? `<a class="donus" href="${YER.donus}">${IKON.geri}<span>${YER.donusAd}</span></a>` : ''}
-      <div class="giris-alt"><p>A’dan Z’ye 28 harf, 28 soru, ${SURE} saniye. Çemberi yeşile boya!</p><button class="buyuk" type="button" id="basla">Başla</button><div class="cuzdan"><p class="coin"><i></i><span id="coin-yaz">${sayi(coin)}</span> coin</p><span id="hesap"></span></div>${sesTuslari()}<p class="ekle" id="ekle"></p></div></div>`;
+      <div class="kose"><p class="coin" aria-label="Toplam coin"><i></i><span id="coin-yaz">${sayi(coin)}</span></p><span id="hesap"></span></div>
+      <div class="giris-alt"><p>A’dan Z’ye 28 harf, 28 soru, ${SURE} saniye. Çemberi yeşile boya!</p><button class="buyuk" type="button" id="basla">Başla</button>${sesTuslari()}<p class="ekle" id="ekle"></p></div></div>`;
     $('basla').onclick = () => (BY.odaAyar ? mod() : kategori()); sesBagla(sahne); ekleYaz(); if (BY.Hesap && BY.Hesap.acik) BY.Hesap.dugme($('hesap')); sahne.scrollTop = 0;
   }
 
@@ -230,12 +231,12 @@ window.BY = window.BY || {};
   const hataYaz = (m) => { const e = $('oda-not'); if (e) e.textContent = m; };
   const CEVRIMDISI = 'İnternet bağlantın yok. Arkadaşlarınla oynamak için internet gerekir, Tek oyna internetsiz de çalışır.';
   const odaHatasi = (e) => hataYaz(HATA[e.message] || !navigator.onLine && CEVRIMDISI || 'Odaya bağlanamadım. İnternetini kontrol edip tekrar dene.');
-  const adim = () => al('by_ad', '');
+  const adim = () => al('by_ad', '') || (BY.Hesap && BY.Hesap.acik ? BY.Hesap.ad() : '');
   function arkadas(not = '', kod = '') {
     if (!not && !navigator.onLine) not = CEVRIMDISI;
     odada = false; ekranAc('arkadas');
     sahne.innerHTML = `<div class="secim arkadas"><header>${geriTusu()}<h1>Arkadaşlarınla oyna</h1></header>${simge('cok').replace('resim', 'resim kapak')}
-      <label class="alan"><span>Adın</span><input id="ad" type="text" maxlength="12" autocomplete="off" autocorrect="off" spellcheck="false" value="${kacis(adim())}"></label>
+      <label class="alan"><span>Adın</span><input id="ad" type="text" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" value="${kacis(adim())}"></label>
       <div class="oda-kutu"><label class="alan"><span>Oda kodu</span><input id="kod" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="5 rakam" value="${kacis(kod)}"></label><button type="button" class="buyuk" id="katil">Odaya katıl</button></div>
       <p class="ya-da">ya da</p><button type="button" class="ikinci" id="kur">Yeni oda kur</button><p class="oda-not" id="oda-not" role="status">${kacis(not)}</p></div>`;
     sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;

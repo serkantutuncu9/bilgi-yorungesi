@@ -1,5 +1,5 @@
 // hesap.js — isteğe bağlı Google girişi. Yalnızca bağımsız oyunda yüklenir, giriş yapmayan oyuncu için hiçbir yere bağlanmaz.
-// Google'dan yalnızca e-posta istenir (ad ve fotoğraf istenmez). Hesapta coin, en iyi puanlar ve oyundaki ad saklanır.
+// Google'dan ad soyad ve e-posta alınır. Hesapta coin, en iyi puanlar ve oyundaki ad saklanır; ad soyad Firebase kimliğindedir.
 // Odaların geçici kimliğiyle karışmasın diye ayrı bir Firebase uygulaması ("hesap") kullanılır.
 window.BY = window.BY || {};
 BY.Hesap = (function () {
@@ -10,8 +10,11 @@ BY.Hesap = (function () {
   if (!acik) return { acik: false };
   const zamanli = (soz, ms = 12000) => Promise.race([soz, new Promise((_, hata) => setTimeout(() => hata(new Error('zaman')), ms))]);
   const rastgele = () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const temiz = (m) => String(m).replace(/\s+/g, ' ').trim().slice(0, 40);
+  // Odada görünen ad en çok 16 harf: sığmazsa ortadaki adlar, yine sığmazsa soyadının gerisi kısalır
+  const kisa = (m) => { const s = temiz(m).split(' '), a = s[0], z = s[s.length - 1]; return m.length <= 16 || s.length < 2 ? m.slice(0, 16) : `${a} ${z}`.length <= 16 ? `${a} ${z}` : `${a.slice(0, 13)} ${z[0]}.`; };
   const $ = (id) => document.getElementById(id);
-  let F = null, auth, db, suren = null, durum = '';
+  let F = null, auth, db, suren = null, durum = '', tazelendi = false;
 
   // Google'dan dönüş: anahtar adres çubuğundan ve geçmişten hemen silinir
   let gelen = null;
@@ -35,7 +38,7 @@ BY.Hesap = (function () {
     const b = { durum: rastgele(), tek: rastgele(), amac, zaman: Date.now() };
     if (!koy(BEKLEYEN, b)) { yaz('Tarayıcın bu sayfanın kayıt tutmasına izin vermiyor. Gizli pencerede değilken tekrar dene.'); return; }
     const k = al(KAYIT);
-    location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: A.istemci, redirect_uri: A.donus, response_type: 'id_token', scope: 'openid email', state: b.durum, nonce: b.tek, hl: 'tr', ...(amac === 'sil' && k ? { login_hint: k.ePosta } : { prompt: 'select_account' }) }));
+    location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: A.istemci, redirect_uri: A.donus, response_type: 'id_token', scope: 'openid email profile', state: b.durum, nonce: b.tek, hl: 'tr', ...(amac === 'sil' && k ? { login_hint: k.ePosta } : { prompt: 'select_account' }) }));
   }
   async function dondu() {
     const g = gelen, b = al(BEKLEYEN); gelen = null; koy(BEKLEYEN, null);
@@ -49,7 +52,11 @@ BY.Hesap = (function () {
     if (b.amac === 'sil') { if (!auth.currentUser) throw new Error('eslesmedi'); await zamanli(F.reauthenticateWithCredential(auth.currentUser, kimlik), 20000); await sil(); return 'silindi'; }
     const u = (await zamanli(F.signInWithCredential(auth, kimlik), 20000)).user, eski = al(ESKI);
     // Oturum bu cihazda kendiliğinden düşmüşse kaldığı yerden sürer, aynı coinler ikinci kez eklenmez
-    if (!al(KAYIT)) koy(KAYIT, { uid: u.uid, ePosta: u.email || '', ...(eski && (eski.uid === u.uid ? eski : { temel: eski.taban })) });
+    if (!u.displayName && ic.name) await zamanli(F.updateProfile(u, { displayName: temiz(ic.name) })).catch(() => {});
+    if (u.photoURL) F.updateProfile(u, { photoURL: '' }).catch(() => {}); // fotoğraf kullanılmıyor
+    const adSoyad = temiz(u.displayName || '');
+    if (adSoyad && u.metadata.creationTime === u.metadata.lastSignInTime) BY.ilerleme.yaz({ ...BY.ilerleme.oku(), ad: kisa(adSoyad) });
+    if (!al(KAYIT)) koy(KAYIT, { uid: u.uid, ePosta: u.email || '', adSoyad, ...(eski && (eski.uid === u.uid ? eski : { temel: eski.taban })) });
     koy(ESKI, null);
     return 'girdi';
   }
@@ -64,6 +71,7 @@ BY.Hesap = (function () {
     if (!navigator.onLine) throw new Error('internet');
     await zamanli(baglan(), 20000);
     const k = al(KAYIT); if (!auth.currentUser || auth.currentUser.uid !== k.uid) { if (k.taban !== undefined) koy(ESKI, { uid: k.uid, taban: k.taban, adTaban: k.adTaban }); ayir(); throw new Error('silinmis'); }
+    if (!tazelendi) { await zamanli(F.reload(auth.currentUser)).catch(() => {}); tazelendi = true; } // ad başka cihazda değişmiş olabilir
     const ilk = k.taban === undefined, ben = BY.ilerleme.oku();
     if (!k.op) { k.op = rastgele(); k.fark = ilk ? 0 : ben.coin - k.taban; k.coinAn = ben.coin; koy(KAYIT, k); }
     const yeni = await zamanli(baglantiyla(async () => {
@@ -80,8 +88,13 @@ BY.Hesap = (function () {
     }), 20000);
     const simdi = BY.ilerleme.oku();
     BY.ilerleme.yaz({ coin: Math.max(0, yeni.coin + simdi.coin - k.coinAn), enIyi: yeni.enIyi || {}, ad: simdi.ad !== ben.ad ? simdi.ad : yeni.ad || simdi.ad });
-    koy(KAYIT, { uid: k.uid, ePosta: k.ePosta, taban: yeni.coin, adTaban: yeni.ad || '' });
+    koy(KAYIT, { uid: k.uid, ePosta: k.ePosta, adSoyad: temiz(auth.currentUser.displayName || ''), taban: yeni.coin, adTaban: yeni.ad || '' });
     if (BY.ilerleme.oku().coin !== yeni.coin) return esit(); // yazma beklerken kazanılanlar da gitsin
+  }
+  async function adYaz(ad) {
+    await zamanli(baglan(), 20000); if (!auth.currentUser) throw new Error('kimlik');
+    await zamanli(F.updateProfile(auth.currentUser, { displayName: ad }));
+    koy(KAYIT, { ...al(KAYIT), adSoyad: ad }); BY.ilerleme.yaz({ ...BY.ilerleme.oku(), ad: kisa(ad) }); esitle();
   }
   function ayir() { koy(KAYIT, null); durum = ''; }
   async function cik() {
@@ -102,19 +115,25 @@ BY.Hesap = (function () {
   const durumMetni = () => (suren ? 'Kaydediliyor.' : durum === 'tamam' ? 'İlerlemen hesabında kayıtlı.' : durum === 'bekliyor' ? (navigator.onLine ? 'Hesabına şu an kayıt yapılamadı. Coinlerin ve puanların bu cihazda duruyor, kayıt sonra yeniden denenecek.' : 'İnternet yok. Coinlerin ve puanların bu cihazda duruyor, bağlanınca hesabına kaydedilecek.') : '');
   function yenile() {
     const e = document.body.dataset.ekran;
-    if (e === 'giris') BY.arac.coinYaz(); else if (e === 'hesap' && $('hesap-durum')) { $('hesap-durum').textContent = durumMetni(); BY.arac.coinYaz(); if (!al(KAYIT) && !document.querySelector('.perde')) ekran('Oturumun kapandı.'); }
+    if (e === 'giris') { BY.arac.coinYaz(); if ($('hesap')) BY.Hesap.dugme($('hesap')); } else if (e === 'hesap' && $('hesap-durum')) { $('hesap-durum').textContent = durumMetni(); BY.arac.coinYaz(); if (!al(KAYIT) && !document.querySelector('.perde')) ekran('Oturumun kapandı.'); }
   }
   function ekran(not = '') {
     const { sahne, ekranAc, geriTusu, geri, kacis, sayi } = BY.arac, k = al(KAYIT); ekranAc('hesap');
     const gizlilik = '<a class="metin" href="./gizlilik.html">Gizlilik metni</a>';
     sahne.innerHTML = `<div class="secim hesap"><header>${geriTusu()}<h1>${k ? 'Hesabım' : 'İlerlemeni sakla'}</h1></header>${k
-      ? `<div class="bilgi"><p class="posta">${kacis(k.ePosta)}</p><p class="coin"><i></i><span id="coin-yaz">${sayi(BY.ilerleme.oku().coin)}</span> coin</p><p id="hesap-durum" role="status">${durumMetni()}</p></div>
+      ? `<form class="oda-kutu" id="ad-form"><label class="alan"><span>Ad soyad</span><input id="ad-soyad" type="text" maxlength="40" autocomplete="name" spellcheck="false" placeholder="Adın ve soyadın" value="${kacis(k.adSoyad || '')}"></label><button type="submit" class="ikinci" id="ad-kaydet">Kaydet</button></form>
+        <div class="bilgi"><p class="satir"><span>E-posta, yalnızca sen görürsün</span><b class="posta">${kacis(k.ePosta)}</b></p><p class="satir"><span>Toplam coin</span><b class="coin"><i></i><span id="coin-yaz">${sayi(BY.ilerleme.oku().coin)}</span></b></p><p id="hesap-durum" role="status">${durumMetni()}</p></div>
         <p class="oda-not" id="hesap-not" role="status">${kacis(not)}</p><button type="button" class="ikinci" id="oturum-kapat">Oturumu kapat</button><button type="button" class="metin tehlike" id="hesap-sil">Hesabımı ve verilerimi sil</button>`
-      : `<div class="bilgi"><p>Google ile oturum açarsan coinlerin, en iyi puanların ve oyundaki adın hesabında saklanır. Telefon değiştirsen de kaybolmaz.</p>
-          <ul><li>Google’dan yalnızca e-posta adresini alırız. Hesabını tanımak için kullanırız, başka oyunculara göstermeyiz.</li><li>Google’daki adını ve fotoğrafını istemeyiz.</li><li>Bilgiler Google’ın Firebase hizmetinde tutulur. Hesabını istediğin an buradan silebilirsin.</li><li>Oturum açmak 13 yaş ve üstü içindir. Daha küçükler oyunun tamamını girişsiz oynar.</li></ul></div>
+      : `<div class="bilgi"><p>Google ile oturum açarsan coinlerin ve en iyi puanların hesabında saklanır. Telefon değiştirsen de kaybolmaz.</p>
+          <ul><li>Google’dan adını, soyadını ve e-posta adresini alırız.</li><li>Arkadaşlarınla oynarken odadakiler adını soyadını görür. Dilersen değiştirebilirsin. E-postanı yalnızca sen görürsün.</li><li>Bilgiler Google’ın Firebase hizmetinde tutulur. Hesabını istediğin an buradan silebilirsin.</li><li>Oturum açmak 13 yaş ve üstü içindir. Daha küçükler oyunun tamamını girişsiz oynar.</li></ul></div>
         <button type="button" class="google" id="google">${G}<span>Google ile oturum aç</span></button><p class="oda-not" id="hesap-not" role="status">${kacis(not)}</p><p class="istege">Oturum açmak zorunda değilsin, oyunun tamamı girişsiz de oynanır.</p>`}${gizlilik}</div>`;
     sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;
     if (!k) { $('google').onclick = () => (navigator.onLine ? yasSor() : yaz(INTERNET)); return; }
+    $('ad-form').onsubmit = async (e) => {
+      e.preventDefault(); const ad = temiz($('ad-soyad').value), b = $('ad-kaydet'); if (!ad) return yaz('Adını ve soyadını yaz.'); if (!navigator.onLine) return yaz(INTERNET); if (b.disabled) return;
+      b.disabled = true; try { await adYaz(ad); if ($('ad-soyad')) { $('ad-soyad').value = ad; $('ad-soyad').blur(); } yaz(`Kaydedildi. Arkadaşların seni ${kisa(ad)} olarak görecek.`); } catch (x) { yaz(hataMetni(x)); } b.disabled = false;
+    };
+    if (!not && !k.adSoyad) yaz('Adını ve soyadını yaz, arkadaşların seni böyle görsün.');
     $('oturum-kapat').onclick = () => sor('Oturum kapansın mı?', 'Coinlerin ve puanların hesabında kalır. Bu cihaz yeni bir oyuncu gibi baştan başlar.', 'Vazgeç', 'Oturumu kapat', async () => { yaz('Oturum kapatılıyor.'); try { await cik(); ekran('Oturumun kapandı.'); } catch (e) { yaz(hataMetni(e)); } });
     $('hesap-sil').onclick = () => sor('Hesabın silinsin mi?', 'E-posta adresin, adın, coinlerin ve puanların hesabından kalıcı olarak silinir, geri alınamaz. Bu cihazdaki coin ve puanlar cihazda kalır. Silmeden önce Google kim olduğunu bir kez daha sorabilir.', 'Vazgeç', 'Hesabı sil', async () => {
       if (!navigator.onLine) return yaz(INTERNET); yaz('Hesabın siliniyor.');
@@ -140,8 +159,12 @@ BY.Hesap = (function () {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && document.body.dataset.ekran !== 'oyun') esitle(); });
   return {
     acik, esitle,
-    // Başlangıç ekranındaki düğme
-    dugme(kok) { kok.innerHTML = `<button type="button" class="metin">${al(KAYIT) ? 'Hesabım' : 'Google ile oturum aç'}</button>`; kok.firstChild.onclick = () => ekran(); },
+    // Başlangıç ekranının sağ üstündeki düğme
+    ad: () => { const k = al(KAYIT); return k && k.adSoyad ? kisa(k.adSoyad) : ''; },
+    dugme(kok) {
+      const k = al(KAYIT), kisi = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21a8.500 7.500 0 0 1 17 0z"/></svg>';
+      kok.innerHTML = k ? `<button type="button" class="kisi yuvarlak" aria-label="Hesabım" title="Hesabım">${k.adSoyad ? `<span>${BY.arac.kacis([...k.adSoyad][0].toLocaleUpperCase('tr'))}</span>` : kisi}</button>` : `<button type="button" class="kisi" title="Google ile oturum aç">${kisi}<span>Oturum aç</span></button>`; kok.firstChild.onclick = () => ekran();
+    },
     // Oyun açılırken: Google'dan dönüldüyse hesap ekranını açar, oturum varsa eşitler
     ac() {
       if (!gelen) { setTimeout(esitle, 1200); return false; }
