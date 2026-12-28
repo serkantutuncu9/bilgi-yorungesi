@@ -172,10 +172,10 @@ window.BY = window.BY || {};
 
   // hesap.js'in kullandığı kapı: cihazdaki ilerlemeyi okur ve yazar, kendi ekranını açar
   BY.ilerleme = {
-    oku: () => ({ coin, enIyi: enIyi(), ad: al('by_ad', '') }),
-    yaz(v) { coinEkle(v.coin - coin); koy(EN_IYI, v.enIyi ? Object.fromEntries([...new Set([...Object.keys(enIyi()), ...Object.keys(v.enIyi)])].map((k) => [k, Math.max(enIyi()[k] || 0, v.enIyi[k] || 0)])) : {}); koy('by_ad', v.ad); if (O && $('coin')) haklar(); },
+    oku: () => ({ coin, enIyi: enIyi(), ad: al('by_ad', ''), avatar: al('by_avatar', '') }),
+    yaz(v) { coinEkle(v.coin - coin); koy(EN_IYI, v.enIyi ? Object.fromEntries([...new Set([...Object.keys(enIyi()), ...Object.keys(v.enIyi)])].map((k) => [k, Math.max(enIyi()[k] || 0, v.enIyi[k] || 0)])) : {}); koy('by_ad', v.ad); if (v.avatar !== undefined) koy('by_avatar', v.avatar); if (O && $('coin')) haklar(); },
   };
-  BY.arac = { sahne, ekranAc, geriTusu, geri: () => geri(), kacis, sayi, coinYaz: () => { if ($('coin-yaz')) $('coin-yaz').textContent = sayi(coin); } };
+  BY.arac = { avatarim: () => avatarim(), avatarResmi: (a, s) => avatarResmi(a, s), avatarDugme: () => avatarDugme(), avatarBagla: (f) => avatarBagla(f), sahne, ekranAc, geriTusu, geri: () => geri(), kacis, sayi, coinYaz: () => { if ($('coin-yaz')) $('coin-yaz').textContent = sayi(coin); } };
 
   // 2. Kategori: dokunmak yalnızca seçer, İlerle ile geçilir. Özel'de birkaç kategori işaretlenir.
   const kartSec = (b) => sahne.querySelectorAll('.kart').forEach((x) => x.setAttribute('aria-checked', x === b));
@@ -231,12 +231,25 @@ window.BY = window.BY || {};
   const hataYaz = (m) => { const e = $('oda-not'); if (e) e.textContent = m; };
   const CEVRIMDISI = 'İnternet bağlantın yok. Arkadaşlarınla oynamak için internet gerekir, Tek oyna internetsiz de çalışır.';
   const odaHatasi = (e) => hataYaz(HATA[e.message] || !navigator.onLine && CEVRIMDISI || 'Odaya bağlanamadım. İnternetini kontrol edip tekrar dene.');
+  // Avatar: ilk gereken yerde rastgele biri verilir, oyuncu dilediği zaman değiştirir
+  const avatarim = () => { let a = al('by_avatar', ''); if (!BY.avatar.al(a)) { a = BY.avatar.liste[Math.floor(Math.random() * BY.avatar.liste.length)]; koy('by_avatar', a); } return a; };
+  const avatarResmi = (a, sinif) => `<img class="${sinif}" src="${BY.avatar.al(a)}" alt="" draggable="false">`;
+  const avatarDugme = () => `<button type="button" class="avatar-sec" id="avatar" aria-label="Avatarını değiştir, şu an ${BY.avatar.ad(avatarim())}">${avatarResmi(avatarim(), 'avatar')}<span>Değiştir</span></button>`;
+  function avatarBagla(secildi) {
+    $('avatar').onclick = () => {
+      const p = document.createElement('div'), simdi = avatarim(); p.className = 'perde avatarlar'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-label', 'Avatarını seç');
+      p.innerHTML = `<div><header><h2>Avatarını seç</h2><button type="button" class="by-dugme" aria-label="Kapat">${IKON.carpi}</button></header><div class="avatar-liste">${BY.avatar.liste.map((a) => `<button type="button" data-a="${a}" aria-label="${BY.avatar.ad(a)}" aria-pressed="${a === simdi}">${avatarResmi(a, 'avatar')}</button>`).join('')}</div></div>`;
+      sahne.appendChild(p); const kapat = () => { p.remove(); if ($('avatar')) $('avatar').focus(); }; p.querySelector('.by-dugme').onclick = kapat; p.onkeydown = (e) => { if (e.key === 'Escape') kapat(); };
+      p.querySelectorAll('[data-a]').forEach((b) => { b.onclick = () => { koy('by_avatar', b.dataset.a); Ses.sec(); $('avatar').outerHTML = avatarDugme(); avatarBagla(secildi); kapat(); if (secildi) secildi(); }; });
+      const s = p.querySelector('[aria-pressed=true]'), l = s.parentNode; l.scrollTop = s.offsetTop - (l.clientHeight - s.offsetHeight) / 2; s.focus({ preventScroll: true });
+    };
+  }
   const adim = () => al('by_ad', '') || (BY.Hesap && BY.Hesap.acik ? BY.Hesap.ad() : '');
   function arkadas(not = '', kod = '') {
     if (!not && !navigator.onLine) not = CEVRIMDISI;
     odada = false; ekranAc('arkadas');
-    sahne.innerHTML = `<div class="secim arkadas"><header>${geriTusu()}<h1>Arkadaşlarınla oyna</h1></header>${simge('cok').replace('resim', 'resim kapak')}
-      <label class="alan"><span>Adın</span><input id="ad" type="text" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" value="${kacis(adim())}"></label>
+    sahne.innerHTML = `<div class="secim arkadas"><header>${geriTusu()}<h1>Arkadaşlarınla oyna</h1></header>
+      <div class="kimlik">${avatarDugme()}<label class="alan"><span>Adın</span><input id="ad" type="text" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" value="${kacis(adim())}"></label></div>
       <div class="oda-kutu"><label class="alan"><span>Oda kodu</span><input id="kod" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="5 rakam" value="${kacis(kod)}"></label><button type="button" class="buyuk" id="katil">Odaya katıl</button></div>
       <p class="ya-da">ya da</p><button type="button" class="ikinci" id="kur">Yeni oda kur</button><p class="oda-not" id="oda-not" role="status">${kacis(not)}</p></div>`;
     sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;
@@ -246,9 +259,9 @@ window.BY = window.BY || {};
       if (k.length !== 5) { hataYaz('Oda kodu 5 rakamdan oluşur.'); $('kod').focus(); return; }
       Ses.baslat(); Ses.uyandir(); b.disabled = $('kur').disabled = true; hataYaz('Odaya bağlanıyorum.');
       V = null; benimTur = 0; let ilk = null; const bekleyen = [];
-      try { benimTur = await BY.Oda.katil(k, a, (v) => (ilk === null ? bekleyen.push(v) : odaGeldi(v))); ilk = true; if (bekleyen.length) odaGeldi(bekleyen.pop()); } catch (e) { odaHatasi(e); if ($('katil')) $('katil').disabled = $('kur').disabled = false; }
+      try { benimTur = await BY.Oda.katil(k, a, (v) => (ilk === null ? bekleyen.push(v) : odaGeldi(v)), avatarim()); ilk = true; if (bekleyen.length) odaGeldi(bekleyen.pop()); } catch (e) { odaHatasi(e); if ($('katil')) $('katil').disabled = $('kur').disabled = false; }
     };
-    $('katil').onclick = katil; $('kur').onclick = () => { if (!navigator.onLine) return hataYaz(CEVRIMDISI); if (adAl()) { odada = true; kategori(); } };
+    avatarBagla(); $('katil').onclick = katil; $('kur').onclick = () => { if (!navigator.onLine) return hataYaz(CEVRIMDISI); if (adAl()) { odada = true; kategori(); } };
     $('kod').oninput = () => { $('kod').value = $('kod').value.replace(/\D/g, ''); }; $('kod').onkeydown = $('ad').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (e.target.id === 'kod') katil(); else $('kod').focus(); } };
   }
   async function odaKur() {
@@ -256,7 +269,7 @@ window.BY = window.BY || {};
     Ses.baslat(); Ses.uyandir();
     if (BY.Oda.acik) { BY.Oda.ayarla(oyun); return lobi(); }
     b.disabled = true; b.textContent = 'Oda kuruluyor'; V = null; benimTur = 0;
-    try { await BY.Oda.kur(adim(), oyun, odaGeldi); } catch (e) { arkadas(); odaHatasi(e); }
+    try { await BY.Oda.kur(adim(), oyun, odaGeldi, avatarim()); } catch (e) { arkadas(); odaHatasi(e); }
   }
   // Odadaki her değişiklikte çağrılır; null, odanın kapandığını bildirir
   function odaGeldi(v) {
@@ -270,7 +283,7 @@ window.BY = window.BY || {};
   }
   const siraliPuan = () => (V ? V.oyuncular.filter((p) => p.tur === V.oyun.tur) : []).sort((a, b) => b.puan - a.puan || a.zaman - b.zaman);
   const pulRengi = (p) => BY.resim.renk[Math.max(0, V.oyuncular.findIndex((x) => x.id === p.id)) % 10]; // odaya giriş sırasına göre
-  const oyuncuSatir = (p, sag) => `<li class="${p.ben ? 'ben' : ''} ${p.bagli ? '' : 'kopuk'}"><i class="pul" style="--r:${pulRengi(p)}" aria-hidden="true">${kacis(buyut([...p.ad.trim()][0] || '?'))}</i><b>${kacis(p.ad)}${p.ben ? ' (sen)' : ''}</b><span>${sag}</span></li>`;
+  const oyuncuSatir = (p, sag) => `<li class="${p.ben ? 'ben' : ''} ${p.bagli ? '' : 'kopuk'}">${BY.avatar.al(p.avatar) ? avatarResmi(p.avatar, 'pul') : `<i class="pul" style="--r:${pulRengi(p)}" aria-hidden="true">${kacis(buyut([...p.ad.trim()][0] || '?'))}</i>`}<b>${kacis(p.ad)}${p.ben ? ' (sen)' : ''}</b><span>${sag}</span></li>`;
   function lobi() {
     const yeni = govde.dataset.ekran !== 'lobi'; if (yeni) ekranAc('lobi');
     const v = V, suruyor = v.oyun.durum === 'oyun', adres = YER.davet || (/^http/.test(location.protocol) ? location.origin + location.pathname : ''), link = adres && `${adres}?oda=${v.kod}`;

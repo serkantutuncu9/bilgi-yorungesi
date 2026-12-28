@@ -40,7 +40,7 @@
             ".write": "auth != null && root.child('odalar').child($k).exists() && (auth.uid === $u || (!newData.exists() && root.child('odalar').child($k).child('kurucu').val() === auth.uid))",
             ".validate": "newData.hasChildren(['ad', 'zaman'])",
             "ad": {
-              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
             },
             "zaman": {
               ".validate": "newData.isNumber() && newData.val() <= now"
@@ -62,6 +62,9 @@
             },
             "bitti": {
               ".validate": "newData.isBoolean()"
+            },
+            "avatar": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,20}$/)"
             },
             "$diger": {
               ".validate": false
@@ -105,13 +108,16 @@
           }
         },
         "ad": {
-          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
         },
         "son": {
           ".validate": "newData.isString() && newData.val().length <= 40"
         },
         "zaman": {
           ".validate": "newData.val() === now"
+        },
+        "avatar": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,20}$/)"
         },
         "$diger": {
           ".validate": false

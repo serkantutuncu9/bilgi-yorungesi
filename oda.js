@@ -30,6 +30,8 @@ BY.Oda = (function () {
     }
   }
   const oyuncu = (ad) => ({ ad, zaman: F.serverTimestamp(), bagli: true, tur: 0, puan: 0, dogru: 0, harf: 0, bitti: false });
+  // Ayrı yazılır: veritabanı kuralları avatarı henüz tanımıyorsa oda yine açılır, yalnızca resim görünmez
+  const avatarYaz = (k, a) => { if (a) F.set(yer(`odalar/${k}/oyuncular/${uid}/avatar`), a).catch(() => {}); };
   function izle(k, geldi) {
     kod = k; let vardi = false;
     const ben = `odalar/${k}/oyuncular/${uid}`;
@@ -47,19 +49,19 @@ BY.Oda = (function () {
   async function kimlikSil() { try { await zamanli(F.deleteUser(auth.currentUser), 4000); } catch (_) { /* bir dahaki odada aynı kimlik kullanılır */ } F.goOffline(db); }
   return {
     get acik() { return !!kod; }, get kod() { return kod; },
-    async kur(ad, oyun, geldi) {
+    async kur(ad, oyun, geldi, avatar) {
       await zamanli(baglan(), 20000); temizle().catch(() => {});
       kova = Math.floor(Date.now() / ESKI) % 8;
       for (let i = 0; i < 6; i++) {
         const k = String(10000 + Math.floor(Math.random() * 90000));
         try {
           await zamanli(F.update(yer(), { [`odalar/${k}`]: { kurucu: uid, zaman: F.serverTimestamp(), oyun: { durum: 'bekliyor', tur: 0, ...oyun }, oyuncular: { [uid]: oyuncu(ad) } }, [`kovalar/${kova}/zaman`]: F.serverTimestamp(), [`kovalar/${kova}/kodlar/${k}`]: true }));
-          izle(k, geldi); return k;
+          izle(k, geldi); avatarYaz(k, avatar); return k;
         } catch (e) { if (e.message === 'zaman') throw e; } // kod kullanımdaysa yazma reddedilir, başka kod denenir
       }
       throw new Error('kod');
     },
-    async katil(k, ad, geldi) {
+    async katil(k, ad, geldi, avatar) {
       await zamanli(baglan(), 20000);
       const v = (await zamanli(F.get(yer(`odalar/${k}`)))).val();
       if (!v || v.zaman < Date.now() - ESKI) throw new Error('yok');
@@ -67,7 +69,7 @@ BY.Oda = (function () {
       if (!eski && Object.keys(v.oyuncular || {}).length >= 10) throw new Error('dolu');
       // Yarıda çıkıp dönen oyuncu aynı turu baştan oynayamaz, o turda kaldığı puanla görünür
       await zamanli(eski ? F.update(yer(`odalar/${k}/oyuncular/${uid}`), { ad, bagli: true, bitti: true }) : F.set(yer(`odalar/${k}/oyuncular/${uid}`), oyuncu(ad)));
-      izle(k, geldi); return eski ? eski.tur : 0;
+      izle(k, geldi); avatarYaz(k, avatar); return eski ? eski.tur : 0;
     },
     ayarla: (oyun) => F.update(yer(`odalar/${kod}/oyun`), oyun).catch(() => {}),
     bildir(o) { if (!kod) return; const yeni = Object.fromEntries(Object.entries(o).filter(([k, v]) => bas[k] !== v)); Object.assign(bas, yeni); if (Object.keys(yeni).length) F.update(yer(`odalar/${kod}/oyuncular/${uid}`), yeni).catch(() => {}); },
