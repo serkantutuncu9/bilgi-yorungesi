@@ -137,30 +137,31 @@ window.BY = window.BY || {};
     $('basla').onclick = kategori; sesBagla(sahne); ekleYaz(); sahne.scrollTop = 0;
   }
 
-  // 2. Kategori: dokunulan kategoriyle zorluğa geçilir. Özel'de birkaç kategori işaretlenir.
+  // 2. Kategori: dokunmak yalnızca seçer, İlerle ile geçilir. Özel'de birkaç kategori işaretlenir.
+  const kartSec = (b) => sahne.querySelectorAll('.kart').forEach((x) => x.setAttribute('aria-checked', x === b));
+  const secimAlt = (ad) => `<div class="secim-alt"><button type="button" class="buyuk" id="ilerle">${ad}</button></div>`;
   function kategori(e, ozel = false) {
     ekranAc('kategori');
-    const kart = (k, ad, not) => `<button type="button" class="kart" data-k="${k}" ${ozel ? `role="checkbox" aria-checked="${ayar.ozel.includes(k)}"` : ayar.kat === k ? 'aria-current="true"' : ''}>${simge(k)}<b>${ad}</b>${not ? `<i>${not}</i>` : ''}</button>`;
+    const kart = (k, ad, not) => `<button type="button" class="kart" data-k="${k}" role="${ozel ? 'checkbox' : 'radio'}" aria-checked="${ozel ? ayar.ozel.includes(k) : ayar.kat === k}">${simge(k)}<b>${ad}</b>${not ? `<i>${not}</i>` : ''}</button>`;
     sahne.innerHTML = `<div class="secim"><header>${geriTusu()}<h1>${ozel ? 'Kendi karışımın' : 'Kategori seç'}</h1></header>
-      <div class="kartlar ${ozel ? 'coklu' : ''}">${ozel ? '' : kart('tumu', 'Tümü', '8 kategori karışık')}${KATEGORI.map(([k, ad]) => kart(k, ad)).join('')}${ozel ? '' : kart('ozel', 'Özel', 'Kendi karışımını yap')}</div>
-      ${ozel ? '<div class="secim-alt"><button type="button" class="buyuk" id="devam">Devam</button></div>' : ''}</div>`;
+      <div class="kartlar ${ozel ? 'coklu' : ''}" role="${ozel ? 'group' : 'radiogroup'}">${ozel ? '' : kart('tumu', 'Tümü', '8 kategori karışık')}${KATEGORI.map(([k, ad]) => kart(k, ad)).join('')}${ozel ? '' : kart('ozel', 'Özel', 'Kendi karışımını yap')}</div>${secimAlt('İlerle')}</div>`;
     sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;
-    const devam = $('devam'); if (devam) { devam.disabled = !ayar.ozel.length; devam.onclick = () => { ayar.kat = 'ozel'; koy('by_ayar', ayar); zorluk(); }; }
+    const ileri = $('ilerle'); ileri.disabled = ozel && !ayar.ozel.length;
+    ileri.onclick = () => (!ozel && ayar.kat === 'ozel' ? kategori(null, true) : zorluk());
     sahne.querySelectorAll('.kart').forEach((b) => { b.onclick = () => {
       const k = b.dataset.k;
-      if (ozel) { const var_ = ayar.ozel.includes(k); ayar.ozel = var_ ? ayar.ozel.filter((x) => x !== k) : [...ayar.ozel, k]; b.setAttribute('aria-checked', !var_); devam.disabled = !ayar.ozel.length; koy('by_ayar', ayar); return; }
-      if (k === 'ozel') return kategori(null, true);
-      ayar.kat = k; koy('by_ayar', ayar); zorluk();
+      if (ozel) { const vardi = ayar.ozel.includes(k); ayar.ozel = vardi ? ayar.ozel.filter((x) => x !== k) : [...ayar.ozel, k]; b.setAttribute('aria-checked', !vardi); ileri.disabled = !ayar.ozel.length; } else { ayar.kat = k; kartSec(b); }
+      koy('by_ayar', ayar);
     }; });
   }
 
-  // 3. Zorluk: dokunulan seviyeyle tur başlar
+  // 3. Zorluk
   function zorluk() {
     ekranAc('zorluk'); const en = enIyi();
     sahne.innerHTML = `<div class="secim"><header>${geriTusu()}<div><h1>Zorluk seç</h1><p>${ayar.kat === 'ozel' ? ayar.ozel.map((k) => AD[k]).join(', ') : ayar.kat === 'tumu' ? 'Tüm kategoriler' : AD[ayar.kat]}</p></div></header>
-      <div class="kartlar seviyeler">${SEVIYE.map((s, i) => { const p = en[`${ayar.kat}|${i}`]; return `<button type="button" class="kart" data-s="${i}" ${ayar.seviye === i ? 'aria-current="true"' : ''}><u aria-hidden="true">${'<s></s>'.repeat(i + 1)}</u><b>${s}</b><i>${p ? `En iyi puanın ${sayi(p)}` : `Doğru cevap ${sayi(DOGRU * CARPAN[i])} puan`}</i></button>`; }).join('')}</div></div>`;
-    sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;
-    sahne.querySelectorAll('.kart').forEach((b) => { b.onclick = () => { ayar.seviye = +b.dataset.s; koy('by_ayar', ayar); basla(); }; });
+      <div class="kartlar seviyeler" role="radiogroup">${SEVIYE.map((s, i) => { const p = en[`${ayar.kat}|${i}`]; return `<button type="button" class="kart" data-s="${i}" role="radio" aria-checked="${ayar.seviye === i}"><u aria-hidden="true">${'<s></s>'.repeat(i + 1)}</u><b>${s}</b><i>${p ? `En iyi puanın ${sayi(p)}` : `Doğru cevap ${sayi(DOGRU * CARPAN[i])} puan`}</i></button>`; }).join('')}</div>${secimAlt('Oyna')}</div>`;
+    sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri; $('ilerle').onclick = basla;
+    sahne.querySelectorAll('.kart').forEach((b) => { b.onclick = () => { ayar.seviye = +b.dataset.s; koy('by_ayar', ayar); kartSec(b); }; });
   }
   function geri() {
     const e = govde.dataset.ekran;
@@ -221,12 +222,12 @@ window.BY = window.BY || {};
   const yaz = (s, m) => sahne.querySelectorAll(s).forEach((e) => { e.textContent = m; });
   const boya = (i) => { const b = sahne.querySelector(`.harf[data-i="${i}"]`); if (b) b.className = `harf ${O.durum[i]}${i === O.i ? ' simdi' : ''}`; };
   // Halka her düzende bütün görünür; klavye açılınca kalan yüksekliğe sığacak kadar küçülür.
-  // Oyun bir çerçevenin içindeyken klavyenin yüksekliği okunamaz, iPhone da onu geç bildirir. O zamana dek yaklaşık payı düşülür.
+  // Oyun bir çerçevenin içindeyken klavyenin yüksekliği okunamaz, iPhone tarayıcıları da onu geç ya da eksik bildirir. Orada yaklaşık payı düşülür.
   let tamBoy = 0, tamEn = 0;
   function boyut() {
     const v = window.visualViewport, yakin = v && v.scale > 1.05, w = innerWidth, k = document.documentElement.style; let h = Math.round(v && !yakin ? v.height : innerHeight);
     if (w !== tamEn) { tamEn = w; tamBoy = 0; } tamBoy = Math.max(tamBoy, h);
-    if ((cerceve && dokunmatik || iphone) && w < 500 && tamBoy - h < 120 && document.activeElement === $('cevap')) {
+    if ((cerceve && dokunmatik || iphone) && w < 500 && (iphone || tamBoy - h < 120) && document.activeElement === $('cevap')) {
       const ekran = screen.height || h + 150, klavye = ekran >= 780 ? 380 : 304, ust = Math.min(105, Math.max(0, ekran - h));
       h = Math.min(h, Math.max(290, ekran - klavye - ust));
     }
