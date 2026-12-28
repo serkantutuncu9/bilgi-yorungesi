@@ -27,6 +27,7 @@ window.BY = window.BY || {};
     dur: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 6v12M15.500 6v12"/></svg>',
     geri: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7"/></svg>',
     gonder: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>',
+    ev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6.500 9.500V20h11V9.500M10.500 20v-5h3v5"/></svg>',
     carpi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     ipucu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8zM10 21h4"/></svg>',
   };
@@ -303,8 +304,9 @@ window.BY = window.BY || {};
     e.innerHTML = `<h3>${oynayan ? `${oynayan} kişi hâlâ oynuyor` : l.length > 1 && ben === 0 ? 'Odanın birincisi sensin!' : l.length > 1 ? `Birinci ${kacis(l[0].ad)}` : 'Oda sıralaması'}</h3><ol class="oyuncular">${l.map((p) => oyuncuSatir(p, `${sayi(p.puan)}${p.bitti ? '' : p.bagli ? ' oynuyor' : ' koptu'}`)).join('')}</ol>`;
     const y = $('yine'); if (V.kurucuyum) { y.disabled = V.oyun.durum === 'oyun'; y.textContent = y.disabled ? 'Bekleniyor' : 'Yeni tur'; }
   }
-  function odadanCik() {
-    const cik = () => { const k = V && V.kurucuyum; V = null; odada = false; BY.Oda.cik(k); arkadas(); };
+  // nereye: çıkınca açılacak ekran. Yeni sürüm bekliyorsa ana sayfa kendini yeniler, bu yüzden önce odanın kapanması beklenir
+  function odadanCik(nereye = arkadas) {
+    const cik = () => { const k = V && V.kurucuyum; V = null; odada = false; const c = BY.Oda.cik(k); if (nereye === giris && yeniSurum) Promise.resolve(c).finally(giris); else nereye(); };
     if (!V || !V.kurucuyum || V.oyuncular.length < 2 || sahne.querySelector('.perde')) { if (!sahne.querySelector('.perde')) cik(); return; }
     const p = document.createElement('div'); p.className = 'perde'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true');
     p.innerHTML = '<div><h2>Oda kapansın mı?</h2><p>Odayı sen kurdun. Çıkarsan herkes için kapanır.</p><button type="button" class="buyuk">Odada kal</button><button type="button" class="ikinci">Odayı kapat</button></div>';
@@ -474,12 +476,13 @@ window.BY = window.BY || {};
         <dl>${satir('Doğrular', `+${sayi(o.arti)}`)}${satir('Üst üste', `+${sayi(o.seriP)}`)}${satir('Eksiler', eksi(o.yanlis * YANLIS + o.bilmem * GEC))}${satir(`Kalan ${kalan} saniye`, `+${sayi(sure)}`)}${tam ? satir('Hepsi doğru', `+${TAM}`) : ''}</dl>
         <p class="coin kazanc"><i></i>${o.coin ? `${sayi(o.coin)} coin kazandın, ` : ''}${sayi(coin)} coinin var.</p>
         ${kacan.length ? `<h3>Bir dahaki sefere bilirsin</h3><ul>${kacan.map(([h, i]) => `<li><b class="harf ${o.durum[i]}">${h}</b><p>${kacis(o.sorular[i].soru)}<strong>${kacis(o.sorular[i].cevap[0])}</strong></p></li>`).join('')}</ul>` : ''}
-        <div class="son-alt"><button type="button" class="buyuk" id="yine">Yeni tur</button><button type="button" class="ikinci" id="degis">${misafir ? 'Odadan çık' : 'Kategoriyi değiştir'}</button></div>${o.oda && !misafir ? '<button type="button" class="metin" id="cik">Odayı kapat</button>' : ''}
+        <div class="son-alt"><button type="button" class="buyuk" id="yine">Yeni tur</button><button type="button" class="ikinci" id="degis">${misafir ? 'Odadan çık' : 'Kategoriyi değiştir'}</button><button type="button" class="ikinci ev" id="ana" aria-label="Ana sayfa">${IKON.ev}<span>Ana sayfa</span></button></div>${o.oda && !misafir ? '<button type="button" class="metin" id="cik">Odayı kapat</button>' : ''}
       </section></div>`;
     if (o.oda) odaBildir(o, { puan: toplam, bitti: true });
     O = null; sahne.scrollTop = 0; sayarak($('toplam'), 0, toplam, 1100); if (d >= n / 2 && n || rekor && eskiEn) konfeti(d === n ? 90 : 50); const y = sahne.querySelector('.kalan'); y.style.strokeDashoffset = 100 - kalan / SURE * 100;
-    if (!o.oda) { $('yine').onclick = basla; $('degis').onclick = () => kategori(); return; }
-    odaKarne(); if (misafir) { $('yine').remove(); $('degis').onclick = odadanCik; } else { $('yine').onclick = odaBasla; $('degis').onclick = () => kategori(); $('cik').onclick = odadanCik; }
+    if (!o.oda) { $('yine').onclick = basla; $('degis').onclick = () => kategori(); $('ana').onclick = giris; return; }
+    odaKarne(); if (misafir) { $('yine').remove(); $('degis').onclick = () => odadanCik(); } else { $('yine').onclick = odaBasla; $('degis').onclick = () => kategori(); $('cik').onclick = () => odadanCik(); }
+    $('ana').onclick = () => odadanCik(giris);
   }
 
   // ---------------------------------------------------------------- pencere olayları
