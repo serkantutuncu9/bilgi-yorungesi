@@ -10,7 +10,7 @@ window.BY = window.BY || {};
   // Puan: doğru 100 (seviyeyle çarpılır), yanlış −25, bilmiyorum −15, pas 0.
   // Üst üste doğrularda şu basamaklarda seri × 10 gelir. Tur bitince kalan saniye × 10 × doğru oranı eklenir.
   const CARPAN = [1, 1.25, 1.5, 2], DOGRU = 100, YANLIS = -25, GEC = -15, SANIYE = 10, TAM = 200, SERI = [3, 5, 7, 10, 14, 18, 23, 28];
-  // Coin: tur sonunda toplam puanın COIN.oran kadarı kazanılır. Haklar turda birer kez alınır, satın alınan saniye puana eklenmez.
+  // Coin: tur sonunda toplam puanın COIN.oran kadarı kazanılır. İpucu her soruda bir kez, ek pas ve ek süre turda bir kez alınır. Satın alınan saniye puana eklenmez.
   const COIN = { ilk: 1000, oran: .05 }, FIYAT = { ipucu: 100, pas: 100, sure: 100 }, EK_SURE = 20;
   const buyut = (m) => m.normalize('NFC').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim();
   const kacis = (m) => m.replace(/[&<>"']/g, (h) => `&#${h.charCodeAt(0)};`);
@@ -88,8 +88,20 @@ window.BY = window.BY || {};
   const dogruMu = (q, y) => q.cevap.some((c) => sade(c) === sade(y));
   // Kutudaki hazır harfler: başta cevabın ilk harfi, ipucu alınınca ikinci harfi de (E-posta için "E-P").
   const hazirHarf = (q, n) => { const c = q.cevap[0]; let i = 0; while (i < c.length && n) if (/[\p{L}\p{N}]/u.test(c[i++])) n--; return c.slice(0, i); };
-  // Oyuncu hazır harfleri yeniden yazmış olabilir, o yazım da doğru sayılır.
-  const tamam = (q, on, y) => !!y.trim() && [on + y, hazirHarf(q, 1) + y, y].some((m) => dogruMu(q, m));
+  // Oyuncu alışkanlıkla hazır harfleri yeniden yazarsa kutuda ikinci kez görünmezler, ama ne yazdığı o.yut'ta
+  // durur: "Aachen" gibi cevaplarda o harf gerçekten ikinci harf olabilir, iki okuma da doğru sayılır.
+  const esit = (a, b) => a === b || !!sade(a) && sade(a) === sade(b);
+  function hazirYut(o, g) {
+    const v = g.value;
+    if (v && !o.once) {
+      let k = v;
+      if (o.yut && !o.kuyruk && k.length > o.yut.length && esit(k.slice(0, o.yut.length), o.yut)) k = k.slice(o.yut.length); // bazı Android klavyeleri silinen harfi geri getirir
+      while (k && o.kuyruk) { const n = [...o.kuyruk].findIndex((h) => esit(h, k[0])); if (n < 0) break; o.yut += k[0]; k = k.slice(1); o.kuyruk = o.kuyruk.slice(n + 1); }
+      if (k !== v) g.value = k;
+    } else if (!v && o.once) { o.kuyruk = o.on; o.yut = ''; }
+    o.once = g.value;
+  }
+  const tamam = (q, o, y) => !!(o.yut + y).trim() && [o.on + y, o.on + o.yut + y, hazirHarf(q, 1) + y, y].some((m) => dogruMu(q, m));
 
   // ---------------------------------------------------------------- giriş
   const EN_IYI = `by_en_iyi_${SURE}`; // süre değişirse eski puanlarla karşılaştırılmaz
@@ -106,7 +118,9 @@ window.BY = window.BY || {};
   const sesBagla = (kok) => kok.querySelectorAll('[data-s]').forEach((i) => { i.onchange = (e) => { e.stopPropagation(); Ses[i.dataset.s + 'Kapali'] = !i.checked; }; });
   // Amblem: harf çemberinin küçüğü
   const amblem = () => `<svg class="amblem" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="25" fill="#0c1935" stroke="#e8b04a" stroke-width="5"/>${Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2 - Math.PI / 2; return `<circle cx="${50 + 41 * Math.cos(a)}" cy="${50 + 41 * Math.sin(a)}" r="${i ? 7.500 : 9}" fill="${['#e8b04a', '#3fc46b', '#3fc46b', '#ffe14a', '#3fc46b', '#f2543d', '#3fc46b'][i] || '#3a5590'}"/>`; }).join('')}<path d="M39 63 50 37l11 26M43 55h14" fill="none" stroke="#fff8ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  let yeniSurum = false;
   function giris() {
+    if (yeniSurum) return location.reload();
     dur(); govde.dataset.ekran = 'giris';
     const ozel = ayar.kat === 'ozel';
     const madde = (k, ad, tip, isim, secili, not = '') => `<label><input type="${tip}" name="${isim}" value="${k}" ${secili ? 'checked' : ''}><span>${simge(k)}<b>${ad}</b>${not && `<i>${not}</i>`}</span></label>`;
@@ -138,7 +152,7 @@ window.BY = window.BY || {};
   function basla() {
     if (ayar.kat === 'ozel' && !ayar.ozel.length) return giris();
     Ses.baslat(); dur();
-    const o = O = { sorular: HARF.map(() => null), durum: HARF.map(() => ''), i: -1, tur: 1, pas: PAS, kalan: SURE * 1000, puan: 0, seri: 0, seriP: 0, arti: 0, yanlis: 0, bilmem: 0, seviye: ayar.seviye, akiyor: false, son: 0, no: 0, alinan: {}, coin: 0, on: '' };
+    const o = O = { sorular: HARF.map(() => null), durum: HARF.map(() => ''), i: -1, tur: 1, pas: PAS, kalan: SURE * 1000, puan: 0, seri: 0, seriP: 0, arti: 0, yanlis: 0, bilmem: 0, seviye: ayar.seviye, akiyor: false, son: 0, no: 0, alinan: {}, ipuclu: {}, coin: 0, on: '', kuyruk: '', yut: '', once: '' };
     govde.dataset.ekran = 'oyun'; ciz();
     if (!cerceve && !(history.state && history.state.oyun)) history.pushState({ oyun: 1 }, '');
     const git = () => { if (O !== o) return; o.sorular = sec(katlar(), o.seviye); o.durum = o.sorular.map((q) => (q ? '' : 'yok')); siradaki(); o.kare = requestAnimationFrame(akis); };
@@ -174,12 +188,12 @@ window.BY = window.BY || {};
     p.disabled = !!o.kilit || !satilik && (o.tur === 2 || !o.pas); p.setAttribute('aria-label', satilik ? `Bir pas hakkı al, ${FIYAT.pas} coin` : `Pas, ${o.pas} hak kaldı`);
     sahne.querySelectorAll('.hak i').forEach((x, n) => { x.className = n < o.pas ? 'var' : ''; });
   }
-  function onYaz(m) { O.on = m; $('on').textContent = buyut(m) + (/\s$/.test(m) ? ' ' : ''); onOlc(); }
+  function onYaz(m) { O.on = O.kuyruk = m; O.yut = ''; O.once = $('cevap').value; $('on').textContent = buyut(m) + (/\s$/.test(m) ? ' ' : ''); onOlc(); }
   // Hazır harflerin genişliği ölçülür, oyuncunun yazısı hemen yanından başlar
   function onOlc() { const e = $('on'); if (e) e.parentNode.style.setProperty('--on', `${Math.ceil(e.getBoundingClientRect().width)}px`); }
   function ipucuAl() {
     const o = O; if (!alinir('ipucu')) return odak();
-    const q = o.sorular[o.i], g = $('cevap'), ilk = o.on, iki = hazirHarf(q, 2); o.ac(); hakAl('ipucu');
+    const q = o.sorular[o.i], g = $('cevap'), ilk = o.on, iki = hazirHarf(q, 2); o.ac(); o.ipuclu[o.i] = true; hakAl('ipucu');
     // Kutuda yazılı olan korunur; yalnızca artık hazır gelen harfler iki kez görünmesin diye baştan düşülür
     for (const on of [iki, iki.slice(ilk.length)]) { const b = g.value.slice(0, on.length); if (on && sade(b) === sade(on)) { g.value = g.value.slice(on.length); break; } }
     onYaz(iki); duyur(`İkinci harf ${buyut(iki.slice(-1))}`);
@@ -214,13 +228,13 @@ window.BY = window.BY || {};
     s.querySelector('.bas-harf').textContent = h; s.querySelector('.kat').innerHTML = `${simge(q.kat)}${AD[q.kat]}`;
     s.querySelector('h2').textContent = q.soru; s.querySelector('h2').className = q.soru.length > 60 ? 'uzun' : q.soru.length > 34 ? 'orta-boy' : ''; s.querySelector('.not').textContent = '';
     yaz('#puan', sayi(Math.max(0, o.puan)));
-    $('bilmem').disabled = false; g.value = ''; onYaz(hazirHarf(q, 1)); haklar();
+    $('bilmem').disabled = false; g.value = ''; o.alinan.ipucu = !!o.ipuclu[i]; onYaz(hazirHarf(q, o.ipuclu[i] ? 2 : 1)); haklar();
     g.setAttribute('aria-label', `Cevabını yaz, ilk harfi ${h}`);
     const ac = () => { if (O !== o || o.no !== no || o.akiyor || o.kilit || o.durdu) return; Ses.sus(); clearTimeout(o.bekle); o.is = null; s.classList.remove('okunuyor'); o.akiyor = true; o.son = performance.now(); };
     o.ac = ac;
-    g.oninput = () => { if (o.kilit) { g.value = q.cevap[0]; return; } if (o.durdu) return; if (!o.akiyor && g.value) ac(); if (tamam(q, o.on, g.value)) sonuc(true); };
+    g.oninput = () => { if (o.kilit) { g.value = q.cevap[0]; return; } if (o.durdu) return; if (!o.akiyor && g.value) ac(); hazirYut(o, g); if (tamam(q, o, g.value)) sonuc(true); };
     // Gönderme form olayına bağlı değil: çerçeve içinde form gönderimi kapalı olabilir
-    const gonder = () => { if (o.no === no && !o.kilit && !o.durdu && g.value.trim()) sonuc(tamam(q, o.on, g.value), true); };
+    const gonder = () => { if (o.no === no && !o.kilit && !o.durdu && g.value.trim()) sonuc(tamam(q, o, g.value), true); };
     s.querySelector('.yaz').onsubmit = (e) => e.preventDefault(); s.querySelector('.gonder').onclick = gonder;
     g.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); gonder(); } };
     $('pas').onclick = () => { if (o.no !== no) return; if (pasAlinir()) { o.pas++; return hakAl('pas'); } if ( o.tur === 2 || !o.pas || o.kilit) return; o.pas--; o.seri = 0; o.durum[i] = 'pas'; Ses.sus(); Ses.pas(); duyur('Pas'); odak(); siradaki(); };
@@ -308,7 +322,12 @@ window.BY = window.BY || {};
   addEventListener('popstate', () => { if (O) { history.pushState({ oyun: 1 }, ''); durakla(); } else if (govde.dataset.ekran === 'sonuc') giris(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) durakla(); });
   addEventListener('pagehide', () => Ses.sus());
-  if (!cerceve && 'serviceWorker' in navigator && /^http/.test(location.protocol)) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  // Yeni sürüm inince sayfa kendini yeniler; oyun sürüyorsa giriş ekranına dönülmesi beklenir
+  if (!cerceve && 'serviceWorker' in navigator && /^http/.test(location.protocol)) {
+    const sw = navigator.serviceWorker, eskiVar = !!sw.controller;
+    sw.register('./sw.js').then((r) => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
+    sw.addEventListener('controllerchange', () => { if (!eskiVar) return; yeniSurum = true; if (govde.dataset.ekran === 'giris') location.reload(); });
+  }
   if (document.fonts) document.fonts.ready.then(onOlc);
   boyut(); giris();
   BY.deneme = { durum: () => O, banka, sec, dogruMu, HARF, sira: siradaki, coin: (n) => { if (n !== undefined) coinEkle(n - coin); return coin; } };
