@@ -1,58 +1,26 @@
-# Dinlenmesi gereken 54 kayıt
+# Dinlenmesi gereken 22 kayıt
 
 Denetim programı bu kayıtları soruyla aynı duymadı. Çoğu yabancı ad olabilir.
 
-- **Tek kişinin konuşması?** (0.67) duyulan: Tek kişinin konuşması. Tek kişinin konuşması.
-- **Meslek: yangına koşar?** (0.69) duyulan: Meslek yangına koşar. Meslek yangına koş
-- **Meslek: vesikalık çeker?** (0.72) duyulan: Meslek ve skalık çeker. Meslek ve skalık
-- **Türkiye'nin en büyük adası?** (0.72) duyulan: Türkiye'nin en büyük adası. Türkiye'nin en büyük
-- **"www"yi bulan İngiliz?** (0.76) duyulan: Veri beyi bulan İngiliz.
-- **Ibrahimoviç'in ön adı?** (0.76) duyulan: İbrahimov için ön adı. İbrahimov
-- **Mor renkli kuvars?** (0.77) duyulan: daha renkli kuvars
-- **Meslek: pantolon paçası yapar?** (0.78) duyulan: Meslek pantolon paçası yapar. Meslek pantolon
-- **Başkenti Konakri olan ülke?** (0.78) duyulan: Başkenti konaklı olan ülke. Başkenti
-- **Dünyanın en büyük gölü?** (0.79) duyulan: Dünyanın en büyük gölü. Dünyanın en
-- **Telefonun kamerasıyla çektiğimiz?** (0.79) duyulan: Telefonun kamerasıyla çektiğimiz. Telefonun kameras
-- **Kanattan ceza alanına yapılan yüksek pas?** (0.79) duyulan: Kanattan ceza alanına yapılan yüksek pas. Kanattan ceza alanına
+- **Suyla açılan boya?** (0.67) duyulan: Su ile açılan boya. Su ile açıl
 - **Hentbolun Türkçesi?** (0.8) duyulan: Handball'un Türkçesi
-- **Tat almamızı sağlayan organ?** (0.81) duyulan: Tat almamızı sağlayan organ. Tat almamızı
-- **İşlemcide iki iş birimi olması?** (0.81) duyulan: İşlemcide iki iş birimi olması. İşlemcide iki
-- **Kan emen vızıltılı böcek?** (0.82) duyulan: Kanemem vızıltılı böcek. Kanemem
-- **1024 gigabayt?** (0.82) duyulan: 1024 GB.
-- **Devleti başka ülkede temsil eden kişi?** (0.82) duyulan: Devleti başka ülkede temsil eden kişi, devleti başka ül
+- **Kimyasal simgesi Cs olan element?** (0.82) duyulan: Kimyasal simgesi çeğesi olan element.
+- **1024 gigabayt?** (0.82) duyulan: 1024 GB
 - **Hive hangi ülkededir?** (0.83) duyulan: Hayf hangi ülkededir?
-- **Dünyanın en derin gölü?** (0.83) duyulan: Dünyanın en derin gölü. Dünyanın
-- **Türklerin ilk yurtlarından sayılan Orta Asya dağları?** (0.83) duyulan: Türklerin ilk yurtlarından sayılan Orta Asya Dağları Türklerin ilk yurtlar
-- **Başkenti Georgetown olan ülke?** (0.83) duyulan: Başkenti Kordon olan ülke.
-- **Ses şiddetinin birimi?** (0.84) duyulan: Ses şiddetinin birimi. Ses şidd
-- **Dünya Kupası'nda tanınan plastik üflemeli?** (0.84) duyulan: Dünya kupasında tanınan plastik üflemeli. Dünya kupasında
-- **Meslek: duvara harç çeker?** (0.84) duyulan: Meslek duvara harç çeker. Meslek du
-- **"Merdiven" şiirinin şairi?** (0.84) duyulan: Merdiven şiirinin şairi Merdiven
-- **Vikipedi'nin kurucusu?** (0.84) duyulan: Wikipedia'ın kurucusu
-- **1024 megabayta verilen ad?** (0.85) duyulan: 1024 MB'e verilen ad.
-- **"Şair Evlenmesi" kimin eseridir?** (0.85) duyulan: Şair evlenmesi kimin eseridir? Şair evlen
-- **Canlının doğal yaşama yeri?** (0.85) duyulan: Canlının doğal yaşama yeri, canlının
-- **"Bulantı" kimin eseridir?** (0.85) duyulan: Bulantı kimin eseridir? Bulantı
-- **Tek atom kalınlığındaki karbon tabakası?** (0.85) duyulan: Tek atom kalınlığındaki karbon tabakası. Tek atom kalın
-- **"Şaka"nın eski karşılığı?** (0.85) duyulan: Şakanın eski karşılığı. Şakanın
-- **"Yaz Gazeteci Yaz"ın sanatçısı?** (0.85) duyulan: Yaz gazeteci yazın sanatçısı. Yaz gazete
-- **Karadeniz'in küçük yaylı çalgısı?** (0.86) duyulan: Karadeniz'in küçük yaylı çalgısı Karadeniz'
-- **Aranjuez Konçertosu eserinin bestecisi?** (0.86) duyulan: Arangüaz Concerto Su eserinin bestecisi
+- **İran hükümdarının unvanı?** (0.86) duyulan: İran hükümdarınının unmanı İ
+- **Lihtenştayn ülkesinin başkenti?** (0.86) duyulan: Liechtenstein ülkesinin başkenti.
+- **Giysileri yıkayan ev aleti?** (0.86) duyulan: GİYİSİLERİ YIKAYAN EV
 - **Issık Göl hangi ülkededir?** (0.86) duyulan: İstikgöl hangi ülkededir?
-- **Fiat markasının ülkesi?** (0.87) duyulan: Fiyat markasının ülkesi Fiyat
-- **Suyla açılan boya?** (0.87) duyulan: Su ile açılan boya.
-- **Seat markasının ülkesi?** (0.88) duyulan: Siyad markasının ülkesi.
-- **Brecht ile Weill'in "Mackie"li eseri?** (0.88) duyulan: Brecht ile Weiley'in mekili eseri,
-- **"Görevimiz Tehlike"nin Ethan'ı?** (0.88) duyulan: Görevimiz tehlikenin itini.
-- **"rençper" sözcüğünün eş anlamlısı?** (0.88) duyulan: Rengeber sözcüğününün eş anlamlısı.
-- **Hangi sporun terimi: ribaunt?** (0.88) duyulan: Hangi sporun terimi? Rebound.
-- **Lihtenştayn ülkesinin başkenti?** (0.88) duyulan: Lichtenstein ülkesinin başkenti.
-- **Usain Bolt'un ünlü mesafesi?** (0.88) duyulan: Hüseyin Bolt'un ünlü mesafesi
-- **Isıyı, ışığı ya da hareketi algılayan parça?** (0.88) duyulan: İsi, ışığı ya da hareketi algılayan parça. İsi,
-- **Meraga Rasathanesi'ni kuran bilgin?** (0.88) duyulan: Meragar asatanesini kuran bilgin. Meragar
-- **Adolphe Sax'ın bulduğu çalgı?** (0.88) duyulan: Adolf'e Sachs'ın bulduğu çalgı
-- **Başkenti Canberra olan ülke?** (0.89) duyulan: Başkenti Kambere olan ülke.
-- **Web'de #FF0000 ne belirtir?** (0.89) duyulan: Webde kare fff0000 ne belirtir.
-- **Atasözünü tamamla: ... kırk yılda, tüccar kırk günde** (0.89) duyulan: Atasözünü tamamla. 40 yılda, tüccar 40 günde.
-- **"Heidi" kimin eseridir?** (0.89) duyulan: Hey de kimin eseridir?
-- **Hentbolun çok kupalı Fransız yıldızı?** (0.89) duyulan: Handball'un çok kupalı Fransız yıldızı.
+- **Vikipedi'nin kurucusu?** (0.87) duyulan: Wikipedia'nın kurucusu
+- **Sait Faik'in ilk öykü kitabı?** (0.87) duyulan: Side Fike'in ilk öykü kitabı
+- **Seat markasının ülkesi?** (0.88) duyulan: Siyad markasının ülkesi,
+- **Hangi sporun terimi: ribaunt?** (0.88) duyulan: Hangi sporun terimi rebound?
+- **John McClane'li Bruce Willis filmi?** (0.88) duyulan: Conn McLean'li Bruce Willis filmi,
+- **Geiranger Fiyordu hangi ülkededir?** (0.88) duyulan: Geirancır Fjord'u hangi ülkededir
+- **Hangi sporun terimi: dambıl?** (0.88) duyulan: Hangi sporun terimi Dumbbell?
+- **"Issız Adam" filminin yönetmeni?** (0.88) duyulan: İşsiz Adam, filminin yönetmeni.
+- **Kimyasal simgesi Nd olan element?** (0.89) duyulan: Kimyasal simgesin ende olan element.
+- **"anane" sözcüğünün eş anlamlısı?** (0.89) duyulan: Sözcüğünün eş anlamlısı
+- **İlyada ve Odysseia'nın ozanı?** (0.89) duyulan: İlyada ve Odiseyan'ın ozanı.
+- **1024 megabayta verilen ad?** (0.89) duyulan: 1024 MB'a verilen ad.
+- **Hentbolun çok kupalı Fransız yıldızı?** (0.89) duyulan: Handball'un çok kupalı Fransız Yıldızı,
