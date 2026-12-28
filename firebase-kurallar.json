@@ -1,0 +1,95 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "odalar": {
+      "$k": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('kurucu').val() === auth.uid) || (data.exists() && !newData.exists() && (data.child('kurucu').val() === auth.uid || data.child('zaman').val() < now - 21600000)))",
+        ".validate": "$k.matches(/^[0-9]{5}$/) && newData.hasChildren(['kurucu', 'zaman', 'oyun', 'oyuncular'])",
+        "kurucu": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "zaman": {
+          ".validate": "newData.val() === now"
+        },
+        "oyun": {
+          ".write": "auth != null && root.child('odalar').child($k).child('kurucu').val() === auth.uid && newData.exists()",
+          ".validate": "newData.hasChildren(['durum', 'tur', 'kat', 'sv'])",
+          "durum": {
+            ".validate": "newData.val() === 'bekliyor' || newData.val() === 'oyun'"
+          },
+          "tur": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000"
+          },
+          "kat": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "sv": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3"
+          },
+          "sorular": {
+            ".validate": "newData.isString() && newData.val().length <= 12000"
+          },
+          "$diger": {
+            ".validate": false
+          }
+        },
+        "oyuncular": {
+          "$u": {
+            ".write": "auth != null && root.child('odalar').child($k).exists() && (auth.uid === $u || (!newData.exists() && root.child('odalar').child($k).child('kurucu').val() === auth.uid))",
+            ".validate": "newData.hasChildren(['ad', 'zaman'])",
+            "ad": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            "zaman": {
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            },
+            "bagli": {
+              ".validate": "newData.isBoolean()"
+            },
+            "tur": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000"
+            },
+            "puan": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 20000"
+            },
+            "dogru": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 28"
+            },
+            "harf": {
+              ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 28"
+            },
+            "bitti": {
+              ".validate": "newData.isBoolean()"
+            },
+            "$diger": {
+              ".validate": false
+            }
+          }
+        },
+        "$diger": {
+          ".validate": false
+        }
+      }
+    },
+    "kovalar": {
+      "$s": {
+        ".read": "auth != null && data.child('zaman').val() < now - 21600000",
+        "zaman": {
+          ".write": "auth != null",
+          ".validate": "$s.matches(/^[0-7]$/) && newData.val() === now"
+        },
+        "kodlar": {
+          "$k": {
+            ".write": "auth != null && ((!data.exists() && newData.exists()) || (!newData.exists() && !newData.parent().parent().parent().parent().child('odalar').child($k).exists()))",
+            ".validate": "$k.matches(/^[0-9]{5}$/) && newData.val() === true"
+          }
+        },
+        "$diger": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
