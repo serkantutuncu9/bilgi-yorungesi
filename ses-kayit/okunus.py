@@ -32,7 +32,7 @@ def sirali(n):
 
 # Olduğu gibi bir kez değiştirilen özel yazımlar (sıra önemli)
 OZEL = [
-    ('"www"yi', 'Üç dabılyuyu'), ('google.com', 'gugıl nokta kom'), ('Everyway That I Can', 'Evrivey Det Ay Ken'), ('Tears in Heaven', 'Tirs in Hevın'), ('İPhone', 'Ayfon'), ('iPhone', 'Ayfon'), ("Saint George's", 'Seynt Corcs'), ('mavi "in"', 'mavi in'),
+    ('"anane"', '"annane"'),    ('"www"yi', 'Üç dabılyuyu'), ('google.com', 'gugıl nokta kom'), ('Everyway That I Can', 'Evrivey Det Ay Ken'), ('Tears in Heaven', 'Tirs in Hevın'), ('İPhone', 'Ayfon'), ('iPhone', 'Ayfon'), ("Saint George's", 'Seynt Corcs'), ('mavi "in"', 'mavi in'),
     ("L'Arlésienne", 'Larlezyen'), ("Je t'aime", 'Jö tem'), ('Nukuʻalofa', 'Nukualofa'), ('"B, c, d"', '"Be, ce, de"'),
     ('’', "'"), ('NH₃', 'ne ha üç'), ('CH₄', 'ce ha dört'), ('H₂O', 'ha iki o'), ('H2O', 'ha iki o'), ('mc²', 'me ce kare'), ('2³', 'iki üzeri üç'),
     ('"O / Hakkâri', '"O, Hakkâri'), ("4/4'lük", 'dört dörtlük'), ('Ctrl+Z', 'kontrol ze'), ('Ctrl+C', 'kontrol ce'), ('Ctrl+V', 'kontrol ve'),
@@ -63,7 +63,7 @@ Churchill=Çörçil City=Siti Clair=Kler Claude=Klod Cleveland=Klivlınd Copán=
 Darwin=Darvin Debugging=Dibaging Delft=Delft Diamonds=Daymınds Dick=Dik Djokovic=Cokoviç Dončić=Donçiç Dorothy=Doroti Dortmund=Dortmund Dory=Dori Duchamp=Düşan Džeko=Ceko Edinburgh=Edinburg Edwin=Edvin
 Eintracht=Ayntraht Elizabeth=Elizabet Emmy=Emi Erythrai=Eritrai Eugénie=Öjeni Everest=Everest Everyway=Evriwey Excel=Eksel Eyjafjallajökull=Eyafyatlayökul FarmVille=Farmvil Faust=Faust Felix=Feliks Feyenoord=Feyenort
 Finn=Fin Firewall=Fayrvol Fitz=Fits Fleming=Fleming Florence=Florıns Florida=Florida Ford=Ford Forlán=Forlan Forrest=Forest Gump=Gamp Frankenstein=Frankeştayn Freak=Frik Free=Fri Freetown=Fritaun Frida=Frida Frodo=Frodo
-Galápagos=Galapagos Gangnam=Gangnam Gary=Geri Gatsby=Getsbi Gdansk=Gdansk Georgetown=Corctaun Giggs=Gigs Gogh=Gog Goldberg=Goldberg Goodall=Gudol Goodyear=Gudyır Graham=Greyım Grand=Grand Grande=Grande Grandet=Grande
+Galápagos=Galapagos Gangnam=Gangnam Gary=Geri Gatsby=Getsbi Gdansk=Gdansk Georgetown=Corc_Taun Giggs=Gigs Gogh=Gog Goldberg=Goldberg Goodall=Gudol Goodyear=Gudyır Graham=Greyım Grand=Grand Grande=Grande Grandet=Grande
 Grasshoppers=Grashopırs Gray=Grey Greek=Grik Greenwich=Grinviç Gretel=Gretel Grobbelaar=Grobelar Guayaquil=Guayakil Gyan=Giyan Gymnopédie=Jimnopedi Gynt=Günt Göteborg=Göteborg Haaland=Holand Hamšík=Hamşik Harry=Heri
 Hawaii=Havai Hayy=Hay Hazard=Azar Heathcliff=Hitklif Henry=Henri Herschel=Hörşıl Higgs=Higs Hoffmann=Hofman Hogwarts=Hogvorts Hollywood=Holivud Huawei=Huavey Huckleberry=Hakılberi Humphrey=Hamfri Hyundai=Hyunday
 Ingenuity=İncenyuviti Jack=Cek JavaScript=Cavaskript Jaws=Cavs Jayawardenepura=Cayavardenepura Jerry=Ceri Johannesburg=Yohannesburg John=Con Jokić=Yokiç Joseph=Cozef José=Hose Judy=Cudi Karlovy=Karlovi
