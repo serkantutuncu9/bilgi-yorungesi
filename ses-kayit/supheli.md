@@ -1,11 +1,10 @@
-# Dinlenmesi gereken 19 kayıt
+# Dinlenmesi gereken 16 kayıt
 
 Denetim programı bu kayıtları soruyla aynı duymadı. Çoğu yabancı ad olabilir.
 
 - **Suyla açılan boya?** (0.67) duyulan: Su ile açılan boya. Su ile açıl
 - **Hentbolun Türkçesi?** (0.8) duyulan: Handball'un Türkçesi
 - **1024 gigabayt?** (0.82) duyulan: 1024 GB
-- **I** (0.83) duyulan: A harfi
 - **İran hükümdarının unvanı?** (0.86) duyulan: İran hükümdarınının unmanı İ
 - **Lihtenştayn ülkesinin başkenti?** (0.86) duyulan: Liechtenstein ülkesinin başkenti.
 - **Giysileri yıkayan ev aleti?** (0.86) duyulan: GİYİSİLERİ YIKAYAN EV
@@ -16,8 +15,6 @@ Denetim programı bu kayıtları soruyla aynı duymadı. Çoğu yabancı ad olab
 - **John McClane'li Bruce Willis filmi?** (0.88) duyulan: Conn McLean'li Bruce Willis filmi,
 - **Geiranger Fiyordu hangi ülkededir?** (0.88) duyulan: Geirancır Fjord'u hangi ülkededir
 - **Hangi sporun terimi: dambıl?** (0.88) duyulan: Hangi sporun terimi Dumbbell?
-- **Başkenti Georgetown olan ülke?** (0.88) duyulan: Başkenti Kort'tan olan ülke. Başk
-- **"anane" sözcüğünün eş anlamlısı?** (0.89) duyulan: Sözcüğünün eş anlamlısı
 - **İlyada ve Odysseia'nın ozanı?** (0.89) duyulan: İlyada ve Odiseyan'ın ozanı.
 - **1024 megabayta verilen ad?** (0.89) duyulan: 1024 MB'a verilen ad.
 - **Hentbolun çok kupalı Fransız yıldızı?** (0.89) duyulan: Handball'un çok kupalı Fransız Yıldızı,
