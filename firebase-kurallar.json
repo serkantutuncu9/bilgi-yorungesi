@@ -90,6 +90,33 @@
           ".validate": false
         }
       }
+    },
+    "hesaplar": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider === 'google.com'",
+        ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider === 'google.com'",
+        ".validate": "newData.hasChildren(['coin', 'son', 'zaman'])",
+        "coin": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+        },
+        "enIyi": {
+          "$k": {
+            ".validate": "$k.matches(/^[a-z]+\\|[0-3]$/) && $k.length <= 20 && newData.isNumber() && newData.val() >= 0 && newData.val() <= 20000"
+          }
+        },
+        "ad": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+        },
+        "son": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "zaman": {
+          ".validate": "newData.val() === now"
+        },
+        "$diger": {
+          ".validate": false
+        }
+      }
     }
   }
 }
