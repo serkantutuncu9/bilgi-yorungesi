@@ -37,11 +37,13 @@ window.BY = window.BY || {};
   const simge = (k) => `<svg viewBox="0 0 48 48" aria-hidden="true">${SIMGE[k]}</svg>`;
   const IKON = {
     dur: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 6v12M15.500 6v12"/></svg>',
+    geri: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7"/></svg>',
     gonder: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>',
     carpi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     ipucu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-3-4-3-8a6 6 0 0 1 12 0c0 4-3 5-3 8zM10 21h4"/></svg>',
   };
   const cerceve = self !== top, dokunmatik = matchMedia('(pointer: coarse)').matches; // cerceve: oyun başka bir sayfanın içinde açıldı
+  const iphone = /iphone/i.test(navigator.userAgent)
   let O = null; // süren oyun
 
   // ---------------------------------------------------------------- soru bankası
@@ -116,58 +118,73 @@ window.BY = window.BY || {};
   }
   const sesTuslari = () => `<div class="sesler"><label><input type="checkbox" data-s="okuma" ${Ses.okumaKapali ? '' : 'checked'}><span>Soruları sesli oku</span></label><label><input type="checkbox" data-s="efekt" ${Ses.efektKapali ? '' : 'checked'}><span>Ses efektleri</span></label></div>`;
   const sesBagla = (kok) => kok.querySelectorAll('[data-s]').forEach((i) => { i.onchange = (e) => { e.stopPropagation(); Ses[i.dataset.s + 'Kapali'] = !i.checked; }; });
-  // Amblem: harf çemberinin küçüğü
-  const amblem = () => `<svg class="amblem" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="25" fill="#0c1935" stroke="#e8b04a" stroke-width="5"/>${Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2 - Math.PI / 2; return `<circle cx="${50 + 41 * Math.cos(a)}" cy="${50 + 41 * Math.sin(a)}" r="${i ? 7.500 : 9}" fill="${['#e8b04a', '#3fc46b', '#3fc46b', '#ffe14a', '#3fc46b', '#f2543d', '#3fc46b'][i] || '#3a5590'}"/>`; }).join('')}<path d="M39 63 50 37l11 26M43 55h14" fill="none" stroke="#fff8ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  // Çember: oyunda soruların durumunu, başlangıç sayfasında birkaç renkli harfi gösterir
+  const aci = (i) => (i / HARF.length) * Math.PI * 2 - Math.PI / 2;
+  const halka = (durum) => `<svg class="yol" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="s0" cx="50" cy="50" r="28.500"/><circle class="s1 kalan" cx="50" cy="50" r="28.500" pathLength="100"/></svg>${HARF.map((h, i) => `<b class="harf ${durum[i] || ''}" data-i="${i}" style="left:${(50 + 42 * Math.cos(aci(i))).toFixed(2)}%;top:${(50 + 42 * Math.sin(aci(i))).toFixed(2)}%">${h}</b>`).join('')}`;
   let yeniSurum = false;
+  const ekranAc = (ad) => { dur(); govde.dataset.ekran = ad; if (ad !== 'giris') gecmis(); };
+  // Telefonun geri hareketi bir önceki ekrana döndürür: başlangıç dışındaki her ekranda geçmişte bir adım tutulur
+  const gecmis = () => { if (!cerceve && !(history.state && history.state.ic)) history.pushState({ ic: 1 }, ''); };
+  const geriTusu = () => `<button type="button" class="by-dugme geri" aria-label="Geri">${IKON.geri}</button>`;
+
+  // 1. Başlangıç
   function giris() {
     if (yeniSurum) return location.reload();
-    dur(); govde.dataset.ekran = 'giris';
-    const ozel = ayar.kat === 'ozel';
-    const madde = (k, ad, tip, isim, secili, not = '') => `<label><input type="${tip}" name="${isim}" value="${k}" ${secili ? 'checked' : ''}><span>${simge(k)}<b>${ad}</b>${not && `<i>${not}</i>`}</span></label>`;
-    sahne.innerHTML = `<form class="giris" autocomplete="off">
-      <header class="giris-ad">${amblem()}<div><h1>Bilgi Yörüngesi</h1><p>A’dan Z’ye 28 harf, 28 soru. Cevabı yaz, çemberi yeşile boya!</p></div></header>
-      <fieldset class="katlar ${ozel ? 'ozel' : ''}"><legend>Kategori</legend><div>${KATEGORI.map(([k, ad]) => madde(k, ad, ozel ? 'checkbox' : 'radio', 'kat', ozel ? ayar.ozel.includes(k) : ayar.kat === k)).join('')}</div>
-        <div class="genis">${madde('tumu', 'Tümü', 'radio', ozel ? 'genel' : 'kat', ayar.kat === 'tumu', '8 kategori karışık')}${madde('ozel', 'Özel', 'radio', ozel ? 'genel' : 'kat', ozel, ozel ? 'Yukarıdan istediklerini seç' : 'Kendi karışımını yap')}</div></fieldset>
-      <fieldset class="seviyeler"><legend>Seviye</legend><div>${SEVIYE.map((s, i) => `<label><input type="radio" name="seviye" value="${i}" ${ayar.seviye === i ? 'checked' : ''}><span><u aria-hidden="true">${'<s></s>'.repeat(i + 1)}</u>${s}</span></label>`).join('')}</div></fieldset>
-      ${sesTuslari()}<p class="ekle" id="ekle"></p>
-      <div class="giris-alt"><p id="ozet"></p><button class="buyuk" type="button">Başla</button></div>
-    </form>`;
-    const f = sahne.querySelector('form'), ozet = () => {
-      const bos = ayar.kat === 'ozel' && !ayar.ozel.length, en = enIyi()[anahtar()];
-      $('ozet').textContent = bos ? 'En az bir kategori seç.' : `${SURE} saniye, ${PAS} pas hakkı, ${sayi(coin)} coin.${en ? ` En iyi puanın ${sayi(en)}.` : ''}`;
-      f.querySelector('.buyuk').disabled = bos;
-    };
-    f.onchange = (e) => {
-      const { name, value } = e.target; if (!name) return;
-      if (name === 'seviye') ayar.seviye = +value;
-      else if (name === 'kat' && ozel) ayar.ozel = [...f.querySelectorAll('[name=kat]:checked')].map((x) => x.value);
-      else { ayar.kat = value; if (ozel || value === 'ozel') { const y = sahne.scrollTop; koy('by_ayar', ayar); giris(); sahne.scrollTop = y; sahne.querySelector(`[value=${value}]`).focus({ preventScroll: true }); return; } }
-      koy('by_ayar', ayar); ozet();
-    };
-    f.onsubmit = (e) => e.preventDefault(); f.querySelector('.buyuk').onclick = basla;
-    sesBagla(f); ozet(); ekleYaz();
+    ekranAc('giris');
+    const renk = { 0: 'dogru', 1: 'dogru', 2: 'pas', 3: 'dogru', 4: 'dogru', 5: 'yanlis', 6: 'dogru', 7: 'simdi' };
+    sahne.innerHTML = `<div class="giris"><div class="halka" aria-hidden="true">${halka(renk)}</div><h1>Bilgi<br>Yörüngesi</h1>
+      <div class="giris-alt"><p>A’dan Z’ye 28 harf, 28 soru, ${SURE} saniye. Çemberi yeşile boya!</p><button class="buyuk" type="button" id="basla">Başla</button><p class="coin"><i></i>${sayi(coin)} coin</p>${sesTuslari()}<p class="ekle" id="ekle"></p></div></div>`;
+    $('basla').onclick = kategori; sesBagla(sahne); ekleYaz(); sahne.scrollTop = 0;
+  }
+
+  // 2. Kategori: dokunulan kategoriyle zorluğa geçilir. Özel'de birkaç kategori işaretlenir.
+  function kategori(e, ozel = false) {
+    ekranAc('kategori');
+    const kart = (k, ad, not) => `<button type="button" class="kart" data-k="${k}" ${ozel ? `role="checkbox" aria-checked="${ayar.ozel.includes(k)}"` : ayar.kat === k ? 'aria-current="true"' : ''}>${simge(k)}<b>${ad}</b>${not ? `<i>${not}</i>` : ''}</button>`;
+    sahne.innerHTML = `<div class="secim"><header>${geriTusu()}<h1>${ozel ? 'Kendi karışımın' : 'Kategori seç'}</h1></header>
+      <div class="kartlar ${ozel ? 'coklu' : ''}">${ozel ? '' : kart('tumu', 'Tümü', '8 kategori karışık')}${KATEGORI.map(([k, ad]) => kart(k, ad)).join('')}${ozel ? '' : kart('ozel', 'Özel', 'Kendi karışımını yap')}</div>
+      ${ozel ? '<div class="secim-alt"><button type="button" class="buyuk" id="devam">Devam</button></div>' : ''}</div>`;
+    sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;
+    const devam = $('devam'); if (devam) { devam.disabled = !ayar.ozel.length; devam.onclick = () => { ayar.kat = 'ozel'; koy('by_ayar', ayar); zorluk(); }; }
+    sahne.querySelectorAll('.kart').forEach((b) => { b.onclick = () => {
+      const k = b.dataset.k;
+      if (ozel) { const var_ = ayar.ozel.includes(k); ayar.ozel = var_ ? ayar.ozel.filter((x) => x !== k) : [...ayar.ozel, k]; b.setAttribute('aria-checked', !var_); devam.disabled = !ayar.ozel.length; koy('by_ayar', ayar); return; }
+      if (k === 'ozel') return kategori(null, true);
+      ayar.kat = k; koy('by_ayar', ayar); zorluk();
+    }; });
+  }
+
+  // 3. Zorluk: dokunulan seviyeyle tur başlar
+  function zorluk() {
+    ekranAc('zorluk'); const en = enIyi();
+    sahne.innerHTML = `<div class="secim"><header>${geriTusu()}<div><h1>Zorluk seç</h1><p>${ayar.kat === 'ozel' ? ayar.ozel.map((k) => AD[k]).join(', ') : ayar.kat === 'tumu' ? 'Tüm kategoriler' : AD[ayar.kat]}</p></div></header>
+      <div class="kartlar seviyeler">${SEVIYE.map((s, i) => { const p = en[`${ayar.kat}|${i}`]; return `<button type="button" class="kart" data-s="${i}" ${ayar.seviye === i ? 'aria-current="true"' : ''}><u aria-hidden="true">${'<s></s>'.repeat(i + 1)}</u><b>${s}</b><i>${p ? `En iyi puanın ${sayi(p)}` : `Doğru cevap ${sayi(DOGRU * CARPAN[i])} puan`}</i></button>`; }).join('')}</div></div>`;
+    sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;
+    sahne.querySelectorAll('.kart').forEach((b) => { b.onclick = () => { ayar.seviye = +b.dataset.s; koy('by_ayar', ayar); basla(); }; });
+  }
+  function geri() {
+    const e = govde.dataset.ekran;
+    if (O) durakla(); else if (e === 'zorluk') kategori(null, ayar.kat === 'ozel'); else if (e === 'kategori' && sahne.querySelector('.coklu')) kategori(); else if (e === 'sonuc') kategori(); else giris();
   }
 
   // ---------------------------------------------------------------- oyun
   function basla() {
-    if (ayar.kat === 'ozel' && !ayar.ozel.length) return giris();
+    if (ayar.kat === 'ozel' && !ayar.ozel.length) return kategori();
     Ses.baslat(); dur();
     const o = O = { sorular: HARF.map(() => null), durum: HARF.map(() => ''), i: -1, tur: 1, pas: PAS, kalan: SURE * 1000, puan: 0, seri: 0, seriP: 0, arti: 0, yanlis: 0, bilmem: 0, seviye: ayar.seviye, akiyor: false, son: 0, no: 0, alinan: {}, ipuclu: {}, coin: 0, on: '', kuyruk: '', yut: '', once: '' };
     govde.dataset.ekran = 'oyun'; ciz();
-    if (!cerceve && !(history.state && history.state.oyun)) history.pushState({ oyun: 1 }, '');
+    gecmis();
     const git = () => { if (O !== o) return; o.sorular = sec(katlar(), o.seviye); o.durum = o.sorular.map((q) => (q ? '' : 'yok')); siradaki(); o.kare = requestAnimationFrame(akis); };
     if (BY.hazir) git(); else yukle.then(git, () => { $('soru').querySelector('h2').textContent = 'Sorular yüklenemedi. Sayfayı yenileyip tekrar dene.'; });
   }
-  const aci = (i) => (i / HARF.length) * Math.PI * 2 - Math.PI / 2;
-  const halka = () => `<svg class="yol" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="s0" cx="50" cy="50" r="28.500"/><circle class="s1 kalan" cx="50" cy="50" r="28.500" pathLength="100"/></svg>${HARF.map((h, i) => `<b class="harf ${O.durum[i]}" data-i="${i}" style="left:${(50 + 42 * Math.cos(aci(i))).toFixed(2)}%;top:${(50 + 42 * Math.sin(aci(i))).toFixed(2)}%">${h}</b>`).join('')}`;
   // Telefon, klavyeyi ancak dokunuşla aynı anda odak verilirse açar; bu yüzden yazı kutusu sorulardan önce çizilir.
   function ciz() {
     sahne.innerHTML = `<div class="oyun">
       <div class="ust"><button type="button" class="by-dugme" id="durak" aria-label="Duraklat">${IKON.dur}</button><span class="puan"><b id="puan">0</b> puan<span class="coin"><i></i><span id="coin">${sayi(coin)}</span></span></span></div>
-      <div class="halka">${halka()}<div class="orta"><strong class="sn" role="timer">${SURE}</strong><span>saniye</span></div></div>
+      <div class="halka">${halka(O.durum)}<div class="orta"><strong class="sn" role="timer">${SURE}</strong><span>saniye</span></div></div>
       <section class="soru" id="soru"><div class="ic"><b class="bas-harf"></b><span class="sn kucuk" aria-hidden="true">${SURE}</span><p class="kat"></p><p class="not"></p><h2></h2></div>
         <form class="yaz" autocomplete="off"><div class="bekle"><i></i><i></i><i></i><span></span></div><span class="on" id="on" aria-hidden="true"></span><input id="cevap" type="text" aria-label="Cevabını yaz" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="40"><button type="button" class="gonder" aria-label="Cevabı gönder">${IKON.gonder}</button></form>
-        <div class="gucler"><button type="button" class="guc" id="ipucu"><span class="guc-ad">${IKON.ipucu}<em>İpucu</em></span><small></small></button><button type="button" class="guc" id="eksure"><span class="guc-ad">+${EK_SURE}<em>saniye</em></span><small></small></button></div></section>
+        <div class="gucler"><button type="button" class="guc" id="ipucu"><span class="guc-ad">${IKON.ipucu}<em>İpucu</em></span><small></small></button><button type="button" class="guc" id="eksure"><span class="guc-ad">+${EK_SURE}<em>sn</em></span><small></small></button></div></section>
       <div class="tuslar"><div class="tus"><span class="hak" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" id="pas">Pas</button></div><div class="tus"><button type="button" id="bilmem" aria-label="Bilmiyorum" title="Bilmiyorum">${IKON.carpi}</button></div></div></div>`;
     sahne.querySelectorAll('.tuslar, .gonder, .gucler').forEach((e) => { e.onpointerdown = e.onmousedown = (x) => x.preventDefault(); }); // odak kutuda kalsın
     $('durak').onclick = durakla; $('ipucu').onclick = ipucuAl; $('eksure').onclick = sureAl;
@@ -204,17 +221,17 @@ window.BY = window.BY || {};
   const yaz = (s, m) => sahne.querySelectorAll(s).forEach((e) => { e.textContent = m; });
   const boya = (i) => { const b = sahne.querySelector(`.harf[data-i="${i}"]`); if (b) b.className = `harf ${O.durum[i]}${i === O.i ? ' simdi' : ''}`; };
   // Halka her düzende bütün görünür; klavye açılınca kalan yüksekliğe sığacak kadar küçülür.
-  // Oyun bir çerçevenin içindeyken klavyenin yüksekliği okunamaz, yaklaşık payı düşülür.
+  // Oyun bir çerçevenin içindeyken klavyenin yüksekliği okunamaz, iPhone da onu geç bildirir. O zamana dek yaklaşık payı düşülür.
   let tamBoy = 0, tamEn = 0;
   function boyut() {
     const v = window.visualViewport, yakin = v && v.scale > 1.05, w = innerWidth, k = document.documentElement.style; let h = Math.round(v && !yakin ? v.height : innerHeight);
     if (w !== tamEn) { tamEn = w; tamBoy = 0; } tamBoy = Math.max(tamBoy, h);
-    if (cerceve && dokunmatik && w < 500 && tamBoy - h < 120 && document.activeElement === $('cevap')) {
+    if ((cerceve && dokunmatik || iphone) && w < 500 && tamBoy - h < 120 && document.activeElement === $('cevap')) {
       const ekran = screen.height || h + 150, klavye = ekran >= 780 ? 380 : 304, ust = Math.min(105, Math.max(0, ekran - h));
       h = Math.min(h, Math.max(290, ekran - klavye - ust));
     }
     k.setProperty('--yuk', `${h}px`); k.setProperty('--kay', `${Math.round(v && !yakin ? v.offsetTop : 0)}px`);
-    govde.dataset.duzen = w < 560 || w <= h ? 'dik' : h < 560 ? 'yan' : 'genis'; govde.classList.toggle('dar', h < (govde.dataset.duzen === 'dik' ? 600 : 260)); onOlc();
+    govde.dataset.duzen = w < 560 || w <= h ? 'dik' : h < 560 ? 'yan' : 'genis'; govde.classList.toggle('dar', govde.dataset.duzen === 'dik' ? w < 560 : h < 260); onOlc();
   }
   const sonra = (o, f, ms) => { clearTimeout(o.bekle); o.is = f; o.bekle = setTimeout(() => { o.is = null; f(); }, ms); };
   function siradaki() {
@@ -302,7 +319,7 @@ window.BY = window.BY || {};
     const kacan = HARF.map((h, i) => [h, i]).filter(([, i]) => o.sorular[i] && o.durum[i] !== 'dogru');
     govde.dataset.ekran = 'sonuc'; Ses.final();
     const satir = (ad, v) => `<div><dt>${ad}</dt><dd>${v}</dd></div>`;
-    sahne.innerHTML = `<div class="oyun sonuc"><div class="halka">${halka()}<div class="orta"><strong>${sayi(toplam)}</strong><span>puan</span></div></div>
+    sahne.innerHTML = `<div class="oyun sonuc"><div class="halka">${halka(O.durum)}<div class="orta"><strong>${sayi(toplam)}</strong><span>puan</span></div></div>
       <section class="karne"><h2>${d === n ? 'Bütün çember yeşil!' : `28 sorudan ${d} doğru`}</h2>
         <p class="alt-baslik">${AD[ayar.kat]}, ${SEVIYE[o.seviye].toLocaleLowerCase('tr')}. ${rekor && eskiEn ? `Yeni en iyi puanın, öncekinden ${sayi(toplam - eskiEn)} fazla.` : eskiEn && !rekor ? `En iyi puanın ${sayi(eskiEn)}.` : !bitti && o.kalan <= 0 ? 'Süre doldu.' : ''}</p>
         <p class="sayi"><span class="dogru">${d} doğru</span><span class="yanlis">${o.yanlis} yanlış</span><span class="yanlis">${o.bilmem} bilmiyorum</span><span class="pas">${say('pas')} pas</span></p>
@@ -312,14 +329,14 @@ window.BY = window.BY || {};
         <div class="son-alt"><button type="button" class="buyuk" id="yine">Yeni tur</button><button type="button" class="ikinci" id="degis">Kategoriyi değiştir</button></div>
       </section></div>`;
     O = null; sahne.scrollTop = 0; const y = sahne.querySelector('.kalan'); y.style.strokeDashoffset = 100 - kalan / SURE * 100;
-    $('yine').onclick = basla; $('degis').onclick = giris;
+    $('yine').onclick = basla; $('degis').onclick = () => kategori();
   }
 
   // ---------------------------------------------------------------- pencere olayları
   addEventListener('resize', boyut); if (window.visualViewport) { visualViewport.addEventListener('resize', boyut); visualViewport.addEventListener('scroll', boyut); }
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && O) { if (O.durdu) sahne.querySelector('.perde .buyuk').click(); else durakla(); } });
-  for (const x of ['focusin', 'focusout']) addEventListener(x, () => { if (cerceve && dokunmatik) requestAnimationFrame(boyut); });
-  addEventListener('popstate', () => { if (O) { history.pushState({ oyun: 1 }, ''); durakla(); } else if (govde.dataset.ekran === 'sonuc') giris(); });
+  for (const x of ['focusin', 'focusout']) addEventListener(x, () => { if (cerceve && dokunmatik || iphone) requestAnimationFrame(boyut); });
+  addEventListener('popstate', () => { geri(); if (govde.dataset.ekran !== 'giris') gecmis(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) durakla(); });
   addEventListener('pagehide', () => Ses.sus());
   // Yeni sürüm inince sayfa kendini yeniler; oyun sürüyorsa giriş ekranına dönülmesi beklenir
