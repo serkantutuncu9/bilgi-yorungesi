@@ -22,7 +22,7 @@ jobs:
       - id: s
         run: |
           n=$(python3 ses-kayit/kaydet.py bekleyen); echo "Kaydedilecek: $n"
-          t=$(( (n + 699) / 700 )); [ $t -gt 18 ] && t=18
+          t=$(( (n + 99) / 100 )); [ $t -gt 18 ] && t=18
           echo "toplam=$t" >> "$GITHUB_OUTPUT"
           echo "parcalar=$(python3 -c "print(list(range($t)))")" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4

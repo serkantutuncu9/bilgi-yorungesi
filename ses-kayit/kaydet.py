@@ -8,7 +8,7 @@ from okunus import okunus, HARF_ADI
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KAYIT = os.path.join(KOK, 'ses-kayit', 'kayitlar.json')
-SES_NO, SINIR = 5, .9   # Supertonic 3'ün 5 numaralı (0'dan sayılır) erkek sesi
+SES_NO, SINIR, IYI = 5, .9, .97   # SINIR altı şüpheli listesine girer, IYI altı yeniden denenir. Supertonic 3'ün 5 numaralı (0'dan sayılır) erkek sesi
 
 
 def ozet(s):
@@ -63,7 +63,12 @@ def uret(parca, toplam, cikti):
         s = asr.create_stream(); s.accept_waveform(sr, np.concatenate([np.zeros(sr // 4), a, np.zeros(sr // 2)]).astype(np.float32)); asr.decode_stream(s); return s.result.text.strip()
 
     def benzer(q, m, d):
-        return max(difflib.SequenceMatcher(None, yalin(x), yalin(y), autojunk=False).ratio() for x, y in ((m, d), (m, okunus(d) if d else ''), (q, d), (okunus(q), okunus(d) if d else '')))
+        en = 0
+        for x, y in ((m, d), (m, okunus(d) if d else ''), (q, d), (okunus(q), okunus(d) if d else '')):
+            x, y = yalin(x), yalin(y)
+            if len(y) > len(x) + 2 and difflib.SequenceMatcher(None, x, y[len(x):], autojunk=False).find_longest_match(0, len(x), 0, len(y) - len(x)).size >= len(y) - len(x) - 2: y = y[:len(x)]   # denetim programı kısa kayıtlarda cümleyi baştan yineliyor
+            en = max(en, difflib.SequenceMatcher(None, x, y, autojunk=False).ratio())
+        return en
 
     def mp3(a, sr, ad):
         p = os.path.join(cikti, 'sesler', yol(ad)); os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -79,16 +84,16 @@ def uret(parca, toplam, cikti):
         for ad, q, m, a in grup:
             x = yalin(m); b = difflib.SequenceMatcher(None, x, y, autojunk=False).find_longest_match(0, len(x), 0, len(y))
             bas = max(0, b.b - b.a); puan = difflib.SequenceMatcher(None, x, y[bas:bas + len(x)], autojunk=False).ratio(); duyulan = ''
-            if puan < SINIR or ad.startswith('harf-'):
+            if puan < IYI or ad.startswith('harf-'):
                 en = None
                 for n in range(4):
                     if n: a, sr = seslendir(m, n)
                     duyulan = dinle(a, sr); p = benzer(q, m, duyulan)
                     if ad.startswith('harf-') and yalin(duyulan) in (yalin(q + ' harfi'), yalin(m)): p = 1
                     if not en or p > en[0]: en = (p, a, duyulan)
-                    if p >= (.97 if ad.startswith('harf-') else SINIR): break
+                    if p >= IYI: break
                 puan, a, duyulan = en
-            mp3(a, sr, ad); sonuc[ad] = dict(q=q, m=m, p=round(puan, 2), **(dict(d=duyulan) if puan < SINIR else {}))
+            mp3(a, sr, ad); sonuc[ad] = dict(q=q, m=m, p=round(puan, 2), **(dict(d=duyulan) if puan < IYI else {}))
         print(f'{i}/{len(liste)}', flush=True)
     json.dump(sonuc, open(os.path.join(cikti, f'sonuc-{parca}.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 

@@ -32,6 +32,7 @@ def sirali(n):
 
 # Olduğu gibi bir kez değiştirilen özel yazımlar (sıra önemli)
 OZEL = [
+    ('"www"yi', 'Üç dabılyuyu'), ('google.com', 'gugıl nokta kom'), ('Everyway That I Can', 'Evrivey Det Ay Ken'), ('Tears in Heaven', 'Tirs in Hevın'), ('İPhone', 'Ayfon'), ('iPhone', 'Ayfon'), ("Saint George's", 'Seynt Corcs'), ('mavi "in"', 'mavi in'),
     ("L'Arlésienne", 'Larlezyen'), ("Je t'aime", 'Jö tem'), ('Nukuʻalofa', 'Nukualofa'), ('"B, c, d"', '"Be, ce, de"'),
     ('’', "'"), ('NH₃', 'ne ha üç'), ('CH₄', 'ce ha dört'), ('H₂O', 'ha iki o'), ('H2O', 'ha iki o'), ('mc²', 'me ce kare'), ('2³', 'iki üzeri üç'),
     ('"O / Hakkâri', '"O, Hakkâri'), ("4/4'lük", 'dört dörtlük'), ('Ctrl+Z', 'kontrol ze'), ('Ctrl+C', 'kontrol ce'), ('Ctrl+V', 'kontrol ve'),
@@ -62,7 +63,7 @@ Churchill=Çörçil City=Siti Clair=Kler Claude=Klod Cleveland=Klivlınd Copán=
 Darwin=Darvin Debugging=Dibaging Delft=Delft Diamonds=Daymınds Dick=Dik Djokovic=Cokoviç Dončić=Donçiç Dorothy=Doroti Dortmund=Dortmund Dory=Dori Duchamp=Düşan Džeko=Ceko Edinburgh=Edinburg Edwin=Edvin
 Eintracht=Ayntraht Elizabeth=Elizabet Emmy=Emi Erythrai=Eritrai Eugénie=Öjeni Everest=Everest Everyway=Evriwey Excel=Eksel Eyjafjallajökull=Eyafyatlayökul FarmVille=Farmvil Faust=Faust Felix=Feliks Feyenoord=Feyenort
 Finn=Fin Firewall=Fayrvol Fitz=Fits Fleming=Fleming Florence=Florıns Florida=Florida Ford=Ford Forlán=Forlan Forrest=Forest Gump=Gamp Frankenstein=Frankeştayn Freak=Frik Free=Fri Freetown=Fritaun Frida=Frida Frodo=Frodo
-Galápagos=Galapagos Gangnam=Gangnam Gary=Geri Gatsby=Getsbi Gdansk=Gdansk Georgetown=Corctaun Giggs=Gigs Gogh=Gog Goldberg=Goldberg Goodall=Gudol Goodyear=Gudyır Graham=Greyım Grand=Grand Grande=Grande Grandet=Grande
+Galápagos=Galapagos Gangnam=Gangnam Gary=Geri Gatsby=Getsbi Gdansk=Gdansk Georgetown=Corc_Taun Giggs=Gigs Gogh=Gog Goldberg=Goldberg Goodall=Gudol Goodyear=Gudyır Graham=Greyım Grand=Grand Grande=Grande Grandet=Grande
 Grasshoppers=Grashopırs Gray=Grey Greek=Grik Greenwich=Grinviç Gretel=Gretel Grobbelaar=Grobelar Guayaquil=Guayakil Gyan=Giyan Gymnopédie=Jimnopedi Gynt=Günt Göteborg=Göteborg Haaland=Holand Hamšík=Hamşik Harry=Heri
 Hawaii=Havai Hayy=Hay Hazard=Azar Heathcliff=Hitklif Henry=Henri Herschel=Hörşıl Higgs=Higs Hoffmann=Hofman Hogwarts=Hogvorts Hollywood=Holivud Huawei=Huavey Huckleberry=Hakılberi Humphrey=Hamfri Hyundai=Hyunday
 Ingenuity=İncenyuviti Jack=Cek JavaScript=Cavaskript Jaws=Cavs Jayawardenepura=Cayavardenepura Jerry=Ceri Johannesburg=Yohannesburg John=Con Jokić=Yokiç Joseph=Cozef José=Hose Judy=Cudi Karlovy=Karlovi
@@ -80,13 +81,13 @@ Stark=Stark State=Steyt Statue=Steçu Steaua=Steaua Stephen=Stivın Stockholm=St
 Tallinn=Tallin Teams=Tims Tell=Tel Tenochtitlan=Tenoçtitlan TensorFlow=Tensırflo Thai=Tay Thales=Tales Thames=Teyms That=Det Theodora=Teodora Thierry=Tiyeri Thimphu=Timpu Thomas=Tomas Thornfield=Tornfild Thriller=Trilır
 Thunder=Tandır Tiffany=Tifani Tomb=Tumb Torvalds=Torvalds Town=Taun Traviata=Traviyata Tree=Tri Tussauds=Tüso Tweety=Tviti Twist=Tvist Twitter=Tivitır Tyson=Taysın Ulysses=Yulisis Umbrella=Ambrella Unity=Yuniti Vary=Vari
 Vidić=Vidiç Volkswagen=Folksvagen Wadi=Vadi Waffle=Vafıl Waka=Vaka Walkman=Volkmen Wall=Vol Walt=Volt Disney=Dizni Warhol=Vorhol Warriors=Voriyırs Washington=Vaşington Wat=Vat Waterloo=Vaterlo Watt=Vat Wawrinka=Vavrinka
-We=Vi Weah=Vea Weill=Vayl Welles=Vels Wellington=Velington Wells=Vels Werther=Verter What=Vat WhatsApp=Vatsap Wide=Vayd Will=Vil William=Vilyım Williams=Vilyıms Willis=Vilis Wimbledon=Vimbıldın Windhoek=Vinthuk
+We=Vi Weah=Vea Weill=Vayıl Welles=Vels Wellington=Velington Wells=Vels Werther=Verter What=Vat WhatsApp=Vatsap Wide=Vayd Will=Vil William=Vilyım Williams=Vilyıms Willis=Vilis Wimbledon=Vimbıldın Windhoek=Vinthuk
 Windows=Vindovs Wolverine=Volvırin Woman=Vumın Won=Von Wonderful=Vandırful Woody=Vudi Woolf=Vulf Word=Vörd World=Vörld Wright=Rayt Xavi=Çavi Xbox=Eksboks Xiaomi=Şaomi Yandex=Yandeks Yangtze=Yangçe Yaoundé=Yaunde
 Yamoussoukro=Yamusukro Ouagadougou=Vagadugu Yellowstone=Yelovstoun Zezé=Zeze Ziyech=Ziyeş Zoom=Zum Čapek=Çapek Čech=Çeh Web=Veb Quixote=Kişot Lomé=Lome Goethe=Göte Baudelaire=Bodler Beethoven=Bethofın Beatles=Bitıls Beagle=Bigıl
 Beetle=Bitıl Beat=Bit Another=Enadır Angeles=Encılıs Angel=Eyncıl Artagnan=Artanyan Austen=Ostın Baggins=Begins Bailey=Beyli Baker=Beykır Balzac=Balzak Barbie=Barbi Batistuta=Batistuta Billie=Bili Bennet=Benet Bergerac=Berjerak
-Buenos=Buenos Aires=Ayres Buffon=Buffon Bizet=Bize Cache=Keş California=Kaliforniya Canberra=Kanberra Candide=Kandid Cannes=Kan Canon=Kenın CapCut=Kepkat Cape=Keyp Carlos=Karlos Carmen=Karmen Carpe=Karpe Carreras=Kareras Cartagena=Kartahena
+Buenos=Buenos Aires=Ayres Buffon=Buffon Bizet=Bize Cache=Keş California=Kaliforniya Canberra=Kanbera Candide=Kandid Cannes=Kan Canon=Kenın CapCut=Kepkat Cape=Keyp Carlos=Karlos Carmen=Karmen Carpe=Karpe Carreras=Kareras Cartagena=Kartahena
 Casillas=Kasiyas Catherine=Ketrin Cavaliers=Kavaliyırs Cavani=Kavani Ceviche=Seviçe Celsus=Selsus Ciudad=Siyudad Cobain=Kobeyn Cobra=Kobra Columbia=Kolombiya Cooper=Kupır Core=Kor Corleone=Korleone Cosette=Kozet Curie=Küri Cusco=Kusko Camp=Kamp Campanella=Kampanella
-Cities=Sitiz Dacia=Daçya Dallas=Dallas Dame=Dam Decameron=Dekameron Dickens=Dikıns Deep=Dip Dijkstra=Daykstra Disneyland=Diznilend Dürer=Dürer Eco=Eko Edge=Ec Edison=Edisın Einstein=Aynştayn Elise=Elize Emma=Emma Empire=Empayır Epic=Epik Ethan=Itın Ethereum=Ethiriyum Eyre=Eyr
+Cities=Sitiz Dacia=Daçya Dallas=Dallas Dame=Dam Decameron=Dekameron Dickens=Dikıns Deep=Dip Dijkstra=Daykstra Disneyland=Diznilend Dürer=Dürer Eco=Eko Edge=Ec Edison=Edisın Einstein=Aynştayn Elise=Elize Emma=Emma Empire=Empayır Epic=Epik Ethan=İtın Ethereum=Ethiriyum Eyre=Eyr
 Everton=Evırtın Jane=Ceyn Facebook=Feysbuk Fahrenheit=Fahrenhayt Fair=Fer Feghouli=Fegoli Fiorentina=Fiyorentina Fool=Ful Forint=Forint Fortnite=Fortnayt Foucault=Fuko Gaardebounen=Gardebunen Garden=Gardın Garros=Garos Gaudi=Gaudi GeForce=Ciforz
 George=Corc Germinal=Jerminal Gillette=Jilet Goriot=Goryo Gouda=Gauda Guacamole=Guakamole Guernica=Gernika Guerrero=Gerrero Guillaume=Giyom Gustave=Güstav Hallelujah=Haleluya Handel=Hendel Harbor=Harbır Heart=Hart Heat=Hit Heaven=Hevın Hercule=Herkül Hermione=Hermayni Hobbit=Hobit
 Hosseini=Hüseyni Houston=Hyustın Hugo=Hügo Ice=Ays Imagine=İmecin Iniesta=İniyesta Instagram=İnstagram Intel=İntel Inter=İnter Ionesco=İyonesko Iron=Ayrın It=İt Jailhouse=Ceylhaus Jamaika=Jamaika Jaipur=Caypur James=Ceyms Janet=Cenıt Janeiro=Janeyro Java=Cava Jatte=Jat Jean=Jan Jeanne=Jan
@@ -97,7 +98,7 @@ Panathinaikos=Panatinaykos Parthenon=Partenon Peer=Per Peugeot=Pejo Poirot=Puaro
 Shaquille=Şakil Simpson=Simpsın Sistine=Sistin Snapchat=Snepçet Steinbeck=Staynbek Steve=Stiv Jobs=Cobs Swift=Svift Teen=Tin Tesla=Tesla Tetris=Tetris Time=Taym Titanic=Titanik Tottenham=Totınım Toy=Toy Toyota=Toyota Trump=Tramp Tube=Tüp Tulp=Tulp Ushuaia=Uşuaya Valjean=Valjan Vancouver=Venkuvır Verne=Vern Versailles=Versay
 Vermeer=Vermer Voltaire=Volter Wayne=Veyn You=Yu YouTube=Yutup Yale=Yeyl Zeppelin=Zeplin Zidane=Zidan Zuckerberg=Zakırbörg Lakers=Leykırs Mamba=Mamba Google=Gugıl Seinfeld=Saynfeld Paris=Paris Hotel=Hotel Hit=Hit Huston=Hyustın Knights=Nayts Coldplay=Koldpley Rihanna=Rihanna Shakira=Şakira viva=viva vida=vida offline=oflayn online=onlayn
 router=ravtır firewall=fayrvol bug=bag cloud=klaud cookie=kuki hacker=hekır software=softver hardware=hardver download=davnlod upload=aplod laptop=leptop desktop=desktop body=badi head=hed tag=teg triple=tripıl double=dabıl freestyle=fristayl cheesecake=çizkeyk brownie=bravni croissant=kruvasan sandwich=sandviç show=şov jazz=caz
-wok=vok boxing=boksing The=De'''.split())
+wok=vok boxing=boksing The=De Adolphe=Adolf Aranjuez=Aranhuez Usain=Yuseyn Ibrahimoviç=İbrahimoviç Otranto=Otranto Universiade=Üniversiyad Shuttlecock=Şatılkok shuttlecock=şatılkok ace=eys deuce=düs chukka=çaka wicket=viket google=gugıl com=kom Roseau=Rozo Vientiane=Viyentiyan Nassau=Nasau Geiranger=Geyranger Joad=Coud Tears=Tirs Off=Of off=of Alexa=Aleksa'''.split())
 YABANCI = {k: v.replace('_', ' ') for k, v in YABANCI.items()}
 for a in 'Amsterdam Hotel Hit Paris'.split(): YABANCI.pop(a, None)
 
