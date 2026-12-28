@@ -165,9 +165,16 @@ window.BY = window.BY || {};
     ekranAc('giris');
     const renk = { 0: 'dogru', 1: 'dogru', 2: 'pas', 3: 'dogru', 4: 'dogru', 5: 'yanlis', 6: 'dogru', 7: 'simdi' };
     sahne.innerHTML = `<div class="giris"><div class="halka acilis" aria-hidden="true"><i class="gezen"></i>${halka(renk)}</div><h1>Bilgi<br>Yörüngesi</h1>${YER.donus ? `<a class="donus" href="${YER.donus}">${IKON.geri}<span>${YER.donusAd}</span></a>` : ''}
-      <div class="giris-alt"><p>A’dan Z’ye 28 harf, 28 soru, ${SURE} saniye. Çemberi yeşile boya!</p><button class="buyuk" type="button" id="basla">Başla</button><p class="coin"><i></i>${sayi(coin)} coin</p>${sesTuslari()}<p class="ekle" id="ekle"></p></div></div>`;
-    $('basla').onclick = () => (BY.odaAyar ? mod() : kategori()); sesBagla(sahne); ekleYaz(); sahne.scrollTop = 0;
+      <div class="giris-alt"><p>A’dan Z’ye 28 harf, 28 soru, ${SURE} saniye. Çemberi yeşile boya!</p><button class="buyuk" type="button" id="basla">Başla</button><div class="cuzdan"><p class="coin"><i></i><span id="coin-yaz">${sayi(coin)}</span> coin</p><span id="hesap"></span></div>${sesTuslari()}<p class="ekle" id="ekle"></p></div></div>`;
+    $('basla').onclick = () => (BY.odaAyar ? mod() : kategori()); sesBagla(sahne); ekleYaz(); if (BY.Hesap && BY.Hesap.acik) BY.Hesap.dugme($('hesap')); sahne.scrollTop = 0;
   }
+
+  // hesap.js'in kullandığı kapı: cihazdaki ilerlemeyi okur ve yazar, kendi ekranını açar
+  BY.ilerleme = {
+    oku: () => ({ coin, enIyi: enIyi(), ad: al('by_ad', '') }),
+    yaz(v) { coinEkle(v.coin - coin); koy(EN_IYI, v.enIyi ? Object.fromEntries([...new Set([...Object.keys(enIyi()), ...Object.keys(v.enIyi)])].map((k) => [k, Math.max(enIyi()[k] || 0, v.enIyi[k] || 0)])) : {}); koy('by_ad', v.ad); if (O && $('coin')) haklar(); },
+  };
+  BY.arac = { sahne, ekranAc, geriTusu, geri: () => geri(), kacis, sayi, coinYaz: () => { if ($('coin-yaz')) $('coin-yaz').textContent = sayi(coin); } };
 
   // 2. Kategori: dokunmak yalnızca seçer, İlerle ile geçilir. Özel'de birkaç kategori işaretlenir.
   const kartSec = (b) => sahne.querySelectorAll('.kart').forEach((x) => x.setAttribute('aria-checked', x === b));
@@ -491,6 +498,7 @@ window.BY = window.BY || {};
         <div class="son-alt"><button type="button" class="buyuk" id="yine">Yeni tur</button><button type="button" class="ikinci" id="degis">${misafir ? 'Odadan çık' : 'Kategoriyi değiştir'}</button><button type="button" class="ikinci ev" id="ana" aria-label="Ana sayfa">${IKON.ev}<span>Ana sayfa</span></button></div>${o.oda && !misafir ? '<button type="button" class="metin" id="cik">Odayı kapat</button>' : ''}
       </section></div>`;
     if (o.oda) odaBildir(o, { puan: toplam, bitti: true });
+    if (BY.Hesap && BY.Hesap.acik) BY.Hesap.esitle();
     O = null; sahne.scrollTop = 0; sayarak($('toplam'), 0, toplam, 1100); if (d >= n / 2 && n || rekor && eskiEn) konfeti(d === n ? 90 : 50); const y = sahne.querySelector('.kalan'); y.style.strokeDashoffset = 100 - kalan / SURE * 100;
     if (!o.oda) { $('yine').onclick = basla; $('degis').onclick = () => kategori(); $('ana').onclick = giris; return; }
     odaKarne(); if (misafir) { $('yine').remove(); $('degis').onclick = () => odadanCik(); } else { $('yine').onclick = odaBasla; $('degis').onclick = () => kategori(); $('cik').onclick = () => odadanCik(); }
@@ -514,6 +522,6 @@ window.BY = window.BY || {};
   if (document.fonts) document.fonts.ready.then(onOlc);
   boyut();
   const davet = (new URLSearchParams(location.search).get('oda') || '').replace(/\D/g, '').slice(0, 5);
-  if (davet && BY.odaAyar) { if (!cerceve) history.replaceState(null, '', location.pathname); arkadas('', davet); } else giris();
+  if (davet && BY.odaAyar) { if (!cerceve) history.replaceState(null, '', location.pathname); arkadas('', davet); } else if (!(BY.Hesap && BY.Hesap.acik && BY.Hesap.ac())) giris();
   BY.deneme = { durum: () => O, banka, sec, dogruMu, HARF, sira: siradaki, coin: (n) => { if (n !== undefined) coinEkle(n - coin); return coin; } };
 })();
