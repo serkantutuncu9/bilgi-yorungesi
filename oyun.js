@@ -111,12 +111,8 @@ window.BY = window.BY || {};
     koy('by_son', [...son.filter((x) => !kume.has(x)), ...yeni].slice(-4000));
     return liste;
   }
-  // Büyük küçük harf, şapka, yabancı aksan ve kesme işareti gözetilmez. Türkçe klavyesi
-  // olmayanlar için ş yerine s, ı yerine i gibi yazımlar da doğru sayılır.
-  const sade = (m) => buyut(m).replace(/[İı]/g, 'I').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’‘ʻ`.,]/g, '').replace(/[-–]/g, ' ').replace(/\s+/g, ' ').trim();
-  // Savaşı ile Muharebesi, Antlaşması ile Anlaşması, Dağı ile Dağları gibi son sözcükler eş sayılır
-  const esSoz = (m) => sade(m).replace(/ (MEYDAN |DENIZ )?(SAVASI|SAVASLARI|MUHAREBESI|MUHAREBELERI)$/, ' SAVASI').replace(/ ANLASMASI$/, ' ANTLASMASI').replace(/ DAGLARI$/, ' DAGI');
-  const dogruMu = (q, y) => q.cevap.some((c) => esSoz(c) === esSoz(y));
+  // Cevabın farklı yazılışları (ek, W ve V, kişi ve antlaşma adları) yazim.js'te
+  const { sade, dogruMu } = BY.yazim;
   // Kutudaki hazır harfler: başta cevabın ilk harfi, ipucu alınınca ikinci harfi de (E-posta için "E-P").
   const hazirHarf = (q, n) => { const c = q.cevap[0]; let i = 0; while (i < c.length && n) if (/[\p{L}\p{N}]/u.test(c[i++])) n--; return c.slice(0, i); };
   // Oyuncu alışkanlıkla hazır harfleri yeniden yazarsa kutuda ikinci kez görünmezler, ama ne yazdığı o.yut'ta
@@ -135,7 +131,7 @@ window.BY = window.BY || {};
   const okunus = (q, o, y) => [o.on + y, o.on + o.yut + y, hazirHarf(q, 1) + y, y];
   const tamam = (q, o, y) => !!(o.yut + y).trim() && okunus(q, o, y).some((m) => dogruMu(q, m));
   // Cevabın baştaki sözcükleri yazılmış, gerisi eksik: "Ankara Kalesi" için "Ankara"
-  const eksik = (q, o, y) => okunus(q, o, y).some((m) => sade(m).length > 2 && q.cevap.some((c) => sade(c).startsWith(sade(m) + ' ')));
+  const eksik = (q, o, y) => okunus(q, o, y).some((m) => BY.yazim.eksik(q, m));
 
   // ---------------------------------------------------------------- giriş
   const EN_IYI = `by_en_iyi_${SURE}`; // süre değişirse eski puanlarla karşılaştırılmaz

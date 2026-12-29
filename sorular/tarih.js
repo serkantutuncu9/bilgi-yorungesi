@@ -960,11 +960,11 @@ BY.bilgi('tarih', `0|"Ordular, ilk hedefiniz ...'dir, ileri!" emrindeki deniz?|A
 1|1187'de Kudüs'ü geri alan komutan?|Salahaddin Eyyubi
 1|Buhar gücüyle İngiltere'de başlayan değişim?|Sanayi Devrimi
 1|1914 kışında askerlerimizin donduğu yer?|Sarıkamış
-1|Tuğrul ve Çağrı Bey'in kurduğu devlet?|Selçuklu
-1|Tuğrul ve Çağrı beylerin kurduğu devlet?|Selçuklular
-1|Sivas Gök Medrese hangi uygarlığındır?|Selçuklular
-1|Alanya Kızılkule hangi uygarlığındır?|Selçuklular
-1|Sultanhanı Kervansarayı hangi uygarlığındır?|Selçuklular
+1|Tuğrul ve Çağrı Bey'in kurduğu devlet?|Selçuklu/Büyük Selçuklu Devleti
+1|Tuğrul ve Çağrı beylerin kurduğu devlet?|Selçuklular/Büyük Selçuklu Devleti
+1|Sivas Gök Medrese hangi uygarlığındır?|Selçuklular/Anadolu Selçuklu Devleti
+1|Alanya Kızılkule hangi uygarlığındır?|Selçuklular/Anadolu Selçuklu Devleti
+1|Sultanhanı Kervansarayı hangi uygarlığındır?|Selçuklular/Anadolu Selçuklu Devleti
 1|Uygulanmadan kalan, 1920 tarihli antlaşma?|Sevr
 1|Rubicon'u geçerken "Zar atıldı" diyen Romalı?|Sezar
 1|Tımarlı Osmanlı atlısı?|Sipahi
