@@ -7,9 +7,13 @@ BY.Ses = (function () {
   const K = window.speechSynthesis;
   function baslat() { // ilk dokunuşta çağrılır, telefonlar sesi ancak o zaman açar
     const S = window.AudioContext || window.webkitAudioContext; if (!S) return;
-    if (!c) { c = new S(); ana = c.createGain(); ana.gain.value = .5; ana.connect(c.destination); }
+    if (!c) { c = new S(); ana = c.createGain(); ana.gain.value = .5; ana.connect(c.destination); kasaYukle(); }
     if (c.state !== 'running') c.resume();
   }
+  // Coin kazanma sesi: yazar kasa ve dökülen paralar (efekt/KAYNAKLAR.txt). İnmezse ses çalmaz, oyun sürer
+  let kasa = null, kasaCalan = null;
+  function kasaYukle() { if (window.fetch) fetch('./efekt/kazanma.mp3').then((y) => { if (!y.ok) throw y; return y.arrayBuffer(); }).then((b) => new Promise((t, h) => c.decodeAudioData(b, t, h))).then((b) => { kasa = b; }).catch(() => {}); }
+  function kasaSus() { if (kasaCalan) try { kasaCalan.stop(); } catch (_) { /* zaten bitti */ } kasaCalan = null; }
   function ton(f, sure, gec = 0, g = .2, tip = 'sine', f2) {
     if (!c || efektKapali) return;
     const o = c.createOscillator(), k = c.createGain(), t = c.currentTime + gec;
@@ -86,6 +90,10 @@ BY.Ses = (function () {
       if (!acildi) { calar.src = SESSIZ; calar.play().then(() => { acildi = true; }, () => {}); }
     },
     coin: () => { ton(988, .1, 0, .12); ton(1318.5, .35, .08, .14); },
+    kazan() {
+      if (!c || !kasa || efektKapali) return; kasaSus();
+      const g = c.createGain(); g.gain.value = 1.5; g.connect(ana); kasaCalan = c.createBufferSource(); kasaCalan.buffer = kasa; kasaCalan.connect(g); kasaCalan.start();
+    },
     sec: () => { baslat(); ton(660, .07, 0, .07); },
     az: () => ton(988, .09, 0, .07),
     final: () => [293.7, 440, 587.3, 740, 880].forEach((f, i) => cam(f, i * .13, .14)),
@@ -98,7 +106,7 @@ BY.Ses = (function () {
       this.sus(); const no = okumaNo; if (kayit) kayitla(no, harf, soru, bitti); else cihazla(no, harf, soru, bitti);
       return 7600 + soru.length * 140 + parcala(harf, soru).reduce((t, p) => t + p[1] + 400, 0);
     },
-    sus() { okumaNo++; clearTimeout(bekle); if (!calar.paused) calar.pause(); if (K && (K.speaking || K.pending)) K.cancel(); },
+    sus() { kasaSus(); okumaNo++; clearTimeout(bekle); if (!calar.paused) calar.pause(); if (K && (K.speaking || K.pending)) K.cancel(); },
     get efektKapali() { return efektKapali; }, set efektKapali(v) { efektKapali = v; yaz('by_efekt_kapali', v); },
     get okumaKapali() { return okumaKapali; }, set okumaKapali(v) { okumaKapali = v; yaz('by_okuma_kapali', v); if (v) this.sus(); },
   };
