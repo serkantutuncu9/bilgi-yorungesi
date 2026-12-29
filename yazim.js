@@ -22,19 +22,22 @@
     [/ (SEFERLERI|SEFERI)$/, ' SEFERI'], [/ (ISYANLARI|ISYANI|AYAKLANMALARI|AYAKLANMASI)$/, ' ISYANI'], [/ (GORUSMELERI|GORUSMESI)$/, ' GORUSMESI'],
     [/ (YAZITLARI|YAZITI|ABIDELERI|KITABELERI|ANITLARI)$/, ' YAZITI'], [/ (BILDIRISI|BILDIRGESI|DEKLARASYONU)$/, ' BILDIRISI'], [/ (HARFLERI|ALFABESI)$/, ' HARFLERI'],
   ];
-  // Okunuşu aynı kalan yazım farkları: W ve V, Q ve K, X ve KS, SH ve Ş, CH ve Ç, TH ve T, PH ve F,
+  // Okunuşu aynı kalan yazım farkları: W ve V, Q ve K, X ve KS, SH ve Ş, CH ve Ç, TH ve T, PH ve F, CK ve K, sondaki Y ve İ,
   // çift ünsüz ve sondaki D ile T (Mehmed, Mehmet), DDİN ile TTİN (Selahaddin, Selahattin)
   const ses = (s) => {
     s = s.replace(/W/g, 'V').replace(/Q/g, 'K').replace(/X/g, 'KS').replace(/Ø/g, 'O').replace(/Đ/g, 'D').replace(/Ł/g, 'L');
     if (s.length < 5) return s;
-    s = s.replace(/PH/g, 'F').replace(/([SCT])H/g, '$1').replace(/(.)\1+/g, '$1').replace(/[AE]+[DT]IN$/, 'ETIN');
+    s = s.replace(/PH/g, 'F').replace(/([SCT])H/g, '$1').replace(/CK/g, 'K').replace(/C(?=[TR])/g, 'K').replace(/([^AEIOU])Y$/, '$1I').replace(/(.)\1+/g, '$1').replace(/[AE]+[DT]IN$/, 'ETIN');
     return s.replace(/D$/, 'T').replace(/B$/, 'P');
   };
   const anahtar = (m) => { let s = sade(sirali(m)); for (const [a, b] of SON) s = s.replace(a, b); return s.split(' ').map(ses).join(''); };
 
-  // Uygarlık, devlet ve halklar (yalnızca tarih sorularında): her satır aynı topluluğun adları.
+  const HALK_KAT = ['teknoloji', 'bilim', 'yasam'];
+  // Uygarlık, devlet ve halklar : her satır aynı topluluğun adları.
   // Hepsinin "... Uygarlığı", "... Devleti" gibi söylenişi de kabul edilir. ~ işaretli ad tek başına yetmez.
-  const HALK_EK = ['Uygarlığı', 'Medeniyeti', 'Devleti', 'İmparatorluğu', 'Krallığı', 'Beyliği', 'Hanedanı', 'Halkı', 'Kağanlığı', 'Hanlığı', 'Halifeliği', 'Sultanlığı', 'Türkleri', 'Oğulları'];
+  const HALK_EK = / (UYGARLI(K|GI|KLARI)|MEDENIYET(I|LERI)?|DEVLET(I|LERI)?|SEHIR DEVLETI|IMPARATORLU(K|GU)|KRALLI(K|GI)|CUMHURIYETI|BEYLI(K|GI)|HANEDAN(I|LIGI)?|HALK(I|LARI)?|KAGANLIGI|HAKANLIGI|HANLIGI|HALIFELIGI|SULTANLIGI|TURKLERI|OGULLARI|TOPLUMU|TOPLULUGU|KAVMI|MILLETI|ULUSU|BOYU|KULTURU)$/, HALK_ON = /^(ANTIK|ESKI|KADIM) /;
+  // "Eski Mısır uygarlığı" için "Mısır"; ek yoksa boş döner
+  const yalin = (m) => { const t = sade(m), k = t.replace(HALK_EK, '').replace(HALK_ON, ''); return k && k !== t ? anahtar(k) : ''; };
   const HALK = `Abbasiler/Abbasi
 Aztekler/Aztek
 Akkoyunlular/Akkoyunlu/~Akkoyun
@@ -89,7 +92,7 @@ Mezopotamyalılar/Mezopotamyalı/Mezopotamya
 Mısırlılar/Mısırlı/Mısır/Eski Mısır/Antik Mısır/Eski Mısırlılar
 Moğollar/Moğol
 Oğuzlar/Oğuz
-Osmanlılar/Osmanlı/~Osman
+Osmanlılar/Osmanlı/Osmanlı Devleti/~Osman
 Özbekler/Özbek
 Persler/Pers/Persli/Persliler/Ahameniş
 Ramazanoğulları/Ramazanoğlu/~Ramazan
@@ -829,7 +832,394 @@ Eller = El
 Çiftler = Çift
 Veteranlar = Veteran
 Anafartalar = Anafarta
-sanat> Vikingler = Viking`;
+sanat> Vikingler = Viking
+Endülüs = Endülüs Emevi/Endülüs Emevileri/Andalus/El Endülüs
+Üçüncü Ur Hanedanı = Üçüncü Ur/Ur/Sümer/Sümerler/Üçüncü Ur Sülalesi/Ur Hanedanı/Yeni Sümer
+tarih> Pontus = Pontuslular/Pontos/Pontus Rum
+Alman = Almanlar/Almanya
+Japon = Japonlar
+İnuit = İnuitler/Inuit/Eskimo/Eskimolar
+Levanten = Levantenler
+Kayı = Kayılar/Kayı Boyu
+Kınık = Kınıklar/Kınık Boyu
+Brest Litovsk = Brest Litowsk/Brest-Litovski/Brest Litovks/Brest Litovsk Barışı
+Belgrad Antlaşması = Belgrat Antlaşması/Belgrade Antlaşması
+Varşova Paktı = Warsaw Paktı/Warszawa Paktı
+Potsdam Bildirisi = Postdam Bildirisi/Potsdam
+Dömeke = Dömeke Savaşı/Domokos/Domokos Savaşı
+Zenta = Senta/Senta Savaşı
+Niğbolu = Niğbolu Savaşı/Nikopolis/Nicopolis
+Kosova Savaşı = Kosovo Savaşı
+Mohaç = Mohaç Savaşı/Mohacs/Mohács
+Zama = Zama Savaşı
+Kadeş = Kadeş Antlaşması/Kadeş Barışı/Kadesh
+Talas = Talas Savaşı
+Çaldıran = Çaldıran Savaşı
+Preveze = Preveze Deniz Savaşı/Prevesa
+Yassıçemen = Yassıçemen Savaşı/Yassı Çemen
+Prut Antlaşması = Pruth Antlaşması/Purut Antlaşması
+Prut Savaşı = Pruth Savaşı/Purut Savaşı
+Vasvar = Vaşvar/Vasvar Barışı
+Falkland Savaşı = Malvinas Savaşı/Falklend Savaşı/Folkland Savaşı/Falkland Adaları Savaşı
+Stalingrad = Stalingrat
+Lepanto = Lepanto Savaşı/Lepante
+Maraton Savaşı = Marathon Savaşı
+Leipzig Savaşı = Leipzig Muharebesi/Laypsig Savaşı
+Yom Kippur = Yom Kipur/Yom Kipur Savaşı
+Vietnam Savaşı = Viyetnam Savaşı/Vietnam Harbi
+Yüzyıl Savaşları = 100 Yıl Savaşları/100 Yıl Savaşı
+Otuz Yıl Savaşları = 30 Yıl Savaşları/30 Yıl Savaşı
+İnebahtı = İnebahtı Deniz Savaşı/Lepanto
+Kasr-ı Şirin = Zühab/Kasr-ı Şirin Antlaşması
+Hünkâr İskelesi = Hünkar İskelesi Barışı
+Marshall Planı = Marşal Planı/Marshal Planı/Marshall Yardımı
+Yalta = Yalta Konferansı
+Plevne = Pleven
+Viyana Kuşatması = Viyana Kuşatmaları/Wien Kuşatması
+Cromwell = Kromvel/Oliver Cromwell/Kromwell
+Jean Jaurès = Jan Jores/Jean Jores
+Julianus = Julian/Jülyen/Jülyanus/Julyanus
+tarih> İskender/Büyük İskender = Alexander/Aleksandros/Büyük Aleksandr/Makedonyalı İskender
+Gordion = Gordiyon/Gordium
+Buda = Budin
+Hacıvat ve Karagöz = Hacivat ile Karagöz/Hacivat Karagöz/Karagöz ve Hacivat/Karagöz ile Hacivat/Karagöz Hacivat
+Firavun = Pharaoh
+Yugoslavya = Yugoslavia
+Çekoslovakya = Çekoslavakya/Czechoslovakia
+Midway = Midvey/Midvey Savaşı
+Aspendos = Aspendus
+Karun = Krezüs/Kroisos
+Issık Göl = Issık Gölü/Isık Göl
+Napolyon = Napolion
+Wales/Galler = Galer
+Amsterdam = Amesterdam
+Atina = Athens
+Bangkok = Bankok/Banghok
+Bern = Berne
+Bogota = Bagota
+Brasilia = Brazilia
+Bratislava = Pressburg
+Beyrut = Beirut
+Cannes = Kan
+Casablanca = Kazablanka
+Cenevre = Geneva
+Johannesburg = Yohannesburg/Johanesburg
+Kilimanjaro = Kilimancaro/Klimanjaro
+Kahire = Cairo
+Havana = Habana
+Katar = Qatar
+Kudüs = Jerusalem
+Niagara = Niyagara/Niagra
+Yucatan = Yukatan
+Zanzibar = Zengibar
+Zambezi = Zambesi
+Zürih = Zurich/Zürich
+Viyana = Wien/Vienna
+Vezüv = Vesuvius/Vezuv
+Volga = İdil/Wolga
+Venezuela = Venezüella/Venezuella
+Vaduz = Vadus
+Vanuatu = Vanuato
+Vietnam = Viyetnam
+Titicaca = Titikaka
+Şikago/Chicago = Çikago
+Rotterdam = Roterdam
+Semerkant = Samarkand/Samarkant/Semerkand
+Saraybosna = Sarajevo
+Sofya = Sofia
+Roseau = Rozo
+Podgorica = Podgoritsa
+Pretoria = Pretorya
+Paramaribo = Paramoribo
+Orinoko = Orinoco
+Okavango = Okovango
+Ontario = Ontaryo
+Mekong = Mekong Nehri
+Moldova = Moldovya
+Nepal = Nebal
+Nairobi = Nayrobi
+Niamey = Niyamey
+Nikaragua = Nicaragua
+Mikronezya = Micronesia
+Madagaskar = Madagascar
+Luanda = Luvanda
+Loire = Loir
+Lesotho = Lesoto
+Kamboçya = Kamboçia/Cambodia
+Kamçatka = Kamchatka
+Kiribati = Kiribas
+Honduras = Hondüras
+Hanoi = Hanoy
+Helsinki = Helsinky
+Guatemala = Guetamala/Guvatemala
+Guyana = Guayana
+Galapagos = Galapagos Adaları
+Gaborone = Gaboron
+Etna = Aetna
+Estonya = Estonia
+Erivan = Yerevan
+Ekvador = Ecuador
+Dublin = Dablin
+Bolivya = Bolivia
+Botsvana = Botsuana
+Bridgetown = Bridgetavn/Bridge Town
+Georgetown = Corctavn/George Town
+Kingstown = Kings Town
+Freetown = Fritavn/Free Town
+Cape Town = Kap/Keyp Tavn/Cape Tavn/Keyptavn/Capetavn
+Güney Tarawa = Tarawa
+Lilongve = Lilongue
+Mbabane = Babane
+Svalbard = Svalbart
+Tasmanya = Tazmanya/Tasmania
+Tiflis = Tbilisi
+Tiran = Tirana
+Üsküp = Skopje
+Ulan Batur/Ulanbator = Ulan Bator/Ulaanbaatar/Ulan Batır
+Uruguay = Urugay
+Paraguay = Paragay
+Urmiye Gölü = Urumiye Gölü
+Ürümçi = Urumçi/Urumqi
+Trinidad ve Tobago = Trinidat ve Tobago
+Tunus = Tunis
+Sri Lanka = Siri Lanka
+Hipokrat = Hippokrates/Hipokrates/Hippocrates
+Harvey = William Harvey/Vilyım Harvey
+Mendeleyev = Dmitri Mendeleyev/Mendeleev/Mendelyev
+Lavoisier = Lavoazye/Antoine Lavoisier/Lavoiser/Lavuazye
+Jenner = Edward Jenner/Cenner
+Nobel = Alfred Nobel
+Röntgen = Wilhelm Röntgen/Rontgen/Wilhelm Conrad Röntgen
+Van der Waals = Van der Vals/Van der Wals/Van der Valls
+Betelgeuse = Betelgöz/Betelgeus/Betelgeuz
+James Webb = Ceyms Veb/James Web/James Webb Uzay Teleskobu/James Webb Teleskobu
+James Clerk Maxwell = James Maxwell/Maxwell/Ceyms Klerk Maksvel/James Clark Maxwell/Maksvel
+Halley = Halley Kuyruklu Yıldızı/Haley
+Joule = Jul/Cul/James Joule
+Coulomb = Kulon/Kulomb/Charles Coulomb
+Planck = Max Planck/Plank
+Doppler = Christian Doppler/Doplır
+Bernoulli = Bernuli/Bernoulli Prensibi/Daniel Bernoulli
+Volvox = Volvoks
+Celsius = Selsiyus/Selsius/Celcius/Santigrat
+Fahrenheit = Fahrenayt/Fahranhayt/Fahrenhayt/Fahreneit
+Ohm = Om/Georg Simon Ohm
+Pisagor = Pythagoras/Pitagoras/Pisagor Teoremi
+Öklid = Euclid/Euklides/Öklit
+Thales = Tales
+Homeros = Homer/Homerus
+Sofokles = Sophokles/Sophocles
+Euripides = Öripides/Evripides
+Aldous Huxley = Aldus Haksli/Aldous Huksley/Aldoux Huxley/Aldous Haksley/Huxley
+Erich Maria Remarque = Erich Maria Remark/Erih Maria Remark/Remarque
+Harriet Beecher Stowe = Harriet Beecher Stove/Harriet Beecher
+Jean Webster = Jean Vebster/Jan Webster
+Tennessee Williams = Tenesi Vilyıms/Tennessee William
+Tom Sawyer = Tom Soyer/Tom Savyer/Tom Sövyer/Tom Sayer
+Dan Brown = Den Braun/Dan Braun/Den Brown
+James Joyce = Ceyms Coys/James Joys
+Jane Eyre = Jane Eyr/Ceyn Eyr/Jane Eyer
+Margaret Mitchell = Margaret Miçel/Margaret Michell
+Mary Shelley = Meri Şelli/Mary Shelly/Meri Şeli
+Michael Ende = Mişel Ende/Mihael Ende/Micheal Ende
+Jorge Luis Borges = Jorge Louis Borges/Horhe Luis Borges/Borges
+Rainer Maria Rilke = Rayner Maria Rilke/Rilke
+Rabindranath Tagore = Tagore/Rabindranat Tagor
+Ray Bradbury = Rey Bradbury/Ray Bradburi/Ray Bredbıri
+Roald Dahl = Rold Dahl/Ronald Dahl/Roald Dal
+Robert Louis Stevenson = Robert Luis Stevenson/Robert Stevenson/Robert Lui Stevenson
+Patrick Süskind = Patrik Suskind/Patrick Suskınd/Patrik Süzkind
+Panait Istrati = Panait İstrati
+Pearl S. Buck = Pearl Buck/Pörl Bak
+F. Scott Fitzgerald = Scott Fitzgerald/Skot Fitzgerald/Fitzgerald/Francis Scott Fitzgerald
+J.D. Salinger = Salinger/J.D. Selincır/Jerome David Salinger
+Carlo Collodi = Karlo Kolodi/Carlo Colodi
+Edmond Rostand = Edmond Rostan/Edmon Rostan/Edmund Rostand
+Doris Lessing = Doris Lesing
+Johanna Spyri = Yohanna Spiri/Johanna Spiri
+Louisa May Alcott = Luiza May Alkot/Louisa May Alcot/Louise May Alcott
+Kazancakis = Kazantzakis/Nikos Kazancakis/Nikos Kazantzakis
+Lermontov = Mihail Lermontov/Lermontof
+Turgenyev = Turgenev/İvan Turgenyev/İvan Turgenev/Turgenyef
+Tolkien = J.R.R. Tolkien/Tolkin/Tolkein/Tolkiyen
+Truman Capote = Truman Kapote/Truman Kapot
+Thomas More = Tomas Mor/Thomas Moore/Thomas Mor
+Viktor Frankl = Viktor E. Frankl/Viktor Frankel
+Sun Tzu = Sun Zu/Sun Tsu/Sun Çu
+Vasconcelos = Jose Mauro de Vasconcelos/Vaskonselos/Vasconselos
+Dorian Gray = Doryan Gray/Dorian Grey/Doryın Grey
+Faust = Faustus/Faus
+Zerdüşt = Zerdüst/Zarathustra/Zerdüş
+Notre Dame'ın Kamburu = Notre Dame Kamburu/Notr Dam'ın Kamburu/Notredamın Kamburu
+Üç Silahşörler = Three Musketeers
+Andy Warhol = Andi Varhol/Endi Varhol/Andy Warholl/Warhol
+Anthony Hopkins = Antoni Hopkins/Entıni Hopkins/Antony Hopkins
+Audrey Hepburn = Odri Hepbörn/Audrey Hepbur/Audry Hepburn/Odrey Hepburn
+Akira Kurosawa = Kurosawa/Akira Kurasawa
+Christopher Nolan = Kristofır Nolan/Kristofer Nolan/Christoper Nolan
+Clint Eastwood = Klint İstvud/Clint Eastvud/Clint Eastwod/Clint Estwood
+Clown = Klovn/Klaun
+Charlie Brown = Çarli Braun/Charli Brown/Çarli Brown
+David Fincher = Deyvid Finçır/David Finçer
+Debussy = Claude Debussy/Debusi/Debüsi
+Dürer = Albrecht Dürer
+Dvorak = Antonin Dvorak/Dvorjak/Dvojak
+Ed Sheeran = Ed Şiran/Ed Sheran/Ed Şiren
+Edvard Grieg = Edward Grieg/Edvard Grig
+Edward Hopper = Edvard Hopır/Edwart Hopper
+Emma Watson = Emma Vatsın/Ema Vatson
+Ennio Morricone = Ennio Morikone/Enio Morricone/Ennio Moricone
+Erik Satie = Eric Satie/Erik Sati
+Eugène Delacroix = Delacroix/Öjen Delakrua/Eugene Delakrua/Delakrua/Ejen Delakrua
+Fred Çakmaktaş = Fred Flintstone
+Francis Ford Coppola = Fransis Ford Kopola/Francis Ford Copola/Coppola
+Federico Fellini = Federiko Fellini/Fellini
+Frank Sinatra = Frenk Sinatra
+Gaudi = Antoni Gaudi/Antonio Gaudi
+George Lucas = George Lukas/Corç Lukas
+George Gershwin = Corç Gerşvin/George Gerşvin/George Gerhswin
+Georges Braque = George Braque/Jorj Brak/Georges Brak/Braque
+Grant Wood = Grant Vud/Grand Wood
+Gustav Mahler = Mahler/Gustave Mahler
+Haendel = Hendel/Georg Friedrich Haendel/Georg Friedrich Händel/Haendal
+Hans Zimmer = Hanz Zimmer
+Hayao Miyazaki = Miyazaki/Hayao Miyazakı
+Iron Man = Ayrın Men/Demir Adam
+Jean Reno = Jan Reno/Jean Renault
+Jennifer Lawrence = Cenifır Lorıns/Jenifer Lawrence/Jennifer Lavrens/Jennifer Lorens
+Jim Carrey = Cim Keri/Jim Carry/Jim Carey/Jim Kerry
+James Cameron = Ceyms Kemırın/James Kameron/Jemes Cameron
+Jaws = Covs
+Jimi Hendrix = Jimmy Hendrix/Cimi Hendriks/Jimi Hendriks/Jimy Hendrix
+John Lennon = Con Lenın/Jhon Lennon/John Lenon
+John Williams = Con Vilyıms/John William
+Johann Strauss = Yohan Ştraus/Johan Strauss/Johann Ştraus
+Julia Roberts = Culya Rabırts/Julya Roberts
+Joan Miró = Juan Miro/Miro
+Jan van Eyck = Jan van Eyk/Van Eyck
+Van Eyck = Jan van Eyck/Van Eyk
+Leonard Cohen = Leonard Kohen/Lenard Cohen
+Louis Armstrong = Lui Armstrong/Louis Amstrong
+Lumière = Lumiyer/Lumier/Lumiere Kardeşler
+Lumière Kardeşler = Lumiere/Lumiyer Kardeşler/Lumier Kardeşler
+Madonna = Madona
+Meryl Streep = Meril Strip/Merly Streep/Meryl Strip
+Martin Scorsese = Martin Skorseze/Martin Scorcese/Martin Scorsesse/Martin Scorsesi
+Mel Gibson = Mel Cibson/Mel Gipson
+Mendelssohn = Felix Mendelssohn/Mendelson/Mendelsohn
+Mike Wazowski = Mayk Vazovski/Mike Wazovsky
+Orson Welles = Orson Vels/Orson Vells/Orson Wells
+Offenbach = Jacques Offenbach/Ofenbah
+Optimus Prime = Optimus Praym
+Pachelbel = Johann Pachelbel/Pahelbel
+Paganini = Niccolo Paganini
+Paul McCartney = Pol Mekartni/Paul Mccartny/Paul McCarthney/Paul Mc Cartney
+Peter Jackson = Piter Ceksın
+Pink Floyd = Pink Floyt/Ping Floyd
+Prokofyev = Prokofiev/Sergey Prokofyev
+Puccini = Puçini/Giacomo Puccini/Pucini
+Ravel = Maurice Ravel
+Rodin = Auguste Rodin/Roden
+Robert Downey Jr = Robert Downey/Rabırt Davni/Robert Davni Junior/Robert Downey Junior/Robert Downy Jr/Robert Dovni
+Roman Polanski = Romen Polanski
+Rimski-Korsakov = Rimsky Korsakoff
+Rolling Stones = Roling Stons/The Rolling Stones/Roling Stones
+Beatles = The Beatles/Bitıls/Bitles/Beatless
+Saint-Saëns = Camille Saint-Saëns/Sen Sans/Sen-San
+Stan Lee = Sten Li/Sten Lee
+Stanley Kubrick = Stenli Kubrik/Stanley Cubrick/Kubrick
+Tarkovski = Andrey Tarkovski/Tarkowski
+Taylor Swift = Teylır Svift/Tylor Swift/Teylor Swift/Taylor Svift
+Thor = Tor
+Tom Hanks = Tom Henks/Tom Hangs
+Tim Burton = Tim Börtın/Tim Barton
+Toulouse-Lautrec = Tuluz Lotrek/Henri de Toulouse-Lautrec
+Victor Fleming = Viktor Fleming/Victor Flemming
+Zorro = Zorra
+Alex de Souza = Aleks de Suza/Alex de Suza/Alex de Sousa/Alex
+Chicago = Şikago/Chicago Bulls
+Dortmund = Dormund/Borussia Dortmund
+Dallas = Dalas
+Ferenc Puskás = Puskas/Frenç Puşkaş/Ferenc Puskaş/Puşkaş
+Eddy Merckx = Edi Merks/Eddie Merckx/Eddy Merks/Eddy Merx
+Frankfurt = Frankfut/Eintracht Frankfurt
+Glasgow = Glaskov/Glasgov/Glaskow
+Ipswich = Ipsviç/Ipswic
+Jesse Owens = Cesi Ovıns/Jessie Owens/Jesse Owen/Cesi Ovens
+Juventus = Yuventus/Juventüs
+Lakers = Los Angeles Lakers/Leykırs
+LeBron James = Lebron Ceyms/Labron James
+Leicester City = Leicester/Lestır Siti/Leister City/Lester City
+Magic Johnson = Mecik Consın/Magic Jhonson/Mejik Johnson
+Milwaukee = Milvoki/Milwauke/Milvauki/Milwakee
+Mönchengladbach = Borussia Mönchengladbach/Monchengladbah/Münchengladbach
+Newcastle = Nivkasıl/Newcastle United/Nevkastıl/New Castle
+Pele = Pelé
+Rafael Nadal = Rafa Nadal/Nadal
+Serena Williams = Serena Vilyıms/Serena William/Sirena Williams
+Venus Williams = Venüs Williams/Vinıs Vilyıms/Venus William
+Tiger Woods = Taygır Vuds/Tiger Wood/Tayger Woods
+Tony Hawk = Toni Hovk/Tony Hawks/Toni Havk
+Vedat Muriqi = Vedat Muriç/Vedat Muriçi/Vedat Murici/Vedat Murigi
+Victor Wembanyama = Wembanyama/Victor Wembenyama/Viktor Vembanyama
+Uwe Seeler = Uve Zeler/Uwe Seler
+Verstappen = Max Verstappen/Verstapen
+Zugzwang = Zugzvang/Zugswang/Zugtswang
+Ribaund = Rebound/Ribaunt
+BMX = Bemeks/BiEmEks
+Alfred Nobel = Nobel
+Charles Babbage = Çarls Bebic/Charles Babage
+Babbage = Charles Babbage/Babage
+Charles Goodyear = Charles Gudyir/Goodyear/Çarls Gudyır
+Christiaan Huygens = Christian Huygens/Huygens/Kristiyan Haygens
+Dennis Ritchie = Dennis Ritche/Denis Riçi/Dennis Richie
+Douglas Engelbart = Duglas Engelbart/Douglas Englebart
+Dyson/James Dyson = Daysın/James Dayson
+Edwin Land = Edvin Lend
+Eli Whitney = Eli Vitni/Eli Witney/Elli Whitney
+Elisha Otis = Elişa Otis/Eliza Otis/Otis
+Evangelista Torricelli = Torricelli/Evangelista Toriçelli/Toriçelli
+Ferdinand Porsche = Ferdinant Porşe/Ferdinand Porşe/Ferdinand Porche/Porsche
+Firefox = Fayrfoks/Mozilla Firefox/Firefoks
+Firmware = Fırmver/Firmver
+Frank Whittle = Frank Vitıl/Frank Vitle/Frank Wittle
+George Eastman = George Istman/Corç Istmın/George Estman
+George Stephenson = George Stevenson/Corç Stivınsın/George Stephanson
+Henry Ford = Henri Ford/Hanry Ford
+Igor Sikorsky = İgor Sikorski/Sikorsky
+Isaac Singer = İsak Singer/Isac Singer/Ayzek Singer
+Jimmy Wales = Cimi Veyls/Jimmy Vales/Jimmy Weles
+John Logie Baird = John Baird/Con Logi Berd/John Logi Beard
+Joseph Lister = Jozef Lister/Cozef Listır
+Karl Benz = Carl Benz
+Kellogg = Kelog/John Harvey Kellogg/Will Keith Kellogg/Kellogs
+Leeuwenhoek = Antonie van Leeuwenhoek/Löwenhuk/Leuvenhuk/Leeuwenhook/Levenhuk/Leewenhoek
+Leo Baekeland = Leo Bakeland/Leo Bekeland
+Linus Torvalds = Linus Torvald/Linus Torwalds
+Minecraft = Maynkraft/Maincraft/Mine Craft
+Newcomen = Nivkomın/Nevkomen/Thomas Newcomen
+Thomas Newcomen = Newcomen/Tomas Nevkomen
+Orville Wright = Orvil Rayt/Orville Right/Orvile Wright/Orvil Wright
+Percy Spencer = Persi Spensır/Percy Spenser
+Powerpoint = Pavırpoint/Pauer Point/Power Point/Microsoft Powerpoint
+Ransomware = Rensımver/Ransomvare/Ransomwear
+Rudolf Diesel = Rudolf Dizel/Rudolph Diesel
+Samuel Morse = Samuel Mors
+Steve Wozniak = Stiv Vozniyak/Wozniak/Steve Wosniak
+Spotify = Spotifay/Spotfy
+Solidworks = Solid Vorks/Solidwork
+Swift = Svift/Suift
+Tim Berners-Lee = Tim Berners/Tim Börnırs Li/Tim Barners Lee/Tim Berner Lee
+Von Braun = Wernher von Braun/Fon Braun/Von Brown
+TikTok = Tik Tak/Tiktak
+Zeppelin = Zeplin
+Zworykin = Vladimir Zworykin/Zvorikin/Vladimir Zvorikin/Zworikin
+ZX Spectrum = ZX Spektrum/Zx Spectrumm
+Uzay-zaman = Uzay ve zaman
+Internet Explorer = İnternet Eksplorer/İnternet Explorer
+Excel = Eksel/Microsoft Excel
+Kwanzaa = Kuanza/Kvanza
+Jacquard = Jakar/Jakard/Jaquard`;
 
   const temiz = (x) => x.trim().replace(/^~/, ''), bol = (m) => m.split('/').map((x) => x.trim()).filter(Boolean);
   const halk = new Map(), es = new Map(), KISI = 'tumu';
@@ -838,8 +1228,8 @@ sanat> Vikingler = Viking`;
   function kur() {
     if (kuruldu) return; kuruldu = true;
     HALK.split('\n').forEach((s) => {
-      const l = bol(s), tam = l.filter((x) => x[0] !== '~'), kok = l.map(temiz);
-      const grup = { tam: [...tam, ...kok.flatMap((x) => HALK_EK.map((e) => `${x} ${e}`))].map(anahtar), eksik: l.filter((x) => x[0] === '~').map((x) => anahtar(temiz(x))) };
+      const l = bol(s), tam = l.filter((x) => x[0] !== '~');
+      const grup = { tam: tam.map(anahtar), eksik: l.filter((x) => x[0] === '~').map((x) => anahtar(temiz(x))) };
       new Set(tam.map(anahtar)).forEach((k) => ekle(halk, k, grup));
     });
     ES.split('\n').forEach((s) => {
@@ -857,18 +1247,20 @@ sanat> Vikingler = Viking`;
   // Bir sorunun kabul edilen bütün yazılışları, ilk sorulduğunda hazırlanır
   const bellek = new WeakMap();
   function yazilislar(q) {
-    let y = bellek.get(q); if (y) return y; y = { tam: new Set(), eksik: new Set() }; bellek.set(q, y); kur();
+    let y = bellek.get(q); if (y) return y; y = { tam: new Set(), eksik: new Set(), halk: new Set() }; bellek.set(q, y); kur();
     const gecen = gecenler(q.soru), al = (x) => { if (!gecen.has(x)) y.tam.add(x); };
+    // Tarih dışında yalnızca cevap topluluğun adıysa ("Kâğıdı bulan?" Çinliler); ülke soran "Çin" için "Çinliler" sayılmaz
+    const halkMi = HALK_KAT.includes(q.kat) && /L[AE]R$/.test(sade(q.cevap[0]));
     q.cevap.map(anahtar).forEach((a) => {
       y.tam.add(a);
       for (const g of es.get(a) || []) if (g.kat === KISI || g.kat === q.kat) g.hepsi.forEach(al);
-      if (q.kat === 'tarih') for (const g of halk.get(a) || []) { g.tam.forEach(al); g.eksik.forEach((x) => y.eksik.add(x)); }
+      if (q.kat === 'tarih' || halkMi) for (const g of halk.get(a) || []) { g.tam.forEach(al); g.eksik.forEach((x) => y.eksik.add(x)); [...g.tam, ...g.eksik].forEach((x) => { if (!gecen.has(x)) y.halk.add(x); }); }
     });
     return y;
   }
   BY.yazim = {
     sade, anahtar, yazilislar,
-    dogruMu: (q, m) => { const a = anahtar(m); return !!a && yazilislar(q).tam.has(a); },
+    dogruMu: (q, m) => { const a = anahtar(m), y = yazilislar(q); return !!a && (y.tam.has(a) || y.halk.size > 0 && y.halk.has(yalin(m))); },
     // Cevabın baştaki sözcükleri yazılmış, gerisi eksik: "Ankara Kalesi" için "Ankara", "Timurlular" için "Timur"
     eksik: (q, m) => { const s = sade(m); return s.length > 2 && (q.cevap.some((c) => sade(c).startsWith(s + ' ')) || yazilislar(q).eksik.has(anahtar(m))); },
   };
