@@ -527,8 +527,9 @@ window.BY = window.BY || {};
   // ---------------------------------------------------------------- sonuç
   // Kazanılan para iki tam tur döner; resimler yüklenmezse duran para kalır
   function paraDondur(e) {
-    const t = document.createElement('canvas'); t.className = 'gizli'; e.append(t);
-    BY.para.kur(t).then((p) => { t.className = ''; e.style.background = 'none'; p.boya(); setTimeout(() => p.dondur(4, 2600), 500); }).catch(() => t.remove());
+    const t = document.createElement('canvas'); t.className = 'gizli'; e.append(t); let para = null;
+    BY.para.kur(t).then((p) => { t.className = ''; e.style.background = 'none'; p.boya(); para = p; }).catch(() => t.remove());
+    setTimeout(() => { if (!e.isConnected) return; Ses.kazan(); if (para) para.dondur(4, 2600); }, 900); // tur sonu müziği bitince
   }
   function bitir() {
     const o = O; o.akiyor = false; o.i = -1; cancelAnimationFrame(o.kare); clearTimeout(o.bekle); Ses.sus(); govde.classList.remove('az-sure', 'bekliyor');
