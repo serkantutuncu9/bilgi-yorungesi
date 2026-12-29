@@ -254,7 +254,7 @@ BY.bilgi('sanat', `0|Hababam Sınıfı'nın zil çalan Hafize Ana'sı?|Adile Na�
 0|Her hafta yeni bölümü yayımlanan televizyon filmi?|Dizi
 0|Notaların ilki?|Do
 0|Halı ve kilim yapma işi?|Dokuma
-0|Hangi kahraman: Kayıp Balık Nemo, unutkan balık?|Dory
+0|Hangi kahraman: Kayıp Balık Nemo, unutkan balık?|Dori/Dory
 0|Kocaman kulaklarıyla uçan fil?|Dumbo
 0|Lunaparkta büyük tekerlek gibi dönen eğlence aracı?|Dönme Dolap
 1|Eriyen saatlerin ressamı?|Dali
@@ -611,7 +611,7 @@ BY.bilgi('sanat', `0|Hababam Sınıfı'nın zil çalan Hafize Ana'sı?|Adile Na�
 0|Güldüren, abartılı çizim?|Karikatür
 0|Elsa ve Anna'nın filmi?|Karlar Ülkesi
 0|Çobanların çaldığı üflemeli çalgı?|Kaval
-0|Marlin ile Dory'nin yolculuk filmi?|Kayıp Balık Nemo
+0|Marlin ile Dori'nin yolculuk filmi?|Kayıp Balık Nemo
 0|Silifke oyunlarında elde çalınan mutfak aracı?|Kaşık
 0|"Tosun Paşa"nın başrol oyuncusu?|Kemal Sunal
 0|"Kapıcılar Kralı"nın oyuncusu?|Kemal Sunal
