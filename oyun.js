@@ -524,6 +524,11 @@ window.BY = window.BY || {};
   }
 
   // ---------------------------------------------------------------- sonuç
+  // Kazanılan para iki tam tur döner; resimler yüklenmezse duran para kalır
+  function paraDondur(e) {
+    const t = document.createElement('canvas'); t.className = 'gizli'; e.append(t);
+    BY.para.kur(t).then((p) => { t.className = ''; e.style.background = 'none'; p.boya(); setTimeout(() => p.dondur(4, 2600), 500); }).catch(() => t.remove());
+  }
   function bitir() {
     const o = O; o.akiyor = false; o.i = -1; cancelAnimationFrame(o.kare); clearTimeout(o.bekle); Ses.sus(); govde.classList.remove('az-sure', 'bekliyor');
     const say = (d) => o.durum.filter((x) => x === d).length, d = say('dogru'), kalan = Math.max(0, Math.ceil(o.kalan / 1000) - (o.ekSure || 0)), n = o.sorular.filter(Boolean).length;
@@ -536,14 +541,15 @@ window.BY = window.BY || {};
     sahne.innerHTML = `<div class="oyun sonuc"><div class="halka acilis">${halka(O.durum)}<div class="orta"><strong id="toplam">${sayi(toplam)}</strong><span>puan</span></div></div>
       <section class="karne"><h2>${d === n ? 'Bütün çember yeşil!' : `28 sorudan ${d} doğru`}</h2>
         <p class="alt-baslik">${AD[o.kat]}, ${SEVIYE[o.seviye].toLocaleLowerCase('tr')}. ${rekor && eskiEn ? `Yeni en iyi puanın, öncekinden ${sayi(toplam - eskiEn)} fazla.` : eskiEn && !rekor ? `En iyi puanın ${sayi(eskiEn)}.` : !bitti && o.kalan <= 0 ? 'Süre doldu.' : ''}</p>
+        <p class="coin kazanc"><i></i><span>${o.coin ? `<b>${sayi(o.coin)} coin kazandın</b> ` : ''}${sayi(coin)} coinin var</span></p>
         ${o.oda ? '<div id="oda-karne"></div>' : ''}<p class="sayi"><span class="dogru"><b>${d}</b> doğru</span><span class="yanlis"><b>${o.yanlis}</b> yanlış</span><span class="bilmem"><b>${o.bilmem}</b> bilmem</span><span class="pas"><b>${say('pas')}</b> pas</span></p>
         <dl>${satir('Doğrular', `+${sayi(o.arti)}`)}${satir('Üst üste', `+${sayi(o.seriP)}`)}${satir('Eksiler', eksi(o.yanlis * YANLIS + o.bilmem * GEC))}${satir(`Kalan ${kalan} saniye`, `+${sayi(sure)}`)}${tam ? satir('Hepsi doğru', `+${TAM}`) : ''}</dl>
-        <p class="coin kazanc"><i></i>${o.coin ? `${sayi(o.coin)} coin kazandın, ` : ''}${sayi(coin)} coinin var.</p>
         ${kacan.length ? `<h3>Bir dahaki sefere bilirsin</h3><ul>${kacan.map(([h, i]) => `<li><b class="harf ${o.durum[i]}">${h}</b><p>${kacis(o.sorular[i].soru)}<strong>${kacis(o.sorular[i].cevap[0])}</strong></p></li>`).join('')}</ul>` : ''}
         <div class="son-alt"><button type="button" class="buyuk" id="yine">Yeni tur</button><button type="button" class="ikinci" id="degis">${misafir ? 'Odadan çık' : 'Kategoriyi değiştir'}</button><button type="button" class="ikinci ev" id="ana" aria-label="Ana sayfa">${IKON.ev}<span>Ana sayfa</span></button></div>${o.oda && !misafir ? '<button type="button" class="metin" id="cik">Odayı kapat</button>' : ''}
       </section></div>`;
     if (o.oda) odaBildir(o, { puan: toplam, bitti: true });
     if (BY.Hesap && BY.Hesap.acik) BY.Hesap.esitle();
+    if (o.coin) paraDondur(sahne.querySelector('.kazanc i'));
     O = null; sahne.scrollTop = 0; sayarak($('toplam'), 0, toplam, 1100); if (d >= n / 2 && n || rekor && eskiEn) konfeti(d === n ? 90 : 50); const y = sahne.querySelector('.kalan'); y.style.strokeDashoffset = 100 - kalan / SURE * 100;
     if (!o.oda) { $('yine').onclick = basla; $('degis').onclick = () => kategori(); $('ana').onclick = giris; return; }
     odaKarne(); if (misafir) { $('yine').remove(); $('degis').onclick = () => odadanCik(); } else { $('yine').onclick = odaBasla; $('degis').onclick = () => kategori(); $('cik').onclick = () => odadanCik(); }
