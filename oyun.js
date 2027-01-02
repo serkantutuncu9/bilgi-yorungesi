@@ -81,9 +81,9 @@ window.BY = window.BY || {};
   BY.bilgi = (kat, metin) => {
     const l = banka[kat] || (banka[kat] = {});
     metin.trim().split('\n').forEach((s) => {
-      const [sv, soru, cev] = s.split('|'); if (!cev) return;
+      const [sv, soru, cev, kim] = s.split('|'); if (!cev) return;
       const cevap = cev.split('/'), b = buyut(cevap[0])[0], harf = { Â: 'A', Î: 'İ', Û: 'U' }[b] || b, a = harf + sv;
-      (l[a] || (l[a] = [])).push({ soru, cevap, harf, kat, sv: +sv });
+      (l[a] || (l[a] = [])).push({ soru, cevap, harf, kat, sv: +sv, kisi: kim ? kim.split(',') : [] });
     });
   };
   const yukle = Promise.all(HEPSI.map(([k]) => new Promise((tamam, hata) => {
@@ -96,25 +96,31 @@ window.BY = window.BY || {};
   // sıradaki kategoride o harf yoksa öbürüne, hiçbirinde yoksa en yakın seviyeye bakılır.
   function sec(katlar, sv) {
     const son = al('by_son', []), yer = new Map(son.map((x, i) => [x, i])), cevaplar = new Set(), kulup = katlar.every((k) => KULUP.some((x) => x[0] === k)); let sira = [];
+    // Aynı kişi bir oyunda yalnızca bir kez sorulur: "Edin Dzeko" E'de çıktıysa "Dzeko" D'de çıkmaz
+    const yok = new Set(), kisiler = new Set(), gecen = al('by_kisi', []), yakin = new Set(gecen.flat());
+    const uygun = (x) => !cevaplar.has(x.cevap[0]) && !x.kisi.some((a) => kisiler.has(a));
+    const al1 = (q) => { sira = sira.filter((x) => x !== q.kat); cevaplar.add(q.cevap[0]); q.kisi.forEach((a) => kisiler.add(a)); return q; };
     const liste = HARF.map((harf) => {
       if (!sira.length) sira = karistir(katlar);
-      // Kulüplerde soru havuzu daha küçük: o seviyede görülmemiş soru kalmadıysa tekrar etmeden önce komşu seviyelere bakılır
-      if (kulup) for (const s of [sv, sv - 1, sv + 1, sv - 2, sv + 2]) for (const k of [...sira, ...karistir(katlar.filter((x) => !sira.includes(x)))]) {
-        const q = karistir((banka[k][harf + s] || []).filter((x) => !cevaplar.has(x.cevap[0]) && !yer.has(iz(x.soru))))[0];
-        if (q) { sira = sira.filter((x) => x !== k); cevaplar.add(q.cevap[0]); return q; }
+      // Kulüplerde soru havuzu daha küçük: o seviyede görülmemiş soru kalmadıysa tekrar etmeden önce komşu seviyelere bakılır.
+      // Son üç oyunda geçen kişiler başka bir soruyla da gelmesin diye önce onlarsız denenir
+      if (kulup) for (const ara of [yakin, yok]) for (const s of [sv, sv - 1, sv + 1, sv - 2, sv + 2]) for (const k of [...sira, ...karistir(katlar.filter((x) => !sira.includes(x)))]) {
+        const q = karistir((banka[k][harf + s] || []).filter((x) => uygun(x) && !yer.has(iz(x.soru)) && !x.kisi.some((a) => ara.has(a))))[0];
+        if (q) return al1(q);
       }
       for (const s of [0, -1, 1, -2, 2, -3, 3].map((d) => sv + d).filter((x) => x >= 0 && x < 4)) {
         const dolu = [...sira, ...karistir(katlar.filter((k) => !sira.includes(k)))].filter((k) => (banka[k][harf + s] || []).length);
         for (const k of dolu) {
           const eski = (q) => yer.get(iz(q.soru)) ?? -1;
-          const q = karistir(banka[k][harf + s]).filter((x) => !cevaplar.has(x.cevap[0])).sort((a, b) => eski(a) - eski(b))[0];
+          const q = karistir(banka[k][harf + s]).filter(uygun).sort((a, b) => eski(a) - eski(b))[0];
           if (!q || (eski(q) >= 0 && dolu.indexOf(k) < dolu.length - 1)) continue;
-          sira = sira.filter((x) => x !== k); cevaplar.add(q.cevap[0]); return q;
+          return al1(q);
         }
       }
       return null;
     });
     const yeni = liste.filter(Boolean).map((q) => iz(q.soru)), kume = new Set(yeni);
+    if (kisiler.size) koy('by_kisi', [...gecen, [...kisiler]].slice(-3));
     koy('by_son', [...son.filter((x) => !kume.has(x)), ...yeni].slice(-4000));
     return liste;
   }
