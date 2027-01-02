@@ -6,7 +6,6 @@ BY.bilgi('besiktas', `
 0|Chelsea ve Roma'dan tanınan Beşiktaşlı golcü Tammy'nin soyadı?|Abraham|tammy_abraham
 0|Beşiktaş formasında siyahın yanındaki renk?|Beyaz
 0|Ronaldo Guiaro, Talisca ve Vagner Love'ın ülkesi?|Brezilya|anderson_talisca,ronaldo_guiaro,vagner_love
-0|Beşiktaş Jimnastik Kulübü'nün kısaltması?|BJK
 0|2017'de 24 gol atan Beşiktaşlı golcü Tosun'un adı?|Cenk|cenk_tosun
 0|Lazio'dan Beşiktaş'a gelen İtalyan golcü Immobile'nin adı?|Ciro|ciro_immobile
 0|Beşiktaş'ın dünyaca ünlü taraftar grubu?|Çarşı
@@ -26,8 +25,6 @@ BY.bilgi('besiktas', `
 0|Beşiktaş'ın 2013'te yıkılan stadı?|İnönü/İnönü Stadı
 0|2002 Dünya Kupası'nda Senegal'e altın golü atan Beşiktaşlı?|İlhan Mansız/Mansız|ilhan_mansiz
 0|Beşiktaşlı Guti'nin ülkesi?|İspanya|guti
-0|Beşiktaş'ın kurulduğu şehir?|İstanbul
-0|Beşiktaş'ın tam adındaki spor dalı, Beşiktaş ... Kulübü?|Jimnastik
 0|Beşiktaş'ın simgesindeki siyah kuş?|Kara Kartal/Kartal|kartal
 0|2018'de Liverpool'dan Beşiktaş'a gelen Alman kaleci Loris'in soyadı?|Karius|loris_karius
 0|2019'da Dortmund'dan kiralanan Beşiktaşlı Japon?|Kagawa/Shinji Kagawa|shinji_kagawa
@@ -36,7 +33,7 @@ BY.bilgi('besiktas', `
 0|2025'te Benfica'dan Beşiktaş'a gelen kaptan Orkun'un soyadı?|Kökçü|orkun_kokcu
 0|Beşiktaş altyapısından çıkan genç golcü Semih'in soyadı?|Kılıçsoy|semih_kilicsoy
 0|Beşiktaş'ın 2007'de 2-1 yendiği, sonra 8-0 kaybettiği İngiliz takımı?|Liverpool
-0|Beşiktaşlı golcü Vagner'in İngilizcede "aşk" demek olan lakabı?|Love|vagner_love
+0|2018'de Alanyaspor'dan Beşiktaş'a gelen golcü Vagner'in lakabı?|Love|vagner_love
 0|Beşiktaş'ın "Sarı Fırtına"sı Tekin'in adı?|Metin|metin_tekin
 0|Beşiktaş'ın Alman gol kralı Gomez'in adı?|Mario|mario_gomez
 0|Beşiktaş'ın millî kalecisi Günok'un adı?|Mert|mert_gunok
@@ -68,7 +65,6 @@ BY.bilgi('besiktas', `
 0|Aboubakar'ın adı?|Vincent|vincent_aboubakar
 0|Beşiktaş efsanesi Sergen'in soyadı?|Yalçın|sergen_yalcin
 0|Beşiktaş'ın resmî ürünlerini satan mağazası?|Kartal Yuvası|kartal_yuvasi
-0|Beşiktaş'ın kuruluş yılı 1903'ün son rakamı?|Üç/3
 0|Beşiktaşlı gol kralı Mario Gomez'in ülkesi?|Almanya|mario_gomez
 0|Guti'nin Beşiktaş'tan önceki kulübü?|Real Madrid|guti
 0|Beşiktaş 2003'te şampiyon olduğunda kaçıncı yılını kutluyordu?|Yüzüncü/100
@@ -203,7 +199,7 @@ BY.bilgi('besiktas', `
 1|2021'de Barcelona'dan kiralanan Beşiktaşlı Bosnalı Miralem'in soyadı?|Pjanic|miralem_pjanic
 1|Beşiktaş'ın Fransız golcüsü Nouma'nın adı?|Pascal|pascal_nouma
 1|Beşiktaş'ın 2011'de aldığı golcü Mustafa'nın soyadı?|Pektemek|mustafa_pektemek
-1|Beşiktaş'ın Brezilyalı stoperi, adaşı büyük golcü olan Guiaro?|Ronaldo|ronaldo_guiaro
+1|Beşiktaş'ın Brezilyalı stoperi Guiaro'nun adı?|Ronaldo|ronaldo_guiaro
 1|2006'da Beşiktaş'a gelen Brezilyalı solak on numara?|Ricardinho
 1|Beşiktaş'ın Cezayirli yıldızı Ghezzal'ın adı?|Rachid|rachid_ghezzal
 1|Beşiktaş'ın 2020-2024 arasındaki Fransız sağ beki Valentin'in soyadı?|Rosier|valentin_rosier
@@ -254,7 +250,6 @@ BY.bilgi('besiktas', `
 1|2022'de Beşiktaş'ın hocası olan Ismael'in adı?|Valerien|valerien_ismael
 1|"Baba Hakkı"nın soyadı?|Yeten|hakki_yeten
 1|2004-2012 arasında Beşiktaş başkanı olan Demirören'in adı?|Yıldırım|yildirim_demiroren
-1|Beşiktaş'ın İnönü'de kale arkasındaki tribünlerinden, Eski Açık'ın karşısındaki?|Yeni Açık|yeni_acik
 1|Yüzüncü yıl şampiyonu Beşiktaş'ın Brezilyalı stoperi?|Zago/Antonio Carlos Zago|antonio_carlos_zago
 1|2016 şampiyonu Beşiktaş'ın kalecisi Tolga'nın soyadı?|Zengin|tolga_zengin
 1|Galatasaray'a geçen Beşiktaş stoperi Gökhan'ın soyadı?|Zan|gokhan_zan
@@ -454,4 +449,5 @@ BY.bilgi('besiktas', `
 3|Beşiktaş'ın 1970'lerdeki kaptanı Alp'in adı?|Zekeriya|zekeriya_alp
 3|Beşiktaş'ın Bulgar orta sahası Yankov'un adı?|Zlatko|zlatko_yankov
 3|1925-1935 arasında Beşiktaş'ın hocası olan Imre'nin soyadı?|Zinger|imre_zinger
+1|Beşiktaş 2024 Türkiye Kupası finalinde Trabzonspor'a kaç gol attı?|Üç/3
 `);

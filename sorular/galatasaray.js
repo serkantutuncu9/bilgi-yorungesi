@@ -5,7 +5,6 @@ BY.bilgi('galatasaray', `
 0|Galatasaray'ın simgesi olan hayvan?|Aslan
 0|Galatasaray'dan Atletico Madrid'e giden Bayrampaşalı yıldız?|Arda Turan/Turan|arda_turan
 0|Galatasaray'ın 2000 UEFA Kupası finalinde yendiği takım?|Arsenal
-0|Galatasaray'ın 2000'de futbolda fethettiği kıta?|Avrupa
 0|Galatasaray'ın UEFA Kupası finalinde omzu çıkan kaptanı?|Bülent Korkmaz/Korkmaz/Büyük Kaptan|bulent_korkmaz
 0|Taffarel, Felipe Melo ve Jardel'in ülkesi?|Brezilya|claudio_taffarel,felipe_melo,mario_jardel
 0|Galatasaray'ın kanat oyuncusu Yılmaz'ın iki adı?|Barış Alper|alper_baris_yilmaz
@@ -21,7 +20,6 @@ BY.bilgi('galatasaray', `
 0|Galatasaray'ın Kolombiyalı golcüsü Radamel'in soyadı?|Falcao|radamel_falcao
 0|"Pitbull" denen Galatasaraylı Brezilyalı?|Felipe Melo/Melo|felipe_melo
 0|Galatasaray'ın sarı lacivertli ezeli rakibi?|Fenerbahçe
-0|Kulübe adını veren okulun adı, ... Lisesi?|Galatasaray
 0|2018'de gol kralı olan Galatasaraylı Bafetimbi'nin soyadı?|Gomis|bafetimbi_gomis
 0|"Karpatların Maradonası" Hagi'nin adı?|Gheorghe/George|gheorghe_hagi
 0|2025'te Galatasaray'a gelen eski Manchester City kaptanı İlkay'ın soyadı?|Gündoğan|ilkay_gundogan
@@ -33,17 +31,15 @@ BY.bilgi('galatasaray', `
 0|Galatasaray kadın basketbolunun oyun kurucusu Alben'in adı?|Işıl|isil_alben
 0|Fatih Terim'in lakabı?|İmparator|fatih_terim
 0|2025'te Galatasaray'a gelen Manchester City'li Gündoğan'ın adı?|İlkay|ilkay_gundogan
-0|Galatasaray'ın kurulduğu şehir?|İstanbul
 0|Real Madrid'e iki gol atıp Süper Kupa'yı getiren Galatasaraylı?|Jardel/Mario Jardel|mario_jardel
 0|2013'te Galatasaray'ın karda elediği İtalyan takımı?|Juventus
-0|Galatasaray'ın Japon beki Nagatomo'nun ülkesi?|Japonya|yuto_nagatomo
+0|Galatasaraylı Yuto Nagatomo'nun ülkesi?|Japonya|yuto_nagatomo
 0|Galatasaray'ın UEFA Kupası'nı aldığı şehir?|Kopenhag|uefa2000
 0|Galatasaray'ın sarının yanındaki rengi?|Kırmızı
 0|Galatasaray'ın Liverpool'lu Avustralyalısı Harry'nin soyadı?|Kewell|harry_kewell
 0|Galatasaray kaptanı Bülent'in soyadı?|Korkmaz|bulent_korkmaz
 0|Falcao, Mondragon ve Davinson Sanchez'in ülkesi?|Kolombiya|davinson_sanchez,faryd_mondragon,radamel_falcao
 0|Galatasaraylı Hagi'nin lakabı, ... Maradonası?|Karpatların/Karpatlar|gheorghe_hagi
-0|Galatasaray'ın kurulduğu okul türü?|Lise
 0|Bayern Münih'ten Galatasaray'a gelen Alman kanat Sane'nin adı?|Leroy|bayern_munih,leroy_sane
 0|2014 dünya şampiyonu, Galatasaraylı Podolski'nin adı?|Lukas|lukas_podolski
 0|Galatasaray'ın Uruguaylı orta sahası Torreira'nın adı?|Lucas|lucas_torreira
@@ -58,7 +54,7 @@ BY.bilgi('galatasaray', `
 0|Napoli'den Galatasaray'a gelen maskeli golcü Victor'un soyadı?|Osimhen|victor_osimhen
 0|"Taçsız Kral" Metin'in soyadı?|Oktay|metin_oktay
 0|Galatasaray'ın sarı ve kırmızı iki yarıdan oluşan forması?|Parçalı/Parçalı forma|parcali_forma
-0|Galatasaray'ın UEFA Kupası'nı kazandığı atışlar?|Penaltı/Penaltılar
+0|2000 UEFA Kupası finalinde Galatasaray kupayı hangi atışlarla kazandı?|Penaltı/Penaltılar
 0|Galatasaray'ın Alman golcüsü Lukas'ın soyadı?|Podolski|lukas_podolski
 0|Hagi, Popescu ve Lucescu'nun ülkesi?|Romanya|gheorghe_hagi,gheorghe_popescu,mircea_lucescu
 0|2000 Süper Kupası'nda Galatasaray'ın yendiği İspanyol devi?|Real Madrid
@@ -100,8 +96,6 @@ BY.bilgi('galatasaray', `
 1|Galatasaray'ın 2011-2014 arasındaki İspanyol kanadı Riera'nın adı?|Albert|albert_riera
 1|Galatasaray'ın 2014'te aldığı Brezilyalı sol bek?|Alex Telles/Telles|alex_telles
 1|Galatasaray'ın 2013-2017 arasındaki Kamerunlu stoperi Chedjou'nun adı?|Aurelien|aurelien_chedjou
-1|Seyrantepe'deki stadın bilinen adlarından biri, Aslan...?|Aslantepe|seyrantepe
-1|Galatasaray'ın eski stadına adı verilen kurucusunun ilk iki adı?|Ali Sami|ali_sami_yen
 1|2013'te Şampiyonlar Ligi'nde 8 gol atan Galatasaraylı?|Burak Yılmaz/Yılmaz|burak_yilmaz
 1|2018'in gol kralı, aslan yürüyüşlü Galatasaraylı?|Bafetimbi Gomis/Gomis|bafetimbi_gomis
 1|Galatasaray'ın Çek golcüsü Milan'ın soyadı?|Baros|milan_baros
@@ -111,7 +105,7 @@ BY.bilgi('galatasaray', `
 1|Sacha Boey 2024'te Galatasaray'dan hangi takıma gitti?|Bayern Münih/Bayern|bayern_munih,sacha_boey
 1|Galatasaray'ın 2022'de aldığı stoper Abdülkerim'in soyadı?|Bardakcı|abdulkerim_bardakci
 1|Galatasaray'ın 2021'de Alanyaspor'dan aldığı orta saha Kutlu'nun adı?|Berkan|berkan_kutlu
-1|Galatasaray'ın 1980'lerdeki kaptanı Cüneyt?|Cüneyt Tanman/Tanman|cuneyt_tanman
+1|Galatasaray'ın 1980'lerdeki kaptanı Tanman'ın adı?|Cüneyt|cuneyt_tanman
 1|Galatasaray'ın 2000'de UEFA Kupası kazanan Brezilyalı stoperi?|Capone
 1|Galatasaray'ın frikikçisi Prekazi'nin adı?|Cevad/Cevat/Xhevat|cevad_prekazi
 1|Galatasaray'ın Kamerunlu stoperi Aurelien'in soyadı?|Chedjou|aurelien_chedjou
@@ -140,7 +134,6 @@ BY.bilgi('galatasaray', `
 1|Galatasaray'ı 1993'te şampiyon yapan "Kalli"nin soyadı?|Feldkamp|karlheinz_feldkamp
 1|Galatasaraylı golcü Gomis'in ülkesi?|Fransa|bafetimbi_gomis
 1|Barcelona'dan sonra Galatasaray'ı çalıştıran Rijkaard'ın adı?|Frank|frank_rijkaard
-1|Galatasaray adının ilk yarısı olan, kulesiyle ünlü semt?|Galata
 1|Galatasaray'ın Norwich'ten aldığı Brezilyalı orta saha?|Gabriel Sara/Sara|gabriel_sara
 1|"Baba" lakaplı Galatasaray efsanesi futbolcu ve hoca?|Gündüz Kılıç/Kılıç/Baba Gündüz|gunduz_kilic
 1|Galatasaray'ın 2006'daki Belçikalı hocası Eric'in soyadı?|Gerets|eric_gerets
@@ -398,7 +391,7 @@ BY.bilgi('galatasaray', `
 3|Galatasaray'ın 2000'lerdeki Kamerunlu orta sahası Saidou'nun adı?|Alioum|alioum_saidou
 3|Galatasaray'ın 1984-85'teki Alman forveti Rüdiger'in soyadı?|Abramczik|rudiger_abramczik
 3|Galatasaray'ın 1925'teki "gayın sin" armasını çizen Emin'in adı?|Ayetullah|ayetullah_emin
-3|Galatasaray'ın 2004'te oynayan Brezilyalı orta sahası, adı Joao?|Batista
+3|2004'te Galatasaray'da oynayan Brezilyalı orta saha Joao'nun soyadı?|Batista
 3|Galatasaray'ın 2003-04'teki Rumen golcüsü Florin'in soyadı?|Bratu|florin_bratu
 3|Galatasaray'ın ilk teknik adamı sayılan Bulgar Nikolof'un adı?|Boris|boris_nikolof
 3|Galatasaray'a futbolcu ve hoca olarak hizmet eden Özarı'nın adı?|Coşkun|coskun_ozari
@@ -468,4 +461,5 @@ BY.bilgi('galatasaray', `
 3|Galatasaray'ın 1963-1970 arasındaki forveti Gökdel'in adı?|Yılmaz|yilmaz_gokdel
 3|Galatasaray'da oynayan basketbolcu Auguste'ün adı?|Zach|zach_auguste
 3|Galatasaray'da oynayan Sırp basketbolcu Erceg'in adı?|Zoran|zoran_erceg
+1|Galatasaraylı Victor Osimhen'in Napoli'den önce oynadığı Fransız takımı?|Lille|victor_osimhen
 `);

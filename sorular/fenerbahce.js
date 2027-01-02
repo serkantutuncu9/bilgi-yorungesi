@@ -25,7 +25,6 @@ BY.bilgi('fenerbahce', `
 0|Fenerbahçe'nin ezeli rakibi olan sarı kırmızılı kulüp?|Galatasaray
 0|Van Persie, Kuyt ve Van Hooijdonk'un ülkesi?|Hollanda|dirk_kuyt,pierre_hooijdonk,robin_persie
 0|Kaleci Livakovic'in ülkesi?|Hırvatistan|cihat_arman,dominik_livakovic
-0|Fenerbahçe'nin kurulduğu şehir?|İstanbul
 0|2024'te 99 puan toplayan Fenerbahçe'nin hocası?|İsmail Kartal/Kartal|ismail_kartal,kartal
 0|Fenerbahçe'de oynayan Güiza, Soldado ve Asensio'nun ülkesi?|İspanya|dani_guiza,marco_asensio,roberto_soldado
 0|2024'te Fenerbahçe'nin başına geçen ünlü Portekizli?|Jose Mourinho/Mourinho|jose_mourinho
@@ -71,7 +70,6 @@ BY.bilgi('fenerbahce', `
 0|Fenerbahçeli Arda Güler'in doğduğu şehir?|Ankara|arda_guler
 0|Fenerbahçe efsanesi Lefter'e takılan, profesör üstü unvan?|Ordinaryüs|lefter
 0|Roberto Carlos'un Fenerbahçe'de oynadığı mevki?|Sol bek|roberto_carlos,sol_bek
-0|Fenerbahçe'nin kuruluş yılı 1907'nin son rakamı?|Yedi/7
 0|Fenerbahçeli Edin Dzeko'nun ülkesi?|Bosna Hersek/Bosna/Bosna-Hersek|edin_dzeko
 1|Fenerbahçe 1996'da şampiyon olurken başkan kimdi?|Ali Şen/Şen|ali_sen
 1|2005'te Fenerbahçe'ye gelen Fransız golcü Nicolas'ın soyadı?|Anelka|nicolas_anelka
@@ -242,7 +240,7 @@ BY.bilgi('fenerbahce', `
 1|Fenerbahçe tarihinin en golcü futbolcusu Sporel'in iki adı?|Zeki Rıza|riza_zeki_sporel,zeki_riza_sporel
 1|Kaleci Livakovic Fenerbahçe'ye hangi şehrin Dinamo'sundan geldi?|Zagreb/Zagrep|cihat_arman,dominik_livakovic
 1|Fenerbahçe'nin 2013 çeyrek finalinde elediği Roma takımı?|Lazio
-1|Fenerbahçe'nin Uruguaylı forveti Rossi'nin ülkesi?|Uruguay|diego_rossi
+1|Fenerbahçeli Diego Rossi'nin ülkesi?|Uruguay|diego_rossi
 1|Fenerbahçe'nin 1988-89'da ligde attığı rekor gol sayısı?|Yüz üç/103|yuz_uc
 2|Fenerbahçe'nin 2009-2011 arasındaki Brezilyalı sol beki?|Andre Santos/Santos|andre_santos
 2|Fenerbahçe'nin basketbol salonu İstanbul'un hangi ilçesinde?|Ataşehir
@@ -398,7 +396,6 @@ BY.bilgi('fenerbahce', `
 3|Fenerbahçe'nin 1980'lerdeki savunmacı kaptanı?|Cem Pamiroğlu/Pamiroğlu|cem_pamiroglu
 3|Fenerbahçe'nin 1959'da Avrupa'da elediği ilk Macar takımı?|Csepel
 3|Fenerbahçe'yi 1987-88'de çalıştıran Macar Pal'ın soyadı?|Csernai|pal_csernai
-3|Fenerbahçe 6 Kasım 2002'deki 6-0'lık derbiyi haftanın hangi günü kazandı?|Çarşamba
 3|Fenerbahçeli, Almanya millî takımında da oynayan savunmacı Mustafa'nın soyadı?|Doğan|mustafa_dogan
 3|Fenerbahçe'nin 1998-99'daki Portekizli sol beki?|Dimas
 3|Fenerbahçe kadın takımında oynayan Amerikalı basketbol efsanesi Taurasi'nin adı?|Diana|diana_taurasi

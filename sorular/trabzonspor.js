@@ -312,7 +312,7 @@ BY.bilgi('trabzonspor', `
 2|Trabzonspor'un Slovak stoperi Durica'nın adı?|Jan|jan_durica
 2|Trabzonspor'un sol beki Çörekçi'nin iki adı?|Kamil Ahmet|ahmet_kamil_corekci
 2|Trabzonspor'un 1970'lerdeki şampiyon stoperi Özcan'ın adı?|Kadir|kadir_ozcan
-2|1967'de Trabzonspor'da birleşen, adı denizden gelen kulüp?|Karadenizgücü
+2|İdmanocağı ile birleşip Trabzonspor'u oluşturan kulüplerden biri?|Karadenizgücü
 2|Crystal Palace'tan Trabzonspor'a gelen Cheikhou'nun soyadı?|Kouyate|cheikhou_kouyate,crystal_palace
 2|2022'de Trabzonspor'u Şampiyonlar Ligi elemesinde eleyen Danimarka takımı?|Kopenhag|genclik_uefa_ligi,uefa2000
 2|Trabzonspor'un 2009 kadrosundaki stoper Giray'ın soyadı?|Kaçar|giray_kacar
@@ -324,7 +324,7 @@ BY.bilgi('trabzonspor', `
 2|Trabzonspor'un Avusturyalı golcüsü Janko'nun adı?|Marc|marc_janko
 2|Trabzonspor'un kalecisi Petkovic'in adı?|Michael|michael_petkovic
 2|2022'de Trabzonspor'un evinde 4-0 yendiği Fransız ligi takımı?|Monaco/Monako
-2|1967'de Trabzonspor'a katılan, adında deniz kuşu olan kulüp?|Martıspor
+2|1967'de Trabzonspor'un kuruluşunda birleşen kulüplerden biri?|Martıspor
 2|2006'da Trabzonspor'a gelen Brezilyalı Paraiba'nın adı?|Marcelinho|marcelinho_paraiba
 2|Trabzonspor'un Polonyalı orta sahası Szymkowiak'ın adı?|Miroslaw|miroslaw_szymkowiak
 2|Trabzonspor'un 2014'teki Cezayirli orta sahası Carl'ın soyadı?|Medjani|carl_medjani
