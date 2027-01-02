@@ -98,9 +98,12 @@ window.BY = window.BY || {};
     const son = al('by_son', []), yer = new Map(son.map((x, i) => [x, i])), cevaplar = new Set(), kulup = katlar.every((k) => KULUP.some((x) => x[0] === k)); let sira = [];
     // Aynı kişi bir oyunda yalnızca bir kez sorulur: "Edin Dzeko" E'de çıktıysa "Dzeko" D'de çıkmaz
     const yok = new Set(), kisiler = new Set(), gecen = al('by_kisi', []), yakin = new Set(gecen.flat());
-    const uygun = (x) => !cevaplar.has(x.cevap[0]) && !x.kisi.some((a) => kisiler.has(a));
-    const al1 = (q) => { sira = sira.filter((x) => x !== q.kat); cevaplar.add(q.cevap[0]); q.kisi.forEach((a) => kisiler.add(a)); return q; };
-    const liste = HARF.map((harf) => {
+    // Kulüplerde "... ülkesi?" soruları bir oyunda en çok iki kez ve birbirinden uzak çıkar
+    const ulkeMi = (x) => kulup && /ülke|millî takımı?\?$/.test(x.soru); let ulke = 0, sonUlke = -99, sirano = 0;
+    const uygun = (x) => !cevaplar.has(x.cevap[0]) && !x.kisi.some((a) => kisiler.has(a)) && !(ulkeMi(x) && (ulke > 1 || sirano - sonUlke < 8));
+    const al1 = (q) => { sira = sira.filter((x) => x !== q.kat); cevaplar.add(q.cevap[0]); q.kisi.forEach((a) => kisiler.add(a)); if (ulkeMi(q)) { ulke++; sonUlke = sirano; } return q; };
+    const liste = HARF.map((harf, no) => {
+      sirano = no;
       if (!sira.length) sira = karistir(katlar);
       // Kulüplerde soru havuzu daha küçük: o seviyede görülmemiş soru kalmadıysa tekrar etmeden önce komşu seviyelere bakılır.
       // Son üç oyunda geçen kişiler başka bir soruyla da gelmesin diye önce onlarsız denenir

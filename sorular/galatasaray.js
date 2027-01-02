@@ -81,7 +81,6 @@ BY.bilgi('galatasaray', `
 0|Galatasaray'ın maskeli golcüsü Osimhen'in adı?|Victor|victor_osimhen
 0|Galatasaray altyapısından çıkan kanat Akgün'ün adı?|Yunus|yunus_akgun
 0|Galatasaray'ın 1989'da Avrupa'da çıktığı tur?|Yarı final
-0|Galatasaray'ın 2015'te armasına dördüncüsünü taktığı şekil?|Yıldız
 0|Barış Alper'in soyadı?|Yılmaz|alper_baris_yilmaz
 0|Crystal Palace'tan Galatasaray'a gelen Wilfried'in soyadı?|Zaha|crystal_palace,wilfried_zaha
 0|Galatasaraylı Mauro Icardi'nin ülkesi?|Arjantin|mauro_icardi
@@ -156,7 +155,6 @@ BY.bilgi('galatasaray', `
 1|Galatasaray kadın voleybolunun millî smaçörü Aydın'ın adı?|İlkin|ilkin_aydin
 1|Galatasaray'ın 1984'te getirdiği Alman hoca Derwall'in adı?|Jupp|jupp_derwall
 1|Galatasaray'ın İsveçli golcüsü Elmander'in adı?|Johan|johan_elmander
-1|Metin Oktay'ın 1969'da Fenerbahçe ile oynadığı veda maçı?|Jübile|metin_oktay
 1|Harry Potter sevinciyle tanınan Galatasaraylı Aktürkoğlu'nun adı?|Kerem|kerem_akturkoglu
 1|Galatasaray'ın 2023'te aldığı millî savunmacı Ayhan'ın adı?|Kaan|kaan_ayhan
 1|Galatasaray Adası hangi semtin açığında?|Kuruçeşme
@@ -372,7 +370,6 @@ BY.bilgi('galatasaray', `
 2|Galatasaray'ın 1986-1996 arasındaki forveti Tütüneker'in adı?|Uğur|ugur_tutuneker
 2|Galatasaray'ın 2011 sonrası yedek kalecisi Ceylan'ın adı?|Ufuk|ufuk_ceylan
 2|Galatasaray'ın 1993'te Old Trafford'da attığı gol sayısı?|Üç/3|old_trafford
-2|Galatasaray'ın 1999-2000'de lig, kupa ve UEFA Kupası başarısı?|Üçleme
 2|Galatasaray'ın 2021'de aldığı Hollandalı sol bek Patrick'in soyadı?|Van Aanholt|patrick_aanholt
 2|Galatasaray'ın 2007-2010 arasındaki sol beki Yaman'ın adı?|Volkan|volkan_yaman
 2|Galatasaraylı Garry Rodrigues'in ülkesi?|Yeşil Burun/Yeşil Burun Adaları/Cape Verde|garry_rodrigues

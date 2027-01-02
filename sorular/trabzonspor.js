@@ -251,7 +251,6 @@ BY.bilgi('trabzonspor', `
 1|Trabzonspor'un Dortmund'dan gelen Meunier'sinin ülkesi?|Belçika|thomas_meunier
 1|Trabzonsporlu Hamsik'in yıllarca oynadığı İtalyan kulübü?|Napoli|marek_hamsik
 1|Trabzonspor'un 1967'de kurulduğu ay?|Ağustos
-1|Trabzonspor'un 1984'te hem ligi hem Türkiye Kupası'nı alması?|Çifte kupa/Çift kupa/Duble|cifte_kupa
 1|Trabzonspor'un 1977'de lig, kupa ve Cumhurbaşkanlığı Kupası derken kazandığı kupa sayısı?|Üç/3
 1|2019'da Trabzonspor'un hocası olan Karaman'ın adı?|Ünal|unal_karaman
 1|Trabzonspor'da 232 maç oynayan Gineli Yattara'nın adı?|Ibrahima|ibrahima_yattara

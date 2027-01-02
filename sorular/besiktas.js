@@ -98,7 +98,6 @@ BY.bilgi('besiktas', `
 1|"Atom Karınca" lakaplı Beşiktaş kaptanı Rıza'nın soyadı?|Çalımbay|riza_calimbay
 1|Siyah beyaz Beşiktaş formasının dikey çizgili deseni?|Çubuklu/Çubuk
 1|Beşiktaş'ın 2003 UEFA Kupası'nda ulaştığı tur?|Çeyrek final
-1|Beşiktaş'ın 2021'de hem ligi hem Türkiye Kupası'nı alması?|Çifte kupa/Çift kupa/Duble|cifte_kupa
 1|2004'te Real Madrid'den sonra Beşiktaş'ı çalıştıran Vicente'nin soyadı?|Del Bosque|vicente_bosque
 1|Beşiktaş'ın Arjantinli on numarası Matias'ın soyadı?|Delgado|matias_delgado
 1|Beşiktaş'ın 2018 Dünya Kupası finalisti Hırvat stoperi?|Domagoj Vida/Vida|domagoj_vida
@@ -134,7 +133,7 @@ BY.bilgi('besiktas', `
 1|2023'te Beşiktaş başkanı seçilen Arat'ın adı?|Hasan|hasan_arat
 1|Domagoj Vida'nın ülkesi?|Hırvatistan|domagoj_vida
 1|Beşiktaşlı Wout Weghorst'un ülkesi?|Hollanda
-1|Beşiktaş'ın Avrupa'da da ses getiren, elle oynanan takım sporu şubesi?|Hentbol
+1|Beşiktaş erkek takımının yıllarca üst üste Türkiye şampiyonu olduğu salon sporu?|Hentbol
 1|2022'de Beşiktaş'ın başına geçen Fransız Valerien'in soyadı?|Ismael|valerien_ismael
 1|2026'da Beşiktaş'ın başına geçen İtalyan Vincenzo'nun soyadı?|Italiano|vincenzo_italiano
 1|Beşiktaş'ın 2004-2014 arasındaki stoperi Toraman'ın adı?|İbrahim|ibrahim_toraman
