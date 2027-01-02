@@ -10,13 +10,13 @@ Denetim programı bu kayıtları soruyla aynı duymadı. Çoğu yabancı ad olab
 - **Giysileri yıkayan ev aleti?** (0.86) duyulan: GİYİSİLERİ YIKAYAN EV
 - **Vikipedi'nin kurucusu?** (0.87) duyulan: Wikipedia'nın kurucusu
 - **Sait Faik'in ilk öykü kitabı?** (0.87) duyulan: Side Fike'in ilk öykü kitabı
+- **Wesley Sneijder ve Ryan Babel'in ülkesi?** (0.88) duyulan: Wesley Snider ve Rahim Baybel'in ülkesi.
 - **Seat markasının ülkesi?** (0.88) duyulan: Siyad markasının ülkesi,
 - **Hangi sporun terimi: ribaunt?** (0.88) duyulan: Hangi sporun terimi rebound?
 - **John McClane'li Bruce Willis filmi?** (0.88) duyulan: Conn McLean'li Bruce Willis filmi,
 - **Geiranger Fiyordu hangi ülkededir?** (0.88) duyulan: Geirancır Fjord'u hangi ülkededir
 - **Hangi sporun terimi: dambıl?** (0.88) duyulan: Hangi sporun terimi Dumbbell?
-- **Wesley Sneijder ve Ryan Babel'in ülkesi?** (0.88) duyulan: Wesley Snider ve Rahim Baybel'in ülkesi.
 - **İlyada ve Odysseia'nın ozanı?** (0.89) duyulan: İlyada ve Odiseyan'ın ozanı.
+- **Wolves'tan Beşiktaş'a gelen Faslı stoper Saiss'in adı?** (0.89) duyulan: Wolfs'tan Beşiktaş'a gelen fastlı stoper sayısın adı
 - **1024 megabayta verilen ad?** (0.89) duyulan: 1024 MB'a verilen ad.
 - **Hentbolun çok kupalı Fransız yıldızı?** (0.89) duyulan: Handball'un çok kupalı Fransız Yıldızı,
-- **Wolves'tan Beşiktaş'a gelen Faslı stoper Saiss'in adı?** (0.89) duyulan: Wolfs'tan Beşiktaş'a gelen fastlı stoper sayısın adı
