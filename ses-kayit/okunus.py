@@ -52,6 +52,35 @@ KISALTMA = dict(ABD='a be de', NBA='en bi ey', DNA='de ne a', RNA='re ne a', EUR
                 YHT='ye he te', DC='di si', DM='di em', MR='me re', MHz='megahertz', VEYA='veya', DEĞİL='değil', VE='ve', GO='go', MÖ='milattan önce', MS='milattan sonra', TL='lira')
 # Türkçe kurallarıyla okununca bozulan yabancı adlar ve okunuşları
 YABANCI = dict(x.split('=') for x in '''
+Abramczik=Abramçik Alimpijevic=Alimpiyeviç Allen=Elın Allison=Elisın Alvarez=Alvares Amokachi=Amokaçi Anthony=Entoni Antic=Antiç Arkadiusz=Arkadyuş Armitage=Armitıç Arthur=Artur Auguste=Ogüst Aurelien=Orelyen Aurelio=Aurelyo
+Bailly=Bayi Bardhi=Bardi Baros=Baroş Batshuayi=Batşuayi Belhanda=Belanda Benzia=Benziya Bienvenu=Biyenvenü Bilic=Biliç Bjelica=Byelitsa Boey=Bue Bosingwa=Bosingva Bosque=Boske Bourceanu=Burçanu Bournemouth=Bornmut
+Brad=Bred Braems=Brams Brian=Brayın Bright=Brayt Brighton=Braytın Bronckhorst=Bronkhorst Buhtz=Buts Cagliari=Kalyari Cale=Çale Caleb=Keyleb Cana=Tsana Cardozo=Kardoso Carew=Keru Carl=Karl
+Carole=Karol Castillo=Kastiyo Celta=Selta Celustka=Çelustka Cesare=Çezare Chedjou=Şecu Cheikhou=Şeyku Christ=Krist Christian=Kristiyan Ciro=Çiro Cisse=Sise Clara=Klara Claudio=Klaudyo Colley=Koli
+Colman=Kolman Colo=Kolo Conceiçao=Konseysao Copello=Kopeyo Cordoba=Kordoba Cornelius=Kornelyus Crespo=Krespo Crystal=Kristıl Cyle=Kayl Dalian=Dalyan Daniel=Danyel Dany=Dani Danylo=Danilo Datcu=Datku
+Davis=Deyvis DeAndre=Diandre Dean=Din Denys=Denis Derwall=Dervall Diatta=Diyatta Didier=Didye Diego=Diyego Djiku=Ciku Domagoj=Domagoy Domenec=Domenek Doye=Doy Dragus=Draguş Dries=Dris
+Durica=Dyuritsa Dusan=Duşan Dusko=Duşko Eddie=Edi Edouard=Eduar Emmanuel=Emanuel Erceg=Ertseg Escude=Esküde EuroCup=Yurokap Fabian=Fabyan Fabrice=Fabris Falcao=Falkao Faryd=Farid Federico=Federiko
+Fernandes=Fernandeş Filipescu=Filipesku Florent=Floran Fountas=Funtas Fousseni=Fuseni Franco=Franko Frei=Fray Frey=Fray Gabric=Gabriç Gabriel=Gabriyel Garry=Geri Gedson=Jedson Georges=Jorj Gervinho=Jervinyo
+Gheorghe=George Ghezzal=Gezal Giovanni=Covanni Giunti=Cunti Giuseppe=Cuzeppe Glowacki=Glovatski Gomez=Gomes Gordon=Gordın Graeme=Greym Guiaro=Giyaro Gutierrez=Gutiyerez Guus=Gus Güiza=Guyza Hagi=Haci
+Haim=Hayim Halilhodzic=Halilhociç Hamsik=Hamşik Hayes=Heyz Heinz=Haynts Henrique=Enrike Hertha=Herta Higuain=İguain Hodzic=Hociç Hooijdonk=Hoydonk Howard=Havırd Hrvoje=Hırvoye Hutchinson=Haçinsın Ibrahima=İbrahima
+Icardi=İkardi Ignac=İgnats Igor=İgor Ilie=İliye Immobile=İmmobile Imre=İmre Inamoto=İnamoto Inao=İnao Isaac=Ayzek Isimat=İsimat Isla=İsla Ismael=İsmael Ismail=İsmail Iulian=Yulyan
+Jackson=Ceksın Jakobs=Yakobs Jan=Yan Janko=Yanko Jason=Ceysın Jay=Cey Jayden=Ceydın Jelert=Yelert Jens=Yens Jeremain=Ceremayn Jermaine=Cermeyn Jes=Yes Jesus=Jezus Jhon=Con
+Joachim=Yoahim Jonas=Yunas Jorge=Jorje Jose=Joze Joshua=Coşua Jozef=Yozef Juan=Huan Jules=Jül Julien=Jülyen Junichi=Cuniçi Jupp=Yup Juraj=Yuray Jörgensen=Yörgensen Jürgen=Yürgen
+Kadlec=Kadlets Kagawa=Kagava Kinsey=Kinsi Kjaer=Kiyer Kosecki=Kosetski Kostic=Kostiç Kucka=Kutska Kuyt=Kayt Larin=Lerin Leekens=Leykens Leicester=Lestır Letchkov=Leçkov Leverkusen=Leverkuzen Lille=Lil
+Livakovic=Livakoviç Ljajic=Lyayiç Ljukovcan=Lyukovçan Love=Lav Lucas=Lukas Lucescu=Luçesku Luciano=Lusyano Luigi=Luici Lundstram=Landstrım Lyon=Liyon Majid=Mecid Malouda=Maluda Mancini=Mançini Mansell=Mensıl
+Marc=Mark Marcel=Marsel Marcelo=Marselo Mario=Maryo Markovic=Markoviç Matej=Matey Mateja=Mateya Mathieu=Matyö Matias=Matiyas Mauricio=Maurisyo Maxi=Maksi Mbaye=Embaye Mbia=Embiya Meazza=Meatsa
+Meesseman=Mesıman Meireles=Meyreles Meszaros=Mesaroş Meunier=Mönye Michal=Mihal Michy=Mişi Midtsjö=Mitşö Mierzejewski=Miyejeyevski Miguel=Migel Milic=Miliç Miljkovic=Milykoviç Milne=Miln Milos=Miloş Milosevic=Miloşeviç
+Mircea=Mirça Mirin=Miren Mirkovic=Mirkoviç Miroslaw=Miroslav Misimovic=Misimoviç Molloy=Moloy Morutan=Morutsan Moses=Mozes Moshoeu=Moşöu Mostafa=Mustafa Mourinho=Morinyo Mrmic=Mırmiç Muriqi=Muriçi Nathan=Neytın
+Ndombele=Endombele Neill=Nil Nelsson=Nelson Nevio=Nevyo Newcastle=Nyukasıl Nicolas=Nikola Nicolo=Nikolo Nigel=Naycıl Norwich=Noriç Nouma=Numa Nunnally=Nanıli Nunweiller=Nunveyler Nwakaeme=Nuakeme Obradovic=Obradoviç
+Okocha=Okoça Oleksandr=Oleksandır Olimpiu=Olimpyu Oliveira=Oliveyra Ondrej=Ondrey Onuachu=Onuaçu Oosterwolde=Ostervolde Oscar=Oskar Palace=Pelıs Palmeiras=Palmeyras Pancu=Panku Parreira=Pareyra Pascal=Paskal Patrick=Patrik
+Paul=Pol Pereira=Pereyra Pesic=Peşiç Pesqueira=Peskeyra Petkovic=Petkoviç Pfaff=Pfaf Phillip=Filip Pierre=Piyer Popescu=Popesku Potter=Potır Promise=Promis Puskas=Puşkaş Rachid=Raşid Rangers=Reyncırs
+Rapaic=Rapayiç Rashica=Raşitsa Rausch=Rauş Redmond=Redmınd Reges=Rejis Reiner=Rayner Reinhard=Raynhard Riekerink=Rikerink Riera=Riyera Rigobert=Rigober Rijkaard=Raykard Riot=Rayıt Rodallega=Rodayega Rodrigues=Rodriges
+Romain=Romen Rosier=Rozye Sacha=Saşa Saftig=Zaftih Saiss=Sais Sallai=Şalay Sanchez=Sançes Sane=Zane Sasa=Saşa Saunders=Sondırs Savic=Saviç Scala=Skala Schumacher=Şumaher Schuster=Şuster
+Sebastian=Sebastiyan Sebastiao=Sebastiyao Sebastien=Sebastiyen Serhiy=Serhi Shabani=Şabani Shakhtar=Şahtar Sheffield=Şefild Shinji=Şinci Sigfried=Zigfrid Simovic=Simoviç Siopis=Siyopis Skibbe=Skibe Sloukas=Slukas Sofiane=Sofyan
+Solskjaer=Solşer Souness=Sunes Southampton=Sauthemptın Souza=Soza Stauce=Stauçe Stefan=Ştefan Stephane=Stefan Stewart=Styuırt Stjepan=Styepan Stryger=Strüyer Sturridge=Starıç Stuttgart=Ştutgart Sunderland=Sandırlınd Sundermann=Zunderman
+Svensson=Svenson Szymanski=Şimanski Szymkowiak=Şimkovyak Sörloth=Sörlot Tadic=Tadiç Tammy=Temi Tanguy=Tangi Tarik=Tarık Taurasi=Torasi Taxiarchis=Taksiyarhis Tello=Teyo Tomas=Tomaş Tony=Toni Torreira=Toreyra
+Toshack=Toşak Tosic=Toşiç Trafford=Trefırd Trezeguet=Trezege Trondsen=Tronsen Uche=Uçe Udinese=Udineze Uduokhai=Uduokay Ujfalusi=Uyfaluşi Ulrich=Ulrih Urbain=Urben Valentin=Valenten Valerien=Valeryen Venglos=Vengloş
+Veselinovic=Veselinoviç Vesely=Veseli Vicente=Visente Victor=Viktor Villarreal=Villareal Vincent=Vinsınt Vincenzo=Vinçenzo Visca=Vişça Vugrinec=Vugrinets Walsh=Volş Weghorst=Veghorst Werner=Verner Wesley=Vesli Wiel=Vil
+Wilbekin=Vilbekin Wilfred=Vilfred Wilfried=Vilfrid Wolfsburg=Volfsburg Wolves=Vulvs Worrall=Vorıl Wout=Vaut Yaw=Yav Younes=Yunes Zaniolo=Zanyolo Zapotocny=Zapototsni Zeljko=Jelko Ziegler=Zigler Zivan=Jivan
 Ajax=Ayaks Alexander=Aleksandır Alexis=Aleksis Alex=Aleks Alfred=Alfred Alessandro=Alesandro Amsterdam=Amsterdam Andrea=Andrea Android=Android Andy=Endi Angry=Engri Birds=Börds Anthropic=Entropik
 Apple=Epıl Arlésienne=Arlezyen Asunción=Asunsiyon Athletic=Atletik Atlético=Atletiko Aubameyang=Obameyang Auckland=Oklınd Baby=Beybi Bach=Bah Banff=Benf Bangkok=Bankok Bayern=Bayern
 Beckett=Beket Beckham=Bekım Becquerel=Bekerel Belém=Belem Benz=Benz Bergman=Bergman Bighorn=Bighorn Bill=Bil BioNTech=Biyontek BlackBerry=Blekberi Blackburn=Blekbörn Black=Blek Blacks=Bleks Blanc=Blan

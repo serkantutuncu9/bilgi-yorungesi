@@ -18,6 +18,12 @@
 [data-tema=spor] { --gece: #4c2715; --koyu: #31190d; --acik: #91583b; --soluk: #72442d; --kapali: #5d3928; --isik: #964c27; --mavi: #f0dbd0; }
 [data-tema=teknoloji] { --gece: #103450; --koyu: #0a2133; --acik: #356b97; --soluk: #275377; --kapali: #244561; --isik: #1e659f; --mavi: #cee2f3; }
 [data-tema=yasam] { --gece: #493718; --koyu: #2f230e; --acik: #8c7040; --soluk: #6e5730; --kapali: #5a492b; --isik: #906c2d; --mavi: #efe4d2; }
+/* Kulüpler: iki renk birbirine geçer. --gece yazıların durduğu koyu renk, --ikinci geçişin öbür ucu */
+[data-tema=fenerbahce] { --gece: #10245a; --koyu: #0a1739; --acik: #3a5599; --soluk: #2a4180; --kapali: #263a6d; --isik: #24479f; --mavi: #ffe99a; --ikinci: #d9a90a; }
+[data-tema=galatasaray] { --gece: #6e0f1f; --koyu: #430811; --acik: #a8404a; --soluk: #8a2732; --kapali: #74222c; --isik: #a81c31; --mavi: #ffe0a3; --ikinci: #e39a12; }
+[data-tema=besiktas] { --gece: #17191e; --koyu: #0b0c0f; --acik: #5b606b; --soluk: #3e424c; --kapali: #343841; --isik: #454a55; --mavi: #e4e7ee; --ikinci: #c3c8d2; }
+[data-tema=trabzonspor] { --gece: #541429; --koyu: #340b19; --acik: #8c3d57; --soluk: #6f2a41; --kapali: #5d2738; --isik: #7f2442; --mavi: #cdeafa; --ikinci: #2c93cc; }
+:is([data-tema=fenerbahce], [data-tema=galatasaray], [data-tema=besiktas], [data-tema=trabzonspor]) #zemin { background-image: linear-gradient(165deg, var(--gece) 48%, var(--ikinci) 104%); }
 * { box-sizing: border-box; } html { background: #13264d; -webkit-text-size-adjust: 100%; }
 body { margin: 0; position: fixed; inset: 0; overflow: hidden; background: var(--gece); color: var(--kagit); font: 600 18px/1.3 'Baloo 2', 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; cursor: default; caret-color: transparent; }
 input { -webkit-user-select: text; user-select: text; cursor: text; caret-color: auto; }
@@ -57,11 +63,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round
 /* ---- kategori ve zorluk */
 .secim { width: min(860px, 100%); min-height: 100%; margin: auto; display: flex; flex-direction: column; gap: 20px; padding: calc(var(--ust) + 16px) calc(var(--sag) + 16px) calc(var(--alt) + 20px) calc(var(--sol) + 16px); }
 .secim header { display: flex; align-items: center; gap: 14px; min-height: 52px; } .secim header .by-dugme { flex: none; } .secim h1 { font-weight: 800; font-size: clamp(30px, 5vw, 44px); line-height: 1; padding-top: .14em; } .secim header p { color: var(--mavi); line-height: 1.2; }
-.kartlar { --satir: clamp(66px, (var(--yuk) - var(--ust) - var(--alt) - 280px) / 6, 112px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.kartlar { --satir: clamp(66px, (var(--yuk) - var(--ust) - var(--alt) - 300px) / 8, 112px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .kart { --r: var(--soluk); position: relative; display: flex; align-items: center; gap: 14px; height: var(--satir); padding: 6px 16px 3px; border: 0; border-radius: 20px; background: linear-gradient(rgb(255 255 255 / .16), transparent 60%) var(--r); box-shadow: inset 0 2px 0 rgb(255 255 255 / .22), 0 4px 0 rgb(0 0 0 / .28); color: #fff; text-align: left; font-size: 20px; line-height: 1.08; transition: translate .1s; }
 .kart > span { flex: 1; min-width: 0; } .kart b { display: block; font-weight: 800; text-shadow: 0 1px 2px rgb(0 0 0 / .35); } .kart i { display: block; margin-top: 3px; font-style: normal; font-size: 16px; } .kart .resim { width: calc(var(--satir) * .8); max-width: 78px; margin-right: -4px; } @media (hover: hover) { .kart:hover { translate: 0 -2px; } } .kart:active { translate: 0 2px; }
 [data-k=cografya] { --r: #0b7391; } [data-k=tarih] { --r: #a83a45; } [data-k=bilim] { --r: #1f7a50; } [data-k=dil] { --r: #6549bd; } [data-k=sanat] { --r: #b03a74; } [data-k=spor] { --r: #b9530f; } [data-k=teknoloji] { --r: #1d68b4; } [data-k=yasam] { --r: #8f5a1c; } [data-k=tumu], [data-k=ozel] { --r: #2c4a8c; }
 .kart[data-k=tumu], .kart[data-k=ozel] { grid-column: 1 / 3; }
+.kart[data-k=fenerbahce] { --r1: #10286b; --r2: #f2bf12; } .kart[data-k=galatasaray] { --r1: #a5122a; --r2: #f5a81c; } .kart[data-k=besiktas] { --r1: #15171c; --r2: #eceef2; } .kart[data-k=trabzonspor] { --r1: #7a1c3b; --r2: #3aa5de; }
+.kart:is([data-k=fenerbahce], [data-k=galatasaray], [data-k=besiktas], [data-k=trabzonspor]) { background: linear-gradient(rgb(255 255 255 / .16), transparent 60%), linear-gradient(100deg, var(--r1) 58%, var(--r2) 104%); }
+.ayrac { grid-column: 1 / 3; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 21px; font-weight: 800; line-height: 1.1; } .ayrac small { font-size: 16px; font-weight: 600; color: var(--mavi); }
 .kart::after { content: ''; position: absolute; right: -6px; top: -7px; width: 30px; height: 30px; border-radius: 50%; background: var(--yesil) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l4 4 7-8.500'/%3E%3C/svg%3E"); box-shadow: 0 0 0 3px var(--gece); transform: scale(0); transition: transform .22s cubic-bezier(.3, 1.7, .5, 1); }
 .kart[aria-checked=true] { box-shadow: inset 0 2px 0 rgb(255 255 255 / .22), 0 0 0 3px var(--gece), 0 0 0 7px var(--altin); } .kart[aria-checked=true]::after { transform: none; }
 .secim-alt { position: sticky; bottom: 0; margin-top: auto; z-index: 3; padding: 22px 0 calc(var(--alt) + 8px); background: linear-gradient(transparent, var(--gece) 22px); pointer-events: none; } .secim-alt .buyuk { pointer-events: auto; } .secim-alt .buyuk { width: 100%; }

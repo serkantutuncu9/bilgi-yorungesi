@@ -8,7 +8,9 @@ window.BY = window.BY || {};
   const Ses = BY.Ses, $ = (id) => document.getElementById(id), sahne = $('sahne'), govde = document.body;
   const HARF = [...'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'], SURE = 180, PAS = 3;
   const KATEGORI = [['cografya', 'Coğrafya'], ['tarih', 'Tarih'], ['bilim', 'Bilim ve Doğa'], ['dil', 'Dil ve Edebiyat'], ['sanat', 'Sanat, Müzik ve Sinema'], ['spor', 'Spor ve Oyunlar'], ['teknoloji', 'Teknoloji ve İcatlar'], ['yasam', 'Yaşam ve Kültür']];
-  const AD = Object.fromEntries([...KATEGORI, ['tumu', 'Tümü'], ['ozel', 'Özel']]);
+  // Taraftar soruları: Tümü'nde çıkmaz, yalnızca kulüp tek başına ya da Özel'de seçilince sorulur
+  const KULUP = [['fenerbahce', 'Fenerbahçe'], ['galatasaray', 'Galatasaray'], ['besiktas', 'Beşiktaş'], ['trabzonspor', 'Trabzonspor']], HEPSI = [...KATEGORI, ...KULUP];
+  const AD = Object.fromEntries([...HEPSI, ['tumu', 'Tümü'], ['ozel', 'Özel']]);
   const SEVIYE = ['Kolay', 'Orta', 'Zor', 'Çok zor'];
   // Puan: doğru 100 (seviyeyle çarpılır), yanlış −25, bilmiyorum −15, pas 0.
   // Üst üste doğrularda şu basamaklarda seri × 10 gelir. Tur bitince kalan saniye × 10 × doğru oranı eklenir.
@@ -42,7 +44,7 @@ window.BY = window.BY || {};
   // ---------------------------------------------------------------- görünüm ve efektler
   // Yalnızca transform ve opacity oynatılır, böylece telefonda yazmayı yavaşlatmaz
   function tema(k) {
-    const t = KATEGORI.some((x) => x[0] === k) ? k : ''; if ((govde.dataset.tema || '') === t) return;
+    const t = HEPSI.some((x) => x[0] === k) ? k : ''; if ((govde.dataset.tema || '') === t) return;
     if (t) govde.dataset.tema = t; else delete govde.dataset.tema;
     document.querySelector('meta[name=theme-color]').content = getComputedStyle(govde).getPropertyValue('--gece').trim();
   }
@@ -84,7 +86,7 @@ window.BY = window.BY || {};
       (l[a] || (l[a] = [])).push({ soru, cevap, harf, kat, sv: +sv });
     });
   };
-  const yukle = Promise.all(KATEGORI.map(([k]) => new Promise((tamam, hata) => {
+  const yukle = Promise.all(HEPSI.map(([k]) => new Promise((tamam, hata) => {
     const s = document.createElement('script'); s.src = `${YER.kok}sorular/${k}.js`; s.onload = tamam; s.onerror = hata; document.head.appendChild(s);
   }))).then(() => { BY.hazir = true; });
   yukle.catch(() => {});
@@ -93,9 +95,14 @@ window.BY = window.BY || {};
   // Son çıkan sorular hatırlanır ve en sona atılır. Kategoriler sırayla gelir;
   // sıradaki kategoride o harf yoksa öbürüne, hiçbirinde yoksa en yakın seviyeye bakılır.
   function sec(katlar, sv) {
-    const son = al('by_son', []), yer = new Map(son.map((x, i) => [x, i])), cevaplar = new Set(); let sira = [];
+    const son = al('by_son', []), yer = new Map(son.map((x, i) => [x, i])), cevaplar = new Set(), kulup = katlar.every((k) => KULUP.some((x) => x[0] === k)); let sira = [];
     const liste = HARF.map((harf) => {
       if (!sira.length) sira = karistir(katlar);
+      // Kulüplerde soru havuzu daha küçük: o seviyede görülmemiş soru kalmadıysa tekrar etmeden önce komşu seviyelere bakılır
+      if (kulup) for (const s of [sv, sv - 1, sv + 1, sv - 2, sv + 2]) for (const k of [...sira, ...karistir(katlar.filter((x) => !sira.includes(x)))]) {
+        const q = karistir((banka[k][harf + s] || []).filter((x) => !cevaplar.has(x.cevap[0]) && !yer.has(iz(x.soru))))[0];
+        if (q) { sira = sira.filter((x) => x !== k); cevaplar.add(q.cevap[0]); return q; }
+      }
       for (const s of [0, -1, 1, -2, 2, -3, 3].map((d) => sv + d).filter((x) => x >= 0 && x < 4)) {
         const dolu = [...sira, ...karistir(katlar.filter((k) => !sira.includes(k)))].filter((k) => (banka[k][harf + s] || []).length);
         for (const k of dolu) {
@@ -214,7 +221,7 @@ window.BY = window.BY || {};
     ekranAc('kategori');
     const kart = (k, ad, not) => `<button type="button" class="kart" data-k="${k}" role="${ozel ? 'checkbox' : 'radio'}" aria-checked="${ozel ? ayar.ozel.includes(k) : ayar.kat === k}"><span><b>${ad}</b>${not ? `<i>${not}</i>` : ''}</span>${simge(k)}</button>`;
     sahne.innerHTML = `<div class="secim"><header>${geriTusu()}<h1>${ozel ? 'Kendi karışımın' : 'Kategori seç'}</h1></header>
-      <div class="kartlar ${ozel ? 'coklu' : ''}" role="${ozel ? 'group' : 'radiogroup'}">${ozel ? '' : kart('tumu', 'Tümü', '8 kategori karışık')}${KATEGORI.map(([k, ad]) => kart(k, ad)).join('')}${ozel ? '' : kart('ozel', 'Özel', 'Kendi karışımını yap')}</div>${secimAlt('İlerle')}</div>`;
+      <div class="kartlar ${ozel ? 'coklu' : ''}" role="${ozel ? 'group' : 'radiogroup'}">${ozel ? '' : kart('tumu', 'Tümü', '8 kategori karışık')}${KATEGORI.map(([k, ad]) => kart(k, ad)).join('')}${ozel ? '' : kart('ozel', 'Özel', 'Kendi karışımını yap')}<h2 class="ayrac">Taraftar köşesi${ozel ? '' : '<small>Tümü’nde sorulmaz</small>'}</h2>${KULUP.map(([k, ad]) => kart(k, ad)).join('')}</div>${secimAlt('İlerle')}</div>`;
     sahne.scrollTop = 0; sahne.querySelector('.geri').onclick = geri;
     const ileri = $('ilerle'); ileri.disabled = ozel && !ayar.ozel.length;
     ileri.onclick = () => (!ozel && ayar.kat === 'ozel' ? kategori(null, true) : zorluk());

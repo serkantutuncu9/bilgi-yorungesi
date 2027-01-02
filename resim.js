@@ -4,7 +4,13 @@ BY.resim = (function () {
   const K = '#fff8ea', G = '#f3c163', GK = '#b87f22', golge = 'fill="#0a1430" fill-opacity=".22"';
   // Kürsüdeki oyuncu: odadaki renkli yuvarlakların aynısı, üstünde baş harfi
   const oyuncu = (x, y, r, renk, koyu, yol) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${renk}"/><circle cx="${x}" cy="${y}" r="${r - 1}" fill="none" stroke="${koyu}" stroke-width="2"/><path fill="none" stroke="#14203f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="${yol}"/>`;
+  // Taraftar köşesi: kulüplerin iki renginde çubuklu forma. Arma ve logo kullanılmaz.
+  const forma = (a, b) => `<path fill="${a}" d="M22 8 6 17l5 15 8-3v28h26V29l8 3 5-15L42 8c-2 5-18 5-20 0z"/><path fill="${b}" d="m6 17 5 15 8-3V9.700zM58 17l-5 15-8-3V9.700zM24.200 11.200V57h5.200V12.700zM34.600 12.700V57h5.200V11.200z"/><path fill="none" stroke="${K}" stroke-width="2.500" stroke-linejoin="round" d="M22 8 6 17l5 15 8-3v28h26V29l8 3 5-15L42 8c-2 5-18 5-20 0z"/><path ${golge} d="M39 12v45h6V29l8 3 5-15L42 8z"/>`;
   const R = {
+    fenerbahce: forma('#ffd21f', '#16306e'),
+    galatasaray: forma('#ffb81c', '#b3132b'),
+    besiktas: forma('#ffffff', '#15171c'),
+    trabzonspor: forma('#4db5e8', '#7a1f3d'),
     cografya: `<path fill="none" stroke="${G}" stroke-width="4" d="M46 8a28 28 0 1 1-34 42"/><circle cx="31" cy="29" r="21" fill="#7fdcf0"/><path fill="#57b86d" d="M14 18c5-7 13-10 19-9 2 3-3 4-2 7s-4 3-4 6 5 2 6 6-5 5-6 10-4 3-5-1-6-4-8-9c-1-4-1-7 0-10zM40 15c5 2 9 7 11 12-2 4-6 2-8 0s-6-3-5-6-1-5 2-6zM39 37c4-2 8-1 9 1-2 4-6 8-10 9-2-3-2-8 1-10z"/><path ${golge} d="M46 14a21 21 0 0 1-31 29c14 4 32-7 31-29z"/><path fill="${G}" d="M20 58h22a3 3 0 0 0 0-5H20a3 3 0 0 0 0 5z"/>`,
     tarih: `<path fill="${G}" d="M32 5 60 21v4H4v-4z"/><path fill="${GK}" d="M32 5 60 21v4H32z" fill-opacity=".55"/><circle cx="32" cy="17" r="3.5" fill="${K}"/>${[9, 21, 34, 46].map((x) => `<rect x="${x}" y="27" width="9" height="22" fill="${K}"/><rect x="${x + 5.500}" y="27" width="3.5" height="22" fill="#d6c6a6"/>`).join('')}<rect x="5" y="48" width="54" height="5" rx="1" fill="${K}"/><rect x="2" y="53" width="60" height="6" rx="1.5" fill="${G}"/>`,
     bilim: `<path fill="#e9fbf4" fill-opacity=".9" d="M25 10h14v15l13 24c2.5 5-1 10-6 10H18c-5 0-8.5-5-6-10l13-24z"/><path fill="#8be36b" d="M19 37h26l7 12c2.5 5-1 10-6 10H18c-5 0-8.5-5-6-10z"/><path fill="#4fae48" d="M38 37h7l7 12c2.5 5-1 10-6 10h-9c8-5 7-14 1-22z"/><rect x="21" y="5" width="22" height="7" rx="3.5" fill="${G}"/><circle cx="25" cy="48" r="4" fill="#d8ffc0"/><circle cx="35" cy="43" r="2.5" fill="#d8ffc0"/><circle cx="34" cy="53" r="2" fill="#d8ffc0"/>`,
